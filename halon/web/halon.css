@@ -1189,6 +1189,9 @@ label.setting-row { cursor: pointer; }
   .setting-row { flex-wrap: wrap; }
   .setting-row > .setting-text { flex-basis: 100%; }
   .setting-row > .row-actions { flex-wrap: wrap; }
+  .setting-row > .inline-row { flex: 1 1 100%; }
+  /* A dropdown in a setting takes the row under its text instead of widening the page. */
+  .setting-row > select { flex: 1 1 100%; width: 0; min-width: 0; }
   /* A segmented choice takes the row's width, its choices sharing it and wrapping their words, so the last is never cut off. */
   .setting-row > .segmented { flex: 1 1 100%; }
   .setting-row > .segmented > button { flex: 1 1 0; min-width: 0; height: auto; min-height: var(--control-height); padding-block: var(--space-2); line-height: 1.2; white-space: normal; }
@@ -1362,6 +1365,14 @@ th .sort:hover, th[aria-sort="ascending"], th[aria-sort="descending"] { color: v
 .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .actions-cell { text-align: right; }
 .row-actions { display: inline-flex; gap: var(--space-1); justify-content: flex-end; flex-wrap: wrap; }
+/* Controls side by side, wrapping onto new lines at phone width, such as a field with its Save and Remove buttons. */
+.inline-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
+/* Two ends of a line, such as a name and its buttons, pushed apart and wrapping on a phone. */
+.spread-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+/* A dropdown in a row of controls takes the row's space instead of widening the page; its width of 0 keeps its longest
+   option out of the row's minimum size, and its flex basis sets the size it asks for. */
+.inline-row > select { flex: 1 1 12rem; width: 0; min-width: 0; max-width: 100%; }
+.setting-row > .inline-row { flex: none; }
 /* While rows are picked, a bar floats at the foot of the page with their count and actions. */
 .selection-bar {
   position: fixed;
