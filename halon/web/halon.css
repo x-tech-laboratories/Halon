@@ -1113,18 +1113,19 @@ button.card-grid-handle {
 .form-group > summary::before { content: "▸"; color: var(--text-secondary); }
 .form-group[open] > summary::before { content: "▾"; }
 .form-group[open] > summary { margin-bottom: var(--space-5); }
-/* A form's fields stand in one column, as in X-Tasks' details pane: each label over its control, both at the left,
-   and every control, a number's stepper too, as wide as the column. */
-.form-rows { display: grid; gap: var(--space-5); max-width: 40rem; }
-.form-row { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; font-size: var(--text-control); }
-.form-row > label { color: var(--text-secondary); font-size: var(--text-label); font-weight: 600; line-height: var(--line-height-ui); letter-spacing: var(--letter-spacing-caps); text-transform: uppercase; }
-/* X-App's FormRow puts its hint (p.muted.small) after the control; it shows between the label and the control. */
-.form-row > div { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
-.form-row > div > p.muted.small:last-child { order: -1; margin: 0; }
-.form-row input:not([type="checkbox"]):not([type="radio"]), .form-row select, .form-row textarea { width: 100%; }
-/* A number on its own fills the column too, its − and + at the ends. */
-.form-row .number-field-inputs { display: flex; }
-.form-row .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+.form-rows { display: grid; }
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: var(--space-3) var(--space-6);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--border-default);
+  font-size: var(--text-control);
+}
+.form-row:last-child { border-bottom: none; }
+.form-row label { padding-top: var(--space-3); }
+.form-row input:not([type="checkbox"]):not([type="radio"]), .form-row select, .form-row textarea { width: 100%; max-width: 560px; }
 .form-row p { margin: var(--space-2) 0 0; }
 
 /* Controls that make one value, joined edge to edge, each an equal share of the row: an amount and its unit.
@@ -1201,45 +1202,47 @@ button.card-grid-handle {
 .outline-link:hover { color: var(--text-heading); }
 .outline-link[aria-current] { border-left-color: var(--accent); color: var(--accent); font-weight: 500; }
 
-.settings-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.settings-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .settings-heading {
-  margin: 0;
+  margin: 0 0 var(--space-2);
   color: var(--text-secondary);
   font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;
 }
+/* One row of a form or of settings: its name and description at the left, its control in a column at the right that
+   every control fills, rows parted by a line. A switch, a button or row actions keep their size at the column's end. */
 .setting-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding: var(--space-5) var(--space-6);
-  border: var(--border-width) solid var(--border-default);
-  border-radius: var(--radius-default);
-  background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--border-default);
 }
+.setting-row:last-child { border-bottom: none; }
 label.setting-row { cursor: pointer; }
-.setting-text { display: flex; flex: 1; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.setting-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .setting-label { color: var(--text-heading); font-size: var(--text-control); font-weight: 500; }
 .setting-hint { margin: 0; color: var(--text-tertiary); font-size: var(--text-caption); }
 .setting-text .path { font-family: var(--font-family-monospace); }
-.setting-row > button, .setting-row > select, .setting-row > .segmented { flex: none; }
-.setting-row > .row-actions { flex: none; flex-wrap: nowrap; }
+.setting-row > :not(.setting-text) { width: 100%; min-width: 0; max-width: none; }
+.setting-row > :is(input[type="checkbox"], button, .row-actions) { justify-self: end; width: auto; }
+.setting-row > .row-actions { flex-wrap: nowrap; }
+.setting-row > .segmented { display: flex; }
+.setting-row > .segmented > button { flex: 1 1 0; min-width: 0; justify-content: center; }
+.setting-row .number-field-inputs { display: flex; }
+.setting-row .number-field-inputs > input { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+/* A list, such as a table of a food's other units, takes the row's whole width under its name and description. */
+.setting-row.list { grid-template-columns: minmax(0, 1fr); }
 .setting-label, .setting-hint { overflow-wrap: anywhere; }
 /* On a phone a setting's control goes under its text, so a long label or a pair of buttons never widens the page. */
 @media (max-width: 700px) {
-  .setting-row { flex-wrap: wrap; }
-  .setting-row > .setting-text { flex-basis: 100%; }
+  .setting-row { grid-template-columns: minmax(0, 1fr); }
+  .setting-row > :is(input[type="checkbox"], button, .row-actions) { justify-self: start; }
   .setting-row > .row-actions { flex-wrap: wrap; }
-  .setting-row > .inline-row { flex: 1 1 100%; }
-  /* A dropdown in a setting takes the row under its text instead of widening the page. */
-  .setting-row > select { flex: 1 1 100%; width: 0; min-width: 0; }
-  /* A segmented choice takes the row's width, its choices sharing it and wrapping their words, so the last is never cut off. */
-  .setting-row > .segmented { flex: 1 1 100%; }
-  .setting-row > .segmented > button { flex: 1 1 0; min-width: 0; height: auto; min-height: var(--control-height); padding-block: var(--space-2); line-height: 1.2; white-space: normal; }
+  .setting-row > .segmented > button { height: auto; min-height: var(--control-height); padding-block: var(--space-2); line-height: 1.2; white-space: normal; }
 }
 
 /* A date, its optional time and its clear button make one joined control, shaped like a segmented switch. */
@@ -1421,7 +1424,6 @@ th .sort:hover, th[aria-sort="ascending"], th[aria-sort="descending"] { color: v
    its own width. */
 .inline-row.fields { align-items: flex-end; }
 .inline-row.fields > select { flex: none; width: auto; }
-.setting-row > .inline-row { flex: none; }
 /* While rows are picked, a bar floats at the foot of the page with their count and actions. */
 .selection-bar {
   position: fixed;
@@ -2172,5 +2174,7 @@ body.resizing.vertical { cursor: row-resize; }
   .card-grid.is-phone .dashboard-card-body > .chart > svg { flex: none; height: auto; }
   .card-grid.is-phone .dashboard-card-body > .treemap { flex: none; height: 232px; }
   .card-grid.is-phone .dashboard-card-body > .donut svg { width: 140px; height: auto; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-row label { padding-top: 0; }
 }
 
