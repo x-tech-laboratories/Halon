@@ -1114,14 +1114,15 @@ button.card-grid-handle {
 .form-group[open] > summary::before { content: "▾"; }
 .form-group[open] > summary { margin-bottom: var(--space-5); }
 /* A form's fields stand in one column, as in X-Tasks' details pane: each label over its control, both at the left,
-   and every control as wide as the column. */
+   and every control, a number's stepper too, as wide as the column. */
 .form-rows { display: grid; gap: var(--space-5); max-width: 40rem; }
 .form-row { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; font-size: var(--text-control); }
 .form-row > label { color: var(--text-secondary); font-size: var(--text-label); font-weight: 600; line-height: var(--line-height-ui); letter-spacing: var(--letter-spacing-caps); text-transform: uppercase; }
 .form-row > div { min-width: 0; }
 .form-row input:not([type="checkbox"]):not([type="radio"]), .form-row select, .form-row textarea { width: 100%; }
-/* A number on its own keeps the stepper's width. */
-.form-row .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { width: 6em; }
+/* A number on its own fills the column too, its − and + at the ends. */
+.form-row .number-field-inputs { display: flex; }
+.form-row .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
 .form-row p { margin: var(--space-2) 0 0; }
 
 /* Controls that make one value, joined edge to edge, each an equal share of the row: an amount and its unit.
