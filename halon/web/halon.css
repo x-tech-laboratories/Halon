@@ -145,10 +145,12 @@ button.link {
 }
 
 /* An icon button is a row-high square holding a glyph, bordered like any default button. */
+/* An icon button is a square as tall as every other control, so a row of buttons and fields lines up; its icon is
+   under half its height. */
 button.icon {
   justify-content: center;
-  width: var(--row-height);
-  height: var(--row-height);
+  width: var(--control-height);
+  height: var(--control-height);
   padding: 0;
   border-color: var(--border-default);
   color: var(--text-secondary);
@@ -156,6 +158,9 @@ button.icon {
   line-height: 1;
 }
 button.icon:hover:not(:disabled) { border-color: var(--accent); color: var(--text-heading); }
+button.icon > .line-icon { width: 18px; height: 18px; }
+/* Icon buttons drawn smaller than a control, in chips, tree rows, table tools and the rich text toolbar, keep the small icon. */
+:is(.chip, .tree-row, .table-tools-inner, .rich-text-toolbar) button.icon > .line-icon { width: var(--icon-size-small); height: var(--icon-size-small); }
 /* A close, clear or remove button turns the danger color while pointed at. */
 button.icon.remove:hover:not(:disabled) { color: var(--status-danger); }
 
@@ -616,7 +621,15 @@ body.contained main { --sticky-top: -28px; }
 .badge.tone-info, .chip-info { background-color: var(--status-info); color: var(--text-on-fill); }
 /* Warning is light in both schemes and takes near-black text (§3.5). */
 .badge.tone-warn { background-color: var(--fill-warning); color: var(--text-on-light); }
-.badge.tone-none { background-color: var(--surface-secondary); color: var(--text-secondary); }
+/* A state is always filled: a grey state, such as Queued or Stopped, in a darker grey than a fact, so it never reads as one. */
+.badge.tone-none { background-color: var(--text-tertiary); color: var(--text-on-fill); }
+/* A badge with no tone is a fact, such as "2 hours ago" or "3.2 GB": the light grey of the base badge. */
+/* A label and its value in one badge, as on shields.io: the label half in the fact's light grey, the value half filled
+   in its state's tone, or white for a plain fact. */
+.split-badge { display: inline-flex; align-items: stretch; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); overflow: hidden; white-space: nowrap; }
+.split-badge > .badge { border-radius: 0; }
+.split-badge > .badge-label { background-color: var(--surface-secondary); color: var(--text-secondary); }
+.split-badge > .badge:not(.badge-label):not([class*="tone-"]) { background-color: var(--surface-default); color: var(--text-body); }
 /* A small caps badge, such as a state on a board card. */
 .badge.caps { padding: var(--space-1) var(--space-3); font-size: var(--text-label); font-weight: 600; letter-spacing: var(--letter-spacing-caps); text-transform: uppercase; }
 .chips { display: flex; gap: var(--space-3); flex-wrap: wrap; }
@@ -1372,6 +1385,10 @@ th .sort:hover, th[aria-sort="ascending"], th[aria-sort="descending"] { color: v
 /* A dropdown in a row of controls takes the row's space instead of widening the page; its width of 0 keeps its longest
    option out of the row's minimum size, and its flex basis sets the size it asks for. */
 .inline-row > select { flex: 1 1 12rem; width: 0; min-width: 0; max-width: 100%; }
+/* A row of fields, some with a label above: every input, select and button sits on one bottom line, and a select keeps
+   its own width. */
+.inline-row.fields { align-items: flex-end; }
+.inline-row.fields > select { flex: none; width: auto; }
 .setting-row > .inline-row { flex: none; }
 /* While rows are picked, a bar floats at the foot of the page with their count and actions. */
 .selection-bar {
@@ -1557,6 +1574,8 @@ td.tree-cell > :not(.tree-toggle, .tree-spacer) { display: inline-flex; align-it
 
 /* A line icon is drawn in the text's colour at the small icon size, and a spinning one turns while work is under way. */
 .line-icon { flex: none; width: var(--icon-size-small); height: var(--icon-size-small); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* A filled icon, such as Material Symbols, drawn in the text colour rather than stroked. */
+.line-icon.filled { fill: currentColor; stroke: none; }
 .spinning { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
