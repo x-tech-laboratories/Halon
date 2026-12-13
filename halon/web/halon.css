@@ -1133,8 +1133,9 @@ button.card-grid-handle {
 .settings-outline-link { padding: var(--space-1) var(--space-4); border-left: 2px solid transparent; border-radius: 0 var(--radius-small) var(--radius-small) 0; color: var(--text-body); font-size: var(--text-control); text-decoration: none; }
 .settings-outline-link:hover { background-color: var(--surface-secondary); color: var(--text-heading); }
 .settings-outline-link[aria-current] { border-left-color: var(--accent); background-color: var(--surface-secondary); color: var(--text-heading); font-weight: 500; }
-.settings-sections { display: grid; gap: var(--space-8); min-width: 0; }
-.settings-category { display: grid; gap: var(--space-7); }
+/* One column that never grows past the page, so a wide control in a row cannot push the whole page sideways on a phone. */
+.settings-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); min-width: 0; }
+.settings-category { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
 .settings-category-heading { margin: 0; padding-bottom: var(--space-3); border-bottom: var(--border-width) solid var(--border-default); color: var(--text-heading); font-size: var(--text-h2); font-weight: 600; }
 .settings-section { scroll-margin-top: var(--space-5); }
 @container (max-width: 720px) {
@@ -1155,7 +1156,7 @@ button.card-grid-handle {
 .outline-link:hover { color: var(--text-heading); }
 .outline-link[aria-current] { border-left-color: var(--accent); color: var(--accent); font-weight: 500; }
 
-.settings-group { display: grid; gap: var(--space-4); }
+.settings-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 .settings-heading {
   margin: 0;
   color: var(--text-secondary);
@@ -1188,6 +1189,9 @@ label.setting-row { cursor: pointer; }
   .setting-row { flex-wrap: wrap; }
   .setting-row > .setting-text { flex-basis: 100%; }
   .setting-row > .row-actions { flex-wrap: wrap; }
+  /* A segmented choice takes the row's width, its choices sharing it and wrapping their words, so the last is never cut off. */
+  .setting-row > .segmented { flex: 1 1 100%; }
+  .setting-row > .segmented > button { flex: 1 1 0; min-width: 0; height: auto; min-height: var(--control-height); padding-block: var(--space-2); line-height: 1.2; white-space: normal; }
 }
 
 /* A date, its optional time and its clear button make one joined control, shaped like a segmented switch. */
