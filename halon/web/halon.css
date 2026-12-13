@@ -1113,20 +1113,42 @@ button.card-grid-handle {
 .form-group > summary::before { content: "▸"; color: var(--text-secondary); }
 .form-group[open] > summary::before { content: "▾"; }
 .form-group[open] > summary { margin-bottom: var(--space-5); }
-.form-rows { display: grid; }
-.form-row {
-  display: grid;
-  grid-template-columns: minmax(140px, 220px) 1fr;
-  gap: var(--space-3) var(--space-6);
-  align-items: start;
-  padding: var(--space-4) 0;
-  border-bottom: var(--border-width) solid var(--border-default);
-  font-size: var(--text-control);
-}
-.form-row:last-child { border-bottom: none; }
-.form-row label { padding-top: var(--space-3); }
-.form-row input:not([type="checkbox"]):not([type="radio"]), .form-row select, .form-row textarea { width: 100%; max-width: 560px; }
+/* A form's fields stand in one column, as in X-Tasks' details pane: each label over its control, both at the left,
+   and every control as wide as the column. */
+.form-rows { display: grid; gap: var(--space-5); max-width: 40rem; }
+.form-row { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; font-size: var(--text-control); }
+.form-row > label { color: var(--text-secondary); font-size: var(--text-label); font-weight: 600; line-height: var(--line-height-ui); letter-spacing: var(--letter-spacing-caps); text-transform: uppercase; }
+.form-row > div { min-width: 0; }
+.form-row input:not([type="checkbox"]):not([type="radio"]), .form-row select, .form-row textarea { width: 100%; }
+/* A number on its own keeps the stepper's width. */
+.form-row .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { width: 6em; }
 .form-row p { margin: var(--space-2) 0 0; }
+
+/* Controls that make one value, joined edge to edge, each an equal share of the row: an amount and its unit.
+   Buttons and a .joined-text piece (such as "=") keep their own size. */
+.joined { display: flex; align-items: stretch; min-width: 0; }
+.joined > * { flex: 1 1 0; min-width: 0; }
+.joined > :is(button, .joined-text) { flex: none; }
+.joined > :not(:first-child) { margin-left: calc(-1 * var(--border-width)); }
+.joined > :is(input, select, button, .joined-text), .joined :is(.number-field-inputs, .suggest-wrap) > :is(input, button) { border-radius: 0; }
+.joined > :is(input, select, button, .joined-text):first-child, .joined > :first-child > :is(input, button):first-child { border-top-left-radius: var(--radius-small); border-bottom-left-radius: var(--radius-small); }
+.joined > :is(input, select, button, .joined-text):last-child, .joined > :last-child > :is(input, button):last-of-type { border-top-right-radius: var(--radius-small); border-bottom-right-radius: var(--radius-small); }
+.joined :is(input, select, button):is(:hover, :focus) { position: relative; z-index: 1; }
+.joined > :is(select, input, .suggest-wrap) { width: auto; }
+.joined .number-field-inputs { display: flex; }
+.joined .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+.joined-text { display: flex; align-items: center; padding: 0 var(--space-4); border: var(--border-width) solid var(--border-default); background-color: var(--surface-secondary); color: var(--text-secondary); white-space: nowrap; }
+
+/* A table inside a form, such as a food's other units: its columns split the width evenly, every control fills its
+   cell, the action column keeps one button's width, and each row shows the grip it is dragged by. */
+.form-table table { table-layout: fixed; width: 100%; }
+.form-table :is(th, td) { padding-inline: var(--space-2); }
+.form-table td :is(select, .suggest-wrap, .number-field-inputs), .form-table td input:not([type="checkbox"]):not([type="radio"]) { width: 100%; }
+.form-table td .number-field-inputs { display: flex; }
+.form-table td .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+.form-table :is(th, td).action-cell { width: calc(var(--control-height) + 2 * var(--space-2)); text-align: center; }
+.form-table tbody tr[draggable="true"] > td:first-child { position: relative; padding-inline-start: var(--space-6); }
+.form-table tbody tr[draggable="true"] > td:first-child::after { content: "⠿"; position: absolute; top: 50%; left: var(--space-1); color: var(--text-secondary); font-size: var(--text-caption); line-height: 1; transform: translateY(-50%); cursor: grab; }
 .field-error { font-weight: 600; }
 .form-actions {
   position: sticky;
@@ -2147,7 +2169,5 @@ body.resizing.vertical { cursor: row-resize; }
   .card-grid.is-phone .dashboard-card-body > .chart > svg { flex: none; height: auto; }
   .card-grid.is-phone .dashboard-card-body > .treemap { flex: none; height: 232px; }
   .card-grid.is-phone .dashboard-card-body > .donut svg { width: 140px; height: auto; }
-  .form-row { grid-template-columns: 1fr; }
-  .form-row label { padding-top: 0; }
 }
 
