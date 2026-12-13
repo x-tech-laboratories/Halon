@@ -1139,8 +1139,9 @@ button.card-grid-handle {
 .settings-section { scroll-margin-top: var(--space-5); }
 @container (max-width: 720px) {
   .settings-layout { grid-template-columns: minmax(0, 1fr); }
-  .settings-outline { position: static; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); max-height: none; }
-  .settings-outline-category { display: flex; flex-wrap: wrap; align-items: center; }
+  /* Above the sections the outline keeps its tree: each category's heading over its links, the categories side by side
+     in as many columns as fit. */
+  .settings-outline { position: static; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); align-items: start; gap: var(--space-5) var(--space-6); max-height: none; }
 }
 
 /* An outline of a page's sections, such as an article's headings, marks the one being read with the accent edge the
