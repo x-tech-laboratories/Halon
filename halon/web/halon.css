@@ -1266,7 +1266,7 @@ label.setting-row { cursor: pointer; }
 .setting-row > :not(.setting-text) { width: 100%; min-width: 0; max-width: none; }
 .setting-row > :is(input[type="checkbox"], button, .row-actions) { justify-self: end; width: auto; }
 /* The image picker's tile keeps its size at the column's end too. */
-.setting-row > .image-picker { justify-self: end; width: 112px; }
+.setting-row > .image-picker, .setting-row > button.image-picker { justify-self: end; width: 112px; }
 .setting-row > .row-actions { flex-wrap: nowrap; }
 .setting-row > .segmented { display: flex; }
 .setting-row > .segmented > button { flex: 1 1 0; min-width: 0; justify-content: center; }
