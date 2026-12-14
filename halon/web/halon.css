@@ -1143,16 +1143,28 @@ button.card-grid-handle {
 .joined .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
 .joined-text { display: flex; align-items: center; padding: 0 var(--space-4); border: var(--border-width) solid var(--border-default); background-color: var(--surface-secondary); color: var(--text-secondary); white-space: nowrap; }
 
-/* A table inside a form, such as a food's other units: its columns split the width evenly, every control fills its
-   cell, the action column keeps one button's width, and each row shows the grip it is dragged by. */
+/* A table inside a form, such as a food's other units: its columns split the width evenly and every control fills its cell. */
 .form-table table { table-layout: fixed; width: 100%; }
 .form-table :is(th, td) { padding-inline: var(--space-2); }
 .form-table td :is(select, .suggest-wrap, .number-field-inputs), .form-table td input:not([type="checkbox"]):not([type="radio"]) { width: 100%; }
 .form-table td .number-field-inputs { display: flex; }
 .form-table td .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
-.form-table :is(th, td).action-cell { width: calc(var(--control-height) + 2 * var(--space-2)); text-align: center; }
-.form-table tbody tr[draggable="true"] > td:first-child { position: relative; padding-inline-start: var(--space-6); }
-.form-table tbody tr[draggable="true"] > td:first-child::after { content: "⠿"; position: absolute; top: 50%; left: var(--space-1); color: var(--text-secondary); font-size: var(--text-caption); line-height: 1; transform: translateY(-50%); cursor: grab; }
+
+/* A table's action column, such as a × that removes each row, keeps one button's width, its button at the end under the table's tools. */
+:is(th, td).action-cell { width: calc(var(--control-height) + 2 * var(--space-2)); text-align: right; }
+
+/* A row moved by its grip: the grip sits in the room before the first cell's content and is the only place a drag starts,
+   so the row's fields keep their own text selection; focused, the arrow keys move the row. */
+tbody td:has(> .row-grip) { position: relative; }
+@media (min-width: 641px) {
+  tbody td:has(> .row-grip):not(.tree-cell) { padding-inline-start: var(--space-6); }
+}
+td.tree-cell:has(> .row-grip) { padding-inline-start: calc(var(--space-6) + var(--space-5) + var(--tree-depth, 0) * (var(--space-7) + var(--space-2))); }
+button.row-grip { position: absolute; top: 50%; left: var(--space-1); display: inline-flex; align-items: center; justify-content: center; width: var(--space-5); height: var(--space-7); min-height: 0; padding: 0; border: none; background: none; color: var(--text-secondary); transform: translateY(-50%); cursor: grab; }
+button.row-grip:hover { color: var(--text-heading); }
+button.row-grip:active { cursor: grabbing; }
+button.row-grip > svg { width: var(--icon-size-small); height: var(--icon-size-small); flex: none; }
+tbody tr[draggable="true"]:has(> td > .row-grip) > td:first-child::after { content: none; }
 
 /* A section of a form or of settings: its heading over a card whose rows are parted by lines. */
 .form-section { display: grid; gap: var(--space-3); }
@@ -1509,7 +1521,8 @@ body.has-status-bar:has(.selection-bar) .toasts { bottom: calc(var(--row-height)
 .table-tools-inner button.icon { width: 20px; height: 20px; padding: 0; color: var(--text-secondary); }
 .table-tools-inner svg { fill: currentColor; }
 /* The last heading leaves room for the tools instead of running under them. */
-.table-wrap:has(> .table-tools) thead th:last-child { padding-right: calc(var(--space-5) + var(--row-height) + var(--space-2)); }
+/* The last heading keeps room for the tools over it, as wide as X-App measures them, or one button's room otherwise. */
+.table-wrap:has(> .table-tools) thead th:last-child { padding-right: calc(var(--table-tools-width, calc(var(--space-5) + var(--row-height))) + var(--space-2)); }
 /* A fitted table shrinks its columns to the room it has, cutting off what does not fit. */
 .table-wrap.fit > table { table-layout: fixed; }
 .table-wrap.fit :is(th, td) { overflow: hidden; text-overflow: ellipsis; }
@@ -1539,6 +1552,8 @@ th .filter-button {
 th .filter-button:hover:not(:disabled) { color: var(--text-heading); }
 th:hover .filter-button, th .filter-button:focus-visible, th .filter-button[aria-expanded="true"], th .filter-button.active { visibility: visible; }
 th .filter-button.active, th .filter-button.active:hover:not(:disabled) { color: var(--accent); }
+/* A right-aligned heading's filter button sits at the cell's start, so the label ends where the numbers under it end. */
+th.number .filter-button { position: absolute; top: 50%; left: var(--space-3); margin: 0; transform: translateY(-50%); }
 @media (hover: none) { th .filter-button { visibility: visible; } }
 
 /* A dragged column fades, and a line on the near edge of another shows where it will land. */
@@ -2172,6 +2187,8 @@ body.resizing.vertical { cursor: row-resize; }
 
 @media (max-width: 640px) {
   input.filter { min-width: 0; width: 100%; }
+  /* A phone's touch drags nothing, so a row's grip leaves its card. */
+  button.row-grip { display: none; }
   .toolbar > * { flex: 1 1 140px; }
   /* A strip of choices takes a whole row, so none of it scrolls out of sight, and an icon button stays its own size. */
   .toolbar > .segmented { flex-basis: 100%; }
