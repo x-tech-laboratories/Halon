@@ -1150,8 +1150,8 @@ button.card-grid-handle {
 .form-table td .number-field-inputs { display: flex; }
 .form-table td .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
 
-/* A table's action column, such as a × that removes each row, keeps one button's width. */
-:is(th, td).action-cell { width: calc(var(--control-height) + 2 * var(--space-2)); text-align: center; }
+/* A table's action column, such as a × that removes each row, keeps one button's width, its button at the end under the table's tools. */
+:is(th, td).action-cell { width: calc(var(--control-height) + 2 * var(--space-2)); text-align: right; }
 
 /* A row moved by its grip: the grip sits in the room before the first cell's content and is the only place a drag starts,
    so the row's fields keep their own text selection; focused, the arrow keys move the row. */
@@ -1521,7 +1521,8 @@ body.has-status-bar:has(.selection-bar) .toasts { bottom: calc(var(--row-height)
 .table-tools-inner button.icon { width: 20px; height: 20px; padding: 0; color: var(--text-secondary); }
 .table-tools-inner svg { fill: currentColor; }
 /* The last heading leaves room for the tools instead of running under them. */
-.table-wrap:has(> .table-tools) thead th:last-child { padding-right: calc(var(--space-5) + var(--row-height) + var(--space-2)); }
+/* The last heading keeps room for the tools over it, as wide as X-App measures them, or one button's room otherwise. */
+.table-wrap:has(> .table-tools) thead th:last-child { padding-right: calc(var(--table-tools-width, calc(var(--space-5) + var(--row-height))) + var(--space-2)); }
 /* A fitted table shrinks its columns to the room it has, cutting off what does not fit. */
 .table-wrap.fit > table { table-layout: fixed; }
 .table-wrap.fit :is(th, td) { overflow: hidden; text-overflow: ellipsis; }
@@ -1551,6 +1552,8 @@ th .filter-button {
 th .filter-button:hover:not(:disabled) { color: var(--text-heading); }
 th:hover .filter-button, th .filter-button:focus-visible, th .filter-button[aria-expanded="true"], th .filter-button.active { visibility: visible; }
 th .filter-button.active, th .filter-button.active:hover:not(:disabled) { color: var(--accent); }
+/* A right-aligned heading's filter button sits at the cell's start, so the label ends where the numbers under it end. */
+th.number .filter-button { position: absolute; top: 50%; left: var(--space-3); margin: 0; transform: translateY(-50%); }
 @media (hover: none) { th .filter-button { visibility: visible; } }
 
 /* A dragged column fades, and a line on the near edge of another shows where it will land. */
