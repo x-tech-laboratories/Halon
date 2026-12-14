@@ -1,6 +1,6 @@
 {
   "name": "@x-tech-laboratories/halon",
-  "version": "0.43.0",
+  "version": "0.44.0",
   "description": "Halon for the web: the token sheet and the component styles the X-apps' pages are drawn with",
   "license": "GPL-3.0-or-later AND OFL-1.1",
   "repository": {

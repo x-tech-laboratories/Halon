@@ -2230,6 +2230,18 @@ body.resizing.vertical { cursor: row-resize; }
   table.responsive tr.now-playing { background-color: color-mix(in srgb, var(--accent) 15%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
   table.responsive tr[aria-selected="true"] > td { background-color: transparent; }
   table.responsive tr[aria-selected="true"] { background-color: var(--row-selected); }
+  /* A form table's row is a compact card: each field's label small above its control, the fields side by side and
+     wrapping as the width runs out. A field with no card label, such as a name that says what it is, sits level with the rest. */
+  .form-table table.responsive tr { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-4); }
+  .form-table table.responsive td { flex: 1 1 8rem; width: auto; min-width: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: var(--space-1); text-align: left; }
+  .form-table table.responsive td::before { font-size: var(--text-caption); }
+  .form-table table.responsive td.tree-cell { flex-direction: row; flex-wrap: wrap; align-items: center; padding-inline-start: calc(var(--tree-depth, 0) * var(--space-6)); }
+  .form-table table.responsive td.tree-cell::before { flex-basis: 100%; margin-right: 0; }
+  .form-table table.responsive td.tree-cell > * { max-width: none; }
+  .form-table table.responsive td:is(.unit-cell, .action-cell) { flex: none; }
+  .form-table table.responsive td.action-cell::before { content: none; }
+  .form-table table.responsive td[data-label=""] { align-self: center; }
+  .form-table table.responsive td.action-cell { align-self: flex-end; }
   .dialog.full { width: 100vw; height: 100vh; border: none; border-radius: 0; }
   /* A phone lists dashboard cards as tall as their content, so a chart takes its own height from its width again. */
   .card-grid.is-phone .dashboard-card-body { overflow: visible; }
