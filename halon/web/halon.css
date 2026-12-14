@@ -163,6 +163,13 @@ button.icon > .line-icon { width: 18px; height: 18px; }
 :is(.chip, .tree-row, .table-tools-inner, .rich-text-toolbar) button.icon > .line-icon { width: var(--icon-size-small); height: var(--icon-size-small); }
 /* A close, clear or remove button turns the danger color while pointed at. */
 button.icon.remove:hover:not(:disabled) { color: var(--status-danger); }
+/* A row's actions as icons are flat like its text ones: a square as tall as the row, with no border until pointed at. */
+.row-actions button.icon { width: var(--row-height); height: var(--row-height); padding: 0; border-color: transparent; }
+.row-actions button.icon:hover:not(:disabled) { border-color: var(--border-default); }
+.row-actions button.icon.danger:hover:not(:disabled) { border-color: var(--status-danger); }
+/* A table's actions column is as wide as its buttons on one line, unless the app gives it a width. */
+:is(th, td).actions-cell { width: 1%; white-space: nowrap; }
+td.actions-cell > .row-actions { flex-wrap: nowrap; }
 
 /* A pressed toggle, such as a filter that is on, takes the accent on its border and text. */
 button[aria-pressed="true"]:not(.segmented > button) { border-color: var(--accent); color: var(--accent); }
