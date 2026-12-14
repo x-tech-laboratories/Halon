@@ -411,8 +411,8 @@ body.contained main.fill { display: grid; grid-template-rows: minmax(0, 1fr); gr
 /* A child marked fills, such as a board under the page's heading and tools, takes the height left and scrolls by itself while the blocks above it stay put, spaced by the gap; a wrapper on the way to it is marked fills too. */
 body.contained main:not(.with-side-pane):has(> .fills), body.contained main.with-side-pane > .main-pane:has(> .fills), body.contained .fills:has(> .fills) { display: flex; flex-direction: column; gap: var(--space-5); }
 body.contained :is(main, .main-pane, .fills):has(> .fills) > * { flex: none; }
-/* The heading keeps its usual place against the block under it, so the tools sit where they do on a page without fills. */
-body.contained :is(main, .main-pane, .fills):has(> .fills) > .page-head + * { margin-top: calc(-1 * var(--space-5)); }
+/* The heading keeps its usual gap to the block under it, so the tools sit where they do on a page without fills. */
+body.contained :is(main, .main-pane, .fills):has(> .fills) > .page-head + * { margin-top: calc(var(--space-6) - var(--space-5)); }
 /* On a phone there is no room to keep blocks still, so the page scrolls as a whole and the child takes the height it needs. */
 @media (min-width: 641px) {
   body.contained main:not(.with-side-pane):has(> .fills), body.contained main.with-side-pane > .main-pane:has(> .fills), body.contained .fills:has(> .fills) { overflow: hidden; }
@@ -506,6 +506,8 @@ body.contained main { --sticky-top: -28px; }
 .stack.tight { gap: var(--space-5); }
 
 .page-head { display: grid; gap: var(--space-4); }
+/* What follows a page's title straight in main sits the page's gap below it, as a .page's or .stack's gap already puts it. */
+:is(main, .main-pane) > .page-head + * { margin-top: var(--space-6); }
 .page-title { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
 .page-title h1 { overflow-wrap: anywhere; }
 .page-title.spread { justify-content: space-between; }
@@ -1445,7 +1447,9 @@ select.tree-select selectedcontent .tree-option-path { display: inline; }
 
 /* A table's control row above it: the app's own tools first, then the table's own (clear filters, group by, columns,
    add) at the far end, wrapping onto more lines on a narrow screen. */
-.table-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-4); }
+/* A table with its control row is one block, the row as far above the table as the page's title is above the row. */
+.table-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.table-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
 .table-bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-left: auto; }
 .table-wrap { overflow-x: auto; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); box-shadow: var(--shadow-card); }
 /* A scrolling or virtual table scrolls inside its own box under headings that stay put, and a virtual one's spacer rows stay blank. */
