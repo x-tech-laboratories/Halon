@@ -1443,6 +1443,10 @@ select.tree-select selectedcontent .tree-option-path { display: inline; }
 
 /* ── Tables ───────────────────────────────────────────────────────────────── */
 
+/* A table's control row above it: the app's own tools first, then the table's own (clear filters, group by, columns,
+   add) at the far end, wrapping onto more lines on a narrow screen. */
+.table-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-4); }
+.table-bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-left: auto; }
 .table-wrap { overflow-x: auto; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); box-shadow: var(--shadow-card); }
 /* A scrolling or virtual table scrolls inside its own box under headings that stay put, and a virtual one's spacer rows stay blank. */
 .table-wrap:is(.scroll, .virtual) { min-height: 0; overflow: auto; }
