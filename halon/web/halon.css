@@ -1140,6 +1140,8 @@ button.card-grid-handle {
 .joined { display: flex; align-items: stretch; min-width: 0; }
 .joined > * { flex: 1 1 0; min-width: 0; }
 .joined > :is(button, .joined-text) { flex: none; }
+/* A number field's buttons come on top of its share, so its number is as wide as each control beside it. */
+.joined > .number-field-inputs { flex: 1 1 calc(2 * var(--control-height)); }
 .joined > :not(:first-child) { margin-left: calc(-1 * var(--border-width)); }
 .joined > :is(input, select, button, .joined-text), .joined :is(.number-field-inputs, .suggest-wrap) > :is(input, button) { border-radius: 0; }
 .joined > :is(input, select, button, .joined-text):first-child, .joined > :first-child > :is(input, button):first-child { border-top-left-radius: var(--radius-small); border-bottom-left-radius: var(--radius-small); }
