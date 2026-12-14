@@ -1142,6 +1142,12 @@ button.card-grid-handle {
 .joined > :is(button, .joined-text) { flex: none; }
 /* A number field's buttons come on top of its share, so its number is as wide as each control beside it. */
 .joined > .number-field-inputs { flex: 1 1 calc(2 * var(--control-height)); }
+/* A number and its unit: the unit, spelled out or a dropdown of units, joined after the stepper. Where the field fills its
+   column, as in a setting row, the unit is as wide as the whole stepper; elsewhere each keeps its own width. */
+.joined.number-unit { display: inline-flex; }
+.joined.number-unit > * { flex: none; }
+.joined.number-unit > .joined-text { justify-content: center; }
+.setting-row .joined.number-unit > * { flex: 1 1 0; }
 .joined > :not(:first-child) { margin-left: calc(-1 * var(--border-width)); }
 .joined > :is(input, select, button, .joined-text), .joined :is(.number-field-inputs, .suggest-wrap) > :is(input, button) { border-radius: 0; }
 .joined > :is(input, select, button, .joined-text):first-child, .joined > :first-child > :is(input, button):first-child { border-top-left-radius: var(--radius-small); border-bottom-left-radius: var(--radius-small); }
@@ -1175,10 +1181,13 @@ button.row-grip:active { cursor: grabbing; }
 button.row-grip > svg { width: var(--icon-size-small); height: var(--icon-size-small); flex: none; }
 tbody tr[draggable="true"]:has(> td > .row-grip) > td:first-child::after { content: none; }
 
-/* A section of a form or of settings: its heading over a card whose rows are parted by lines. */
+/* A section of a form or of settings: its heading over a card whose rows are parted by lines, its first and last rows as far
+   from the card's top and bottom (its padding and theirs) as its rows are from its sides. */
 .form-section { display: grid; gap: var(--space-3); }
-.form-section-card { padding: 0 var(--space-6); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-default); box-shadow: var(--shadow-card); }
+.form-section-card { padding: var(--space-4) var(--space-6); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-default); box-shadow: var(--shadow-card); }
 .form-sections { display: grid; gap: var(--space-7); max-width: 48rem; }
+/* In a dialog the sections take its whole width, which already keeps them readable. */
+.dialog-body .form-sections { max-width: none; }
 /* A section inside another's card, such as a settings group in a settings section, joins that card rather than making its own. */
 .form-section-card .form-section-card { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .setting-row > textarea { width: 100%; }
