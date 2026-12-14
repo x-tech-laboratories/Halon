@@ -1127,6 +1127,32 @@ button.card-grid-handle {
 .form-row label { padding-top: var(--space-3); }
 .form-row input:not([type="checkbox"]):not([type="radio"]), .form-row select, .form-row textarea { width: 100%; max-width: 560px; }
 .form-row p { margin: var(--space-2) 0 0; }
+
+/* Controls that make one value, joined edge to edge, each an equal share of the row: an amount and its unit.
+   Buttons and a .joined-text piece (such as "=") keep their own size. */
+.joined { display: flex; align-items: stretch; min-width: 0; }
+.joined > * { flex: 1 1 0; min-width: 0; }
+.joined > :is(button, .joined-text) { flex: none; }
+.joined > :not(:first-child) { margin-left: calc(-1 * var(--border-width)); }
+.joined > :is(input, select, button, .joined-text), .joined :is(.number-field-inputs, .suggest-wrap) > :is(input, button) { border-radius: 0; }
+.joined > :is(input, select, button, .joined-text):first-child, .joined > :first-child > :is(input, button):first-child { border-top-left-radius: var(--radius-small); border-bottom-left-radius: var(--radius-small); }
+.joined > :is(input, select, button, .joined-text):last-child, .joined > :last-child > :is(input, button):last-of-type { border-top-right-radius: var(--radius-small); border-bottom-right-radius: var(--radius-small); }
+.joined :is(input, select, button):is(:hover, :focus) { position: relative; z-index: 1; }
+.joined > :is(select, input, .suggest-wrap) { width: auto; }
+.joined .number-field-inputs { display: flex; }
+.joined .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+.joined-text { display: flex; align-items: center; padding: 0 var(--space-4); border: var(--border-width) solid var(--border-default); background-color: var(--surface-secondary); color: var(--text-secondary); white-space: nowrap; }
+
+/* A table inside a form, such as a food's other units: its columns split the width evenly, every control fills its
+   cell, the action column keeps one button's width, and each row shows the grip it is dragged by. */
+.form-table table { table-layout: fixed; width: 100%; }
+.form-table :is(th, td) { padding-inline: var(--space-2); }
+.form-table td :is(select, .suggest-wrap, .number-field-inputs), .form-table td input:not([type="checkbox"]):not([type="radio"]) { width: 100%; }
+.form-table td .number-field-inputs { display: flex; }
+.form-table td .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+.form-table :is(th, td).action-cell { width: calc(var(--control-height) + 2 * var(--space-2)); text-align: center; }
+.form-table tbody tr[draggable="true"] > td:first-child { position: relative; padding-inline-start: var(--space-6); }
+.form-table tbody tr[draggable="true"] > td:first-child::after { content: "⠿"; position: absolute; top: 50%; left: var(--space-1); color: var(--text-secondary); font-size: var(--text-caption); line-height: 1; transform: translateY(-50%); cursor: grab; }
 .field-error { font-weight: 600; }
 .form-actions {
   position: sticky;
@@ -1176,45 +1202,47 @@ button.card-grid-handle {
 .outline-link:hover { color: var(--text-heading); }
 .outline-link[aria-current] { border-left-color: var(--accent); color: var(--accent); font-weight: 500; }
 
-.settings-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.settings-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .settings-heading {
-  margin: 0;
+  margin: 0 0 var(--space-2);
   color: var(--text-secondary);
   font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;
 }
+/* One row of a form or of settings: its name and description at the left, its control in a column at the right that
+   every control fills, rows parted by a line. A switch, a button or row actions keep their size at the column's end. */
 .setting-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding: var(--space-5) var(--space-6);
-  border: var(--border-width) solid var(--border-default);
-  border-radius: var(--radius-default);
-  background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--border-default);
 }
+.setting-row:last-child { border-bottom: none; }
 label.setting-row { cursor: pointer; }
-.setting-text { display: flex; flex: 1; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.setting-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .setting-label { color: var(--text-heading); font-size: var(--text-control); font-weight: 500; }
 .setting-hint { margin: 0; color: var(--text-tertiary); font-size: var(--text-caption); }
 .setting-text .path { font-family: var(--font-family-monospace); }
-.setting-row > button, .setting-row > select, .setting-row > .segmented { flex: none; }
-.setting-row > .row-actions { flex: none; flex-wrap: nowrap; }
+.setting-row > :not(.setting-text) { width: 100%; min-width: 0; max-width: none; }
+.setting-row > :is(input[type="checkbox"], button, .row-actions) { justify-self: end; width: auto; }
+.setting-row > .row-actions { flex-wrap: nowrap; }
+.setting-row > .segmented { display: flex; }
+.setting-row > .segmented > button { flex: 1 1 0; min-width: 0; justify-content: center; }
+.setting-row .number-field-inputs { display: flex; }
+.setting-row .number-field-inputs > input { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+/* A list, such as a table of a food's other units, takes the row's whole width under its name and description. */
+.setting-row.list { grid-template-columns: minmax(0, 1fr); }
 .setting-label, .setting-hint { overflow-wrap: anywhere; }
 /* On a phone a setting's control goes under its text, so a long label or a pair of buttons never widens the page. */
 @media (max-width: 700px) {
-  .setting-row { flex-wrap: wrap; }
-  .setting-row > .setting-text { flex-basis: 100%; }
+  .setting-row { grid-template-columns: minmax(0, 1fr); }
+  .setting-row > :is(input[type="checkbox"], button, .row-actions) { justify-self: start; }
   .setting-row > .row-actions { flex-wrap: wrap; }
-  .setting-row > .inline-row { flex: 1 1 100%; }
-  /* A dropdown in a setting takes the row under its text instead of widening the page. */
-  .setting-row > select { flex: 1 1 100%; width: 0; min-width: 0; }
-  /* A segmented choice takes the row's width, its choices sharing it and wrapping their words, so the last is never cut off. */
-  .setting-row > .segmented { flex: 1 1 100%; }
-  .setting-row > .segmented > button { flex: 1 1 0; min-width: 0; height: auto; min-height: var(--control-height); padding-block: var(--space-2); line-height: 1.2; white-space: normal; }
+  .setting-row > .segmented > button { height: auto; min-height: var(--control-height); padding-block: var(--space-2); line-height: 1.2; white-space: normal; }
 }
 
 /* A date, its optional time and its clear button make one joined control, shaped like a segmented switch. */
@@ -1396,7 +1424,6 @@ th .sort:hover, th[aria-sort="ascending"], th[aria-sort="descending"] { color: v
    its own width. */
 .inline-row.fields { align-items: flex-end; }
 .inline-row.fields > select { flex: none; width: auto; }
-.setting-row > .inline-row { flex: none; }
 /* While rows are picked, a bar floats at the foot of the page with their count and actions. */
 .selection-bar {
   position: fixed;
