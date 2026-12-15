@@ -481,6 +481,8 @@ body.logged-out main { margin-left: var(--space-2); }
 .panel-tools { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; }
 /* A panel that folds (X-App's Section with fold): its chevron before the title, the head a click target, its tools kept right. */
 .panel.folds > .panel-head { justify-content: flex-start; gap: var(--space-2); cursor: pointer; }
+/* A folded panel shows its head alone. */
+.panel.folded > :not(.panel-head) { display: none; }
 .panel.folds > .panel-head > .panel-tools { margin-left: auto; }
 /* A panel's title stays in view while the rest of the panel scrolls under it. */
 .panel > .panel-head { position: sticky; top: var(--sticky-top, var(--frame-height)); z-index: 2; margin-block: calc(-1 * var(--space-4)); padding-block: var(--space-4); background-color: var(--surface-default); }
@@ -745,7 +747,8 @@ button.card { width: 100%; height: auto; font-weight: 400; line-height: var(--li
 
 /* ── Avatars and media tiles ──────────────────────────────────────────────── */
 
-/* An avatar is a round picture, or the name's first letter on a quiet disc when there is none. */
+/* An avatar is a picture in a rounded square, or the name's first letter on a quiet square when there is none. Pictures
+   are never circles anywhere: rounded rectangles or squares only. */
 .avatar {
   display: inline-flex;
   flex: none;
@@ -753,13 +756,13 @@ button.card { width: 100%; height: auto; font-weight: 400; line-height: var(--li
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--radius-default);
   background-color: var(--surface-secondary);
   font-size: var(--text-control);
   object-fit: cover;
   vertical-align: middle;
 }
-.avatar-small { width: 24px; height: 24px; font-size: var(--text-label); }
+.avatar-small { width: 24px; height: 24px; border-radius: var(--radius-small); font-size: var(--text-label); }
 .avatar-large { width: 72px; height: 72px; font-size: var(--text-h2); }
 /* A tag's small picture keeps the same room before its name as a colour dot. */
 .tag-sidebar-tag > .avatar { margin-right: var(--space-3); }
