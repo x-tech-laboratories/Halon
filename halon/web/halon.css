@@ -831,6 +831,8 @@ button.card { width: 100%; height: auto; font-weight: 400; line-height: var(--li
 .media-fact-label { color: var(--text-tertiary); }
 .media-actions { position: absolute; right: 0; bottom: 0; display: flex; gap: var(--space-1); }
 .media-lead { flex: none; min-width: 2ch; color: var(--text-secondary); font-size: var(--text-caption); font-variant-numeric: tabular-nums; text-align: right; }
+/* In a grid a tile's number, such as its place in a playlist, sits in quiet grey before its title. */
+.media-title-lead { margin-right: var(--space-2); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 /* As rows, each tile is a line with its picture on the left and its words and buttons beside it. */
 .media-grid.media-rows { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .media-rows .media-tile { flex-direction: row; align-items: center; gap: var(--space-5); }
