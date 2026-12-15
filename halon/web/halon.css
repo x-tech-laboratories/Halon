@@ -201,6 +201,8 @@ input.filter { min-width: 220px; }
 /* A search box is a form with its field and submit button side by side, filling the room it is given. */
 .search-box { display: flex; flex: 1; align-items: center; gap: var(--space-2); min-width: 0; margin: 0; }
 .search-box input { flex: 1; min-width: 0; }
+/* A search with suggestions keeps its field in a wrapper, which fills the box in the field's place. */
+.search-box > .suggest-wrap { flex: 1; }
 /* A search box with no submit button is a bare filter field; in the top bar it fills the room the same way. */
 .topbar > input.filter { flex: 1; }
 /* Width presets for short entries such as a count or a number of minutes, winning over a form row's full width. */
@@ -461,7 +463,9 @@ body.logged-out main { margin-left: var(--space-2); }
 
 /* ── Panels, tabs and headers ─────────────────────────────────────────────── */
 
-/* A panel and a stack space their children with their gap, so no block inside needs a margin of its own. */
+/* A panel and a stack space their children with their gap, so no block inside needs a margin of its own. Cards, panels
+   and tables lie flat, bounded by their hairline alone; only what floats over the page (menus, dialogs, toasts) casts a
+   shadow, which also spares slow GPUs. */
 .panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -472,7 +476,6 @@ body.logged-out main { margin-left: var(--space-2); }
   border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-default);
   background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
 }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; min-height: var(--control-height); }
 .panel-tools { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; }
@@ -669,7 +672,6 @@ button.chip:hover { border-color: var(--border-default); color: var(--text-headi
   border-left: 3px solid var(--border-default);
   border-radius: var(--radius-default);
   background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
   color: var(--text-body);
   text-decoration: none;
   transition: border-color var(--duration-fast);
@@ -727,7 +729,6 @@ button.result-row { width: 100%; height: auto; text-align: left; }
   border-left: 3px solid var(--border-default);
   border-radius: var(--radius-default);
   background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
   color: var(--text-body);
   font-size: var(--text-control);
   text-decoration: none;
@@ -760,6 +761,8 @@ button.card { width: 100%; height: auto; font-weight: 400; line-height: var(--li
 }
 .avatar-small { width: 24px; height: 24px; font-size: var(--text-label); }
 .avatar-large { width: 72px; height: 72px; font-size: var(--text-h2); }
+/* A tag's small picture keeps the same room before its name as a colour dot. */
+.tag-sidebar-tag > .avatar { margin-right: var(--space-3); }
 .avatar-initial { color: var(--accent); font-weight: 700; line-height: 1; }
 
 /* Tiles fill the width in columns, each a picture with its title and lines under it, about 240px wide unless small or large. */
@@ -1032,7 +1035,7 @@ button.board-group-toggle:hover:not(:disabled) { background: none; color: var(--
 .board-phone-column { padding-bottom: var(--space-4); border-radius: var(--radius-default); background-color: var(--surface-secondary); }
 .board-phone-column > .board-column-head { position: static; margin: 0; }
 .board-phone-column > :not(.board-column-head) { margin: 0 var(--space-4); }
-.board-lane-card { display: grid; gap: var(--space-4); padding: var(--space-5); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-default); box-shadow: var(--shadow-card); }
+.board-lane-card { display: grid; gap: var(--space-4); padding: var(--space-5); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-default); }
 .board-lane-card > .board-lane-head { position: static; padding: 0; border: none; }
 .board-phone-cell { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-small); background-color: var(--surface-secondary); }
 .board-phone-cell.current { box-shadow: inset 2px 0 0 var(--accent); }
@@ -1057,7 +1060,6 @@ button.board-group-toggle:hover:not(:disabled) { background: none; color: var(--
   border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-default);
   background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
   color: var(--text-body);
   overflow: hidden;
 }
@@ -1190,7 +1192,7 @@ tbody tr[draggable="true"]:has(> td > .row-grip) > td:first-child::after { conte
 /* A section of a form or of settings: its heading over a card whose rows are parted by lines, its first and last rows as far
    from the card's top and bottom (its padding and theirs) as its rows are from its sides. */
 .form-section { display: grid; gap: var(--space-3); }
-.form-section-card { padding: var(--space-4) var(--space-6); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-default); box-shadow: var(--shadow-card); }
+.form-section-card { padding: var(--space-4) var(--space-6); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-default); }
 .form-sections { display: grid; gap: var(--space-7); max-width: 48rem; }
 /* In a dialog the sections take its whole width, which already keeps them readable. */
 .dialog-body .form-sections { max-width: none; }
@@ -1455,7 +1457,7 @@ select.tree-select selectedcontent .tree-option-path { display: inline; }
 .table-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 .table-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
 .table-bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-left: auto; }
-.table-wrap { overflow-x: auto; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); box-shadow: var(--shadow-card); }
+.table-wrap { overflow-x: auto; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); }
 /* A scrolling or virtual table scrolls inside its own box under headings that stay put, and a virtual one's spacer rows stay blank. */
 .table-wrap:is(.scroll, .virtual) { min-height: 0; overflow: auto; }
 .table-wrap:is(.scroll, .virtual) thead th { position: sticky; top: 0; z-index: 1; }
@@ -2155,7 +2157,6 @@ body.resizing.vertical { cursor: row-resize; }
   border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-default);
   background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
 }
 /* A pair lines up the controls of one setting in a row that wraps; a condition is such a row with its remove button beside it. */
 .dashboard-conditions { display: grid; gap: var(--space-3); }
