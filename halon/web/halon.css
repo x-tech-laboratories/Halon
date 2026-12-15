@@ -1870,6 +1870,13 @@ td.tree-cell > :not(.tree-toggle, .tree-spacer) { display: inline-flex; align-it
 .menu-item:hover:not(:disabled):not([aria-disabled="true"]), .menu-item:focus-visible { background-color: var(--surface-navigation-hover); color: var(--text-heading); }
 .menu-item.danger { color: var(--status-danger); }
 .menu-item[aria-checked="true"] { color: var(--accent); font-weight: 600; }
+/* A menu item that ticks on and off carries a checkbox before its words, ticked or not, so what is picked shows at once. */
+.menu-item[role="menuitemcheckbox"][aria-checked] { color: var(--text-body); font-weight: 400; }
+.menu-item > .menu-check { flex: none; margin: 0; pointer-events: none; }
+.menu-item > .menu-check + .menu-label { flex: 1; }
+/* A menu button that shows words, such as the groups a channel is in, is a plain button with a caret after them. */
+button.menu-trigger-text { display: inline-flex; align-items: center; gap: var(--space-2); }
+button.menu-trigger-text > .caret { color: var(--text-secondary); font-size: var(--text-caption); }
 .menu-item[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .menu-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .menu-hint { flex: none; color: var(--text-tertiary); font-size: var(--text-label); }
