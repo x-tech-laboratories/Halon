@@ -201,9 +201,8 @@ input.filter { min-width: 220px; }
 /* A search box is a form with its field and submit button side by side, filling the room it is given. */
 .search-box { display: flex; flex: 1; align-items: center; gap: var(--space-2); min-width: 0; margin: 0; }
 .search-box input { flex: 1; min-width: 0; }
-.topbar .search-box { max-width: 640px; }
 /* A search box with no submit button is a bare filter field; in the top bar it fills the room the same way. */
-.topbar > input.filter { flex: 1; max-width: 640px; }
+.topbar > input.filter { flex: 1; }
 /* Width presets for short entries such as a count or a number of minutes, winning over a form row's full width. */
 .input-xs { flex: none; width: 72px !important; }
 .input-sm { flex: none; width: 120px !important; }
@@ -1604,7 +1603,7 @@ tbody tr.group-row > th {
 }
 /* A group's count follows its name, quieter than it. */
 .group-count { color: var(--text-tertiary); font-weight: 400; font-variant-numeric: tabular-nums; }
-tr.group-row .group-count { margin-left: var(--space-3); }
+tr.group-row .group-count, .panel-head .group-count { margin-left: var(--space-3); }
 
 /* A dragged row's landing place is a line above or below it, or a ring when it drops inside. */
 tbody tr.drop-before > td { box-shadow: inset 0 2px 0 var(--accent); }
