@@ -862,6 +862,10 @@ ul.tree-children { margin-left: var(--space-5); padding-left: var(--space-2); bo
   transition: background-color var(--duration-fast), color var(--duration-fast);
 }
 .tree-row:hover { background-color: var(--surface-navigation-hover); color: var(--text-heading); }
+/* A tag sidebar's New group sits centred under a hairline after the last group, a ghost button until pointed at. */
+.sidebar-add-group { display: flex; justify-content: center; margin-top: var(--space-4); padding-top: var(--space-4); border-top: var(--border-width) solid var(--border-default); }
+button.sidebar-add-group-button { display: inline-flex; align-items: center; gap: var(--space-2); border-color: transparent; background: none; color: var(--text-secondary); font-weight: 400; }
+button.sidebar-add-group-button:hover:not(:disabled) { border-color: transparent; background-color: var(--surface-navigation-hover); color: var(--text-heading); }
 .tree-item:focus-visible > .tree-row { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: -1px; }
 /* A picked row is a raised card. */
 .tree-item[aria-selected="true"] > .tree-row { background-color: var(--surface-default); color: var(--text-heading); box-shadow: var(--shadow-item); font-weight: 500; }
