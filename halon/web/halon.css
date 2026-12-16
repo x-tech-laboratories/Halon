@@ -145,10 +145,12 @@ button.link {
 }
 
 /* An icon button is a row-high square holding a glyph, bordered like any default button. */
+/* An icon button is a square as tall as every other control, so a row of buttons and fields lines up; its icon is
+   under half its height. */
 button.icon {
   justify-content: center;
-  width: var(--row-height);
-  height: var(--row-height);
+  width: var(--control-height);
+  height: var(--control-height);
   padding: 0;
   border-color: var(--border-default);
   color: var(--text-secondary);
@@ -156,8 +158,18 @@ button.icon {
   line-height: 1;
 }
 button.icon:hover:not(:disabled) { border-color: var(--accent); color: var(--text-heading); }
+button.icon > .line-icon { width: 18px; height: 18px; }
+/* Icon buttons drawn smaller than a control, in chips, tree rows, table tools and the rich text toolbar, keep the small icon. */
+:is(.chip, .tree-row, .table-tools-inner, .rich-text-toolbar) button.icon > .line-icon { width: var(--icon-size-small); height: var(--icon-size-small); }
 /* A close, clear or remove button turns the danger color while pointed at. */
 button.icon.remove:hover:not(:disabled) { color: var(--status-danger); }
+/* A row's actions as icons are flat like its text ones: a square as tall as the row, with no border until pointed at. */
+.row-actions button.icon { width: var(--row-height); height: var(--row-height); padding: 0; border-color: transparent; }
+.row-actions button.icon:hover:not(:disabled) { border-color: var(--border-default); }
+.row-actions button.icon.danger:hover:not(:disabled) { border-color: var(--status-danger); }
+/* A table's actions column is as wide as its buttons on one line, unless the app gives it a width. */
+:is(th, td).actions-cell { width: 1%; white-space: nowrap; }
+td.actions-cell > .row-actions { flex-wrap: nowrap; }
 
 /* A pressed toggle, such as a filter that is on, takes the accent on its border and text. */
 button[aria-pressed="true"]:not(.segmented > button) { border-color: var(--accent); color: var(--accent); }
@@ -189,9 +201,10 @@ input.filter { min-width: 220px; }
 /* A search box is a form with its field and submit button side by side, filling the room it is given. */
 .search-box { display: flex; flex: 1; align-items: center; gap: var(--space-2); min-width: 0; margin: 0; }
 .search-box input { flex: 1; min-width: 0; }
-.topbar .search-box { max-width: 640px; }
+/* A search with suggestions keeps its field in a wrapper, which fills the box in the field's place. */
+.search-box > .suggest-wrap { flex: 1; }
 /* A search box with no submit button is a bare filter field; in the top bar it fills the room the same way. */
-.topbar > input.filter { flex: 1; max-width: 640px; }
+.topbar > input.filter { flex: 1; }
 /* Width presets for short entries such as a count or a number of minutes, winning over a form row's full width. */
 .input-xs { flex: none; width: 72px !important; }
 .input-sm { flex: none; width: 120px !important; }
@@ -330,6 +343,8 @@ input[type="checkbox"][role="switch"]:disabled { opacity: 0.5; cursor: not-allow
 .sidebar ul.tree > .tree-item + .tree-item { margin-top: var(--space-5); padding-top: var(--space-5); border-top: var(--border-width) solid var(--border-default); }
 /* Links above the sidebar's tree, such as its views, are tree rows ruled off from it; the open one is raised like a section link. */
 .sidebar-nav { display: flex; flex: none; flex-direction: column; gap: var(--space-1); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border-default); }
+/* The pages' rows stay in place while the app's own sidebar content, such as a long tree, scrolls under them. */
+.sidebar-content > .sidebar-nav { position: sticky; top: 0; z-index: 1; background-color: var(--surface-navigation); }
 /* The sidebar's foot stays at the bottom however few or many rows sit above it, ruled off from them: the app's own rows,
    then the theme, the account and Settings, last. */
 .sidebar-foot { display: flex; flex: none; flex-direction: column; gap: var(--space-1); margin-top: auto; padding: var(--space-4) 0; border-top: var(--border-width) solid var(--border-default); }
@@ -376,8 +391,8 @@ main.with-side-pane > .main-pane { min-width: 0; padding: 28px var(--space-8) 80
 .side-pane:has(.side-pane-body) { padding-bottom: 0; overflow: hidden; }
 .side-pane-body { display: flex; flex: 1; flex-direction: column; gap: var(--space-6); min-height: 0; margin: 0 calc(-1 * var(--space-6)); padding: 0 var(--space-6) var(--space-6); overflow-y: auto; }
 .side-pane-head { display: flex; flex: none; align-items: center; gap: var(--space-4); }
-/* Moved into the top bar, the header spans the pane below it and is bordered off like the pane. */
-.topbar > .side-pane-head { align-self: stretch; width: var(--side-pane-width, 360px); margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-6)) calc(-1 * var(--space-4)) auto; padding: 0 var(--space-6); border-left: var(--border-width) solid var(--border-hover); background-color: var(--surface-secondary); }
+/* Moved into the top bar, the header spans the pane below it and is bordered off like the pane, and stays last there, so tools the app adds later never land after it. */
+.topbar > .side-pane-head { order: 1; align-self: stretch; width: var(--side-pane-width, 360px); margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-6)) calc(-1 * var(--space-4)) auto; padding: 0 var(--space-6); border-left: var(--border-width) solid var(--border-hover); background-color: var(--surface-secondary); }
 /* The side pane's grab bar runs down its left edge. */
 .side-pane > .resize-handle { position: absolute; top: 0; bottom: 0; left: 0; }
 
@@ -397,8 +412,8 @@ body.contained main.fill { display: grid; grid-template-rows: minmax(0, 1fr); gr
 /* A child marked fills, such as a board under the page's heading and tools, takes the height left and scrolls by itself while the blocks above it stay put, spaced by the gap; a wrapper on the way to it is marked fills too. */
 body.contained main:not(.with-side-pane):has(> .fills), body.contained main.with-side-pane > .main-pane:has(> .fills), body.contained .fills:has(> .fills) { display: flex; flex-direction: column; gap: var(--space-5); }
 body.contained :is(main, .main-pane, .fills):has(> .fills) > * { flex: none; }
-/* The heading keeps its usual place against the block under it, so the tools sit where they do on a page without fills. */
-body.contained :is(main, .main-pane, .fills):has(> .fills) > .page-head + * { margin-top: calc(-1 * var(--space-5)); }
+/* The heading keeps its usual gap to the block under it, so the tools sit where they do on a page without fills. */
+body.contained :is(main, .main-pane, .fills):has(> .fills) > .page-head + * { margin-top: calc(var(--space-6) - var(--space-5)); }
 /* On a phone there is no room to keep blocks still, so the page scrolls as a whole and the child takes the height it needs. */
 @media (min-width: 641px) {
   body.contained main:not(.with-side-pane):has(> .fills), body.contained main.with-side-pane > .main-pane:has(> .fills), body.contained .fills:has(> .fills) { overflow: hidden; }
@@ -448,7 +463,9 @@ body.logged-out main { margin-left: var(--space-2); }
 
 /* ── Panels, tabs and headers ─────────────────────────────────────────────── */
 
-/* A panel and a stack space their children with their gap, so no block inside needs a margin of its own. */
+/* A panel and a stack space their children with their gap, so no block inside needs a margin of its own. Cards, panels
+   and tables lie flat, bounded by their hairline alone; only what floats over the page (menus, dialogs, toasts) casts a
+   shadow, which also spares slow GPUs. */
 .panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -459,10 +476,14 @@ body.logged-out main { margin-left: var(--space-2); }
   border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-default);
   background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
 }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; min-height: var(--control-height); }
 .panel-tools { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; }
+/* A panel that folds (X-App's Section with fold): its chevron before the title, the head a click target, its tools kept right. */
+.panel.folds > .panel-head { justify-content: flex-start; gap: var(--space-2); cursor: pointer; }
+/* A folded panel shows its head alone. */
+.panel.folded > :not(.panel-head) { display: none; }
+.panel.folds > .panel-head > .panel-tools { margin-left: auto; }
 /* A panel's title stays in view while the rest of the panel scrolls under it. */
 .panel > .panel-head { position: sticky; top: var(--sticky-top, var(--frame-height)); z-index: 2; margin-block: calc(-1 * var(--space-4)); padding-block: var(--space-4); background-color: var(--surface-default); }
 /* A panel inside another keeps its title in place so the outer title stays on top. */
@@ -470,6 +491,11 @@ body.logged-out main { margin-left: var(--space-2); }
 /* A compact panel, such as a short list over a board, sits tight around its head and rows, its head scrolling with it. */
 .panel.compact { gap: var(--space-2); padding-block: var(--space-3); }
 .panel.compact > .panel-head { position: static; min-height: var(--row-height); margin-block: 0; padding-block: 0; }
+/* A table's sticky headings and buttons inside a panel stay just under the panel's sticky title instead of behind it. */
+.panel:not(.compact, .panel .panel) { --panel-head-height: var(--control-height); }
+.panel:not(.compact, .panel .panel):has(> .panel-head > .panel-tools) { --panel-head-height: calc(var(--control-height) + 2 * var(--space-4)); }
+.panel:has(> .panel-head) .table-wrap.sticky-head thead th,
+.panel:has(> .panel-head) .table-wrap.sticky-head > .table-tools { top: calc(var(--sticky-top, var(--frame-height)) + var(--panel-head-height, 0px)); }
 /* In a box that scrolls by itself, titles stick flush with that box's top edge instead of under the top bar. */
 body.contained main { --sticky-top: -28px; }
 .side-pane { --sticky-top: calc(-1 * var(--space-6)); }
@@ -484,9 +510,14 @@ body.contained main { --sticky-top: -28px; }
 .stack.tight { gap: var(--space-5); }
 
 .page-head { display: grid; gap: var(--space-4); }
+/* What follows a page's title straight in main sits the page's gap below it, as a .page's or .stack's gap already puts it. */
+:is(main, .main-pane) > .page-head + * { margin-top: var(--space-6); }
 .page-title { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
 .page-title h1 { overflow-wrap: anywhere; }
 .page-title.spread { justify-content: space-between; }
+/* A link in a page or panel title reads as the title, turning the accent colour when pointed at or focused. */
+:is(.page-title, .panel-head) :is(h1, h2, h3, h4) a { color: inherit; text-decoration: none; }
+:is(.page-title, .panel-head) :is(h1, h2, h3, h4) a:is(:hover, :focus-visible) { color: var(--accent); }
 .page-head p { margin: 0; }
 .head-actions { display: flex; gap: var(--space-4); flex-wrap: wrap; }
 /* A heading may open with a wide banner picture and put an avatar beside its title and subtitle. */
@@ -539,6 +570,8 @@ body.contained main { --sticky-top: -28px; }
 :is(.tabs, .segmented) > :not(:first-child) { margin-left: calc(-1 * var(--border-width)); }
 :is(.tabs, .segmented) > :first-child { border-top-left-radius: var(--radius-small); border-bottom-left-radius: var(--radius-small); }
 :is(.tabs, .segmented) > :last-child { border-top-right-radius: var(--radius-small); border-bottom-right-radius: var(--radius-small); }
+/* Joined buttons are buttons, so they keep a button's face on any surface, such as the sidebar; tabs stay see-through. */
+.segmented > button, .segmented > .button { background-color: var(--surface-default); }
 /* A hovered or chosen member rises over its neighbours so its whole border shows. */
 .tab:hover, .segmented > button:hover:not(:disabled), .segmented > .button:hover { z-index: 1; border-color: var(--accent); color: var(--text-body); }
 .tab.active, .segmented > button:is([aria-pressed="true"], [aria-checked="true"]) { z-index: 1; border-color: var(--accent); background-color: var(--accent); color: var(--text-on-fill); }
@@ -604,7 +637,15 @@ body.contained main { --sticky-top: -28px; }
 .badge.tone-info, .chip-info { background-color: var(--status-info); color: var(--text-on-fill); }
 /* Warning is light in both schemes and takes near-black text (§3.5). */
 .badge.tone-warn { background-color: var(--fill-warning); color: var(--text-on-light); }
-.badge.tone-none { background-color: var(--surface-secondary); color: var(--text-secondary); }
+/* A state is always filled: a grey state, such as Queued or Stopped, in a darker grey than a fact, so it never reads as one. */
+.badge.tone-none { background-color: var(--text-tertiary); color: var(--text-on-fill); }
+/* A badge with no tone is a fact, such as "2 hours ago" or "3.2 GB": the light grey of the base badge. */
+/* A label and its value in one badge, as on shields.io: the label half in the fact's light grey, the value half filled
+   in its state's tone, or white for a plain fact. */
+.split-badge { display: inline-flex; align-items: stretch; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); overflow: hidden; white-space: nowrap; }
+.split-badge > .badge { border-radius: 0; }
+.split-badge > .badge-label { background-color: var(--surface-secondary); color: var(--text-secondary); }
+.split-badge > .badge:not(.badge-label):not([class*="tone-"]) { background-color: var(--surface-default); color: var(--text-body); }
 /* A small caps badge, such as a state on a board card. */
 .badge.caps { padding: var(--space-1) var(--space-3); font-size: var(--text-label); font-weight: 600; letter-spacing: var(--letter-spacing-caps); text-transform: uppercase; }
 .chips { display: flex; gap: var(--space-3); flex-wrap: wrap; }
@@ -636,7 +677,6 @@ button.chip:hover { border-color: var(--border-default); color: var(--text-headi
   border-left: 3px solid var(--border-default);
   border-radius: var(--radius-default);
   background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
   color: var(--text-body);
   text-decoration: none;
   transition: border-color var(--duration-fast);
@@ -671,6 +711,13 @@ a.tile:hover { border-top-color: var(--border-hover); border-right-color: var(--
 .all-good { color: var(--status-success); padding: var(--space-5) 0; }
 
 .plain-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
+/* Search results scroll once they are longer than a few, so a long search never pushes the form below it down the page. */
+.result-list { max-height: 16rem; overflow-y: auto; }
+/* One search result: its name and details at one end and what to do with it at the other; a result that is itself the button fills the row. */
+.result-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+button.result-row { width: 100%; height: auto; text-align: left; }
+/* A bulleted or numbered list kept close to the text around it. */
+.close-list { margin: 0; padding-left: var(--space-7); }
 
 /* A dragged list row's landing place is a line above or below the row under it, or a ring when it drops inside; the line is its own layer, so no row fill or bar hides it. */
 :is(.drop-before, .drop-after):not(tr, th) { position: relative; }
@@ -687,7 +734,6 @@ a.tile:hover { border-top-color: var(--border-hover); border-right-color: var(--
   border-left: 3px solid var(--border-default);
   border-radius: var(--radius-default);
   background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
   color: var(--text-body);
   font-size: var(--text-control);
   text-decoration: none;
@@ -704,7 +750,8 @@ button.card { width: 100%; height: auto; font-weight: 400; line-height: var(--li
 
 /* ── Avatars and media tiles ──────────────────────────────────────────────── */
 
-/* An avatar is a round picture, or the name's first letter on a quiet disc when there is none. */
+/* An avatar is a picture in a rounded square, or the name's first letter on a quiet square when there is none. Pictures
+   are never circles anywhere: rounded rectangles or squares only. */
 .avatar {
   display: inline-flex;
   flex: none;
@@ -712,14 +759,16 @@ button.card { width: 100%; height: auto; font-weight: 400; line-height: var(--li
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--radius-default);
   background-color: var(--surface-secondary);
   font-size: var(--text-control);
   object-fit: cover;
   vertical-align: middle;
 }
-.avatar-small { width: 24px; height: 24px; font-size: var(--text-label); }
+.avatar-small { width: 24px; height: 24px; border-radius: var(--radius-small); font-size: var(--text-label); }
 .avatar-large { width: 72px; height: 72px; font-size: var(--text-h2); }
+/* A tag's small picture keeps the same room before its name as a colour dot. */
+.tag-sidebar-tag > .avatar { margin-right: var(--space-3); }
 .avatar-initial { color: var(--accent); font-weight: 700; line-height: 1; }
 
 /* Tiles fill the width in columns, each a picture with its title and lines under it, about 240px wide unless small or large. */
@@ -778,8 +827,15 @@ button.card { width: 100%; height: auto; font-weight: 400; line-height: var(--li
 .media-line { overflow: hidden; color: var(--text-secondary); font-size: var(--text-caption); text-overflow: ellipsis; white-space: nowrap; }
 .media-line a { color: inherit; text-decoration: none; }
 .media-line a:hover { color: var(--accent); }
+/* A tile's values run on after its title, parted by a bold dot and kept two lines high; a label names each in a fainter tone. */
+.media-facts { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
+.media-fact { white-space: nowrap; }
+.media-dot { font-weight: 700; }
+.media-fact-label { color: var(--text-tertiary); }
 .media-actions { position: absolute; right: 0; bottom: 0; display: flex; gap: var(--space-1); }
 .media-lead { flex: none; min-width: 2ch; color: var(--text-secondary); font-size: var(--text-caption); font-variant-numeric: tabular-nums; text-align: right; }
+/* In a grid a tile's number, such as its place in a playlist, sits in quiet grey before its title. */
+.media-title-lead { margin-right: var(--space-2); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 /* As rows, each tile is a line with its picture on the left and its words and buttons beside it. */
 .media-grid.media-rows { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .media-rows .media-tile { flex-direction: row; align-items: center; gap: var(--space-5); }
@@ -814,12 +870,17 @@ ul.tree-children { margin-left: var(--space-5); padding-left: var(--space-2); bo
   transition: background-color var(--duration-fast), color var(--duration-fast);
 }
 .tree-row:hover { background-color: var(--surface-navigation-hover); color: var(--text-heading); }
+/* A tag sidebar's New group sits centred under a hairline after the last group, a ghost button until pointed at. */
+.sidebar-add-group { display: flex; justify-content: center; margin-top: var(--space-4); padding-top: var(--space-4); border-top: var(--border-width) solid var(--border-default); }
+button.sidebar-add-group-button { display: inline-flex; align-items: center; gap: var(--space-2); border-color: transparent; background: none; color: var(--text-secondary); font-weight: 400; }
+button.sidebar-add-group-button:hover:not(:disabled) { border-color: transparent; background-color: var(--surface-navigation-hover); color: var(--text-heading); }
 .tree-item:focus-visible > .tree-row { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: -1px; }
 /* A picked row is a raised card. */
 .tree-item[aria-selected="true"] > .tree-row { background-color: var(--surface-default); color: var(--text-heading); box-shadow: var(--shadow-item); font-weight: 500; }
 .tree-item[aria-selected="true"] > .tree-row .tree-toggle { color: inherit; }
 /* A row's own buttons fit inside it, so they never make the row taller. */
 .tree-row button.icon { width: calc(var(--row-height) - var(--space-2)); height: calc(var(--row-height) - var(--space-2)); font-size: var(--icon-size-small); }
+.tree-row .segmented > button { height: calc(var(--row-height) - var(--space-2)); padding: 0 var(--space-3); font-size: var(--icon-size-small); }
 .tree-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tree-extra { display: flex; flex: none; align-items: center; gap: var(--space-2); color: var(--text-tertiary); font-size: var(--text-caption); font-variant-numeric: tabular-nums; }
 /* A heading row, such as a group over its tags, reads as a small caps label. */
@@ -986,7 +1047,7 @@ button.board-group-toggle:hover:not(:disabled) { background: none; color: var(--
 .board-phone-column { padding-bottom: var(--space-4); border-radius: var(--radius-default); background-color: var(--surface-secondary); }
 .board-phone-column > .board-column-head { position: static; margin: 0; }
 .board-phone-column > :not(.board-column-head) { margin: 0 var(--space-4); }
-.board-lane-card { display: grid; gap: var(--space-4); padding: var(--space-5); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-default); box-shadow: var(--shadow-card); }
+.board-lane-card { display: grid; gap: var(--space-4); padding: var(--space-5); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-default); }
 .board-lane-card > .board-lane-head { position: static; padding: 0; border: none; }
 .board-phone-cell { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-small); background-color: var(--surface-secondary); }
 .board-phone-cell.current { box-shadow: inset 2px 0 0 var(--accent); }
@@ -997,6 +1058,80 @@ button.board-group-toggle:hover:not(:disabled) { background: none; color: var(--
 @media (prefers-reduced-motion: reduce) {
   .board-card.drag-preview { transform: none; }
 }
+
+/* ── Card grids ───────────────────────────────────────────────────────────── */
+
+/* X-Libs' CardGrid: cards the reader arranges and resizes, laid out by react-grid-layout, which places each one itself. */
+/* The grid takes the width it is given and never widens its parent, whatever width its cards were last laid out at. */
+.card-grid { position: relative; min-width: 0; contain: inline-size; }
+.card-grid .react-grid-layout { position: relative; transition: height var(--duration-slow); }
+.card-grid-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-default);
+  background-color: var(--surface-default);
+  color: var(--text-body);
+  overflow: hidden;
+}
+.card-grid .react-grid-item { transition: transform var(--duration-slow), width var(--duration-slow), height var(--duration-slow); }
+.card-grid .react-grid-item.resizing,
+.card-grid .react-grid-item.react-draggable-dragging { transition: none; z-index: 3; box-shadow: var(--shadow-floating); }
+.card-grid .react-grid-item.dropping { visibility: hidden; }
+/* Where the card will land, drawn as the accent's outline. */
+.card-grid .react-grid-placeholder {
+  border: var(--border-width) dashed var(--accent);
+  border-radius: var(--radius-default);
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: none;
+  z-index: 2;
+  transition-duration: var(--duration-fast);
+  user-select: none;
+}
+.card-grid-body { flex: 1 1 auto; min-height: 0; padding: var(--space-5) var(--space-6); overflow: auto; }
+/* The handle sits in the card's top corner, quiet until the card is pointed at or the handle has focus. */
+button.card-grid-handle {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+  height: auto;
+  padding: var(--space-2);
+  border-color: transparent;
+  background: none;
+  color: var(--text-secondary);
+  cursor: grab;
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+.card-grid-item:hover > button.card-grid-handle, button.card-grid-handle:focus-visible { opacity: 1; }
+.react-draggable-dragging > button.card-grid-handle { cursor: grabbing; }
+.card-grid-item > .react-resizable-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--space-7);
+  height: var(--space-7);
+  cursor: se-resize;
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+.card-grid-item:hover > .react-resizable-handle { opacity: 1; }
+/* A grid that cannot be arranged right now keeps its resize corner out of sight. */
+.card-grid-item.react-resizable-hide > .react-resizable-handle { display: none; }
+.card-grid-item > .react-resizable-handle::after {
+  content: "";
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  width: var(--space-3);
+  height: var(--space-3);
+  border-right: 2px solid var(--text-secondary);
+  border-bottom: 2px solid var(--text-secondary);
+}
+/* A phone lists the cards in a column, each as tall as its content. */
+.card-grid.is-phone { display: grid; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
 
 /* ── Forms and settings ───────────────────────────────────────────────────── */
 
@@ -1019,6 +1154,92 @@ button.board-group-toggle:hover:not(:disabled) { background: none; color: var(--
 .form-row label { padding-top: var(--space-3); }
 .form-row input:not([type="checkbox"]):not([type="radio"]), .form-row select, .form-row textarea { width: 100%; max-width: 560px; }
 .form-row p { margin: var(--space-2) 0 0; }
+
+/* Controls that make one value, joined edge to edge, each an equal share of the row: an amount and its unit.
+   Buttons and a .joined-text piece (such as "=") keep their own size. */
+.joined { display: flex; align-items: stretch; min-width: 0; }
+.joined > * { flex: 1 1 0; min-width: 0; }
+.joined > :is(button, .joined-text) { flex: none; }
+/* A number field's buttons come on top of its share, so its number is as wide as each control beside it. */
+.joined > .number-field-inputs { flex: 1 1 calc(2 * var(--control-height)); }
+/* A number and its unit: the unit, spelled out or a dropdown of units, joined after the stepper. Where the field fills its
+   column, as in a setting row, the unit is as wide as the whole stepper; elsewhere each keeps its own width. */
+.joined.number-unit { display: inline-flex; }
+.joined.number-unit > * { flex: none; }
+.joined.number-unit > .joined-text { justify-content: center; }
+.setting-row .joined.number-unit > * { flex: 1 1 0; }
+.joined > :not(:first-child) { margin-left: calc(-1 * var(--border-width)); }
+.joined > :is(input, select, button, .joined-text), .joined :is(.number-field-inputs, .suggest-wrap) > :is(input, button) { border-radius: 0; }
+.joined > :is(input, select, button, .joined-text):first-child, .joined > :first-child > :is(input, button):first-child { border-top-left-radius: var(--radius-small); border-bottom-left-radius: var(--radius-small); }
+.joined > :is(input, select, button, .joined-text):last-child, .joined > :last-child > :is(input, button):last-of-type { border-top-right-radius: var(--radius-small); border-bottom-right-radius: var(--radius-small); }
+.joined :is(input, select, button):is(:hover, :focus) { position: relative; z-index: 1; }
+.joined > :is(select, input, .suggest-wrap) { width: auto; }
+.joined .number-field-inputs { display: flex; }
+.joined .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+.joined-text { display: flex; align-items: center; padding: 0 var(--space-4); border: var(--border-width) solid var(--border-default); background-color: var(--surface-secondary); color: var(--text-secondary); white-space: nowrap; }
+
+/* A table inside a form, such as a food's other units: its columns split the width evenly and every control fills its cell. */
+.form-table table { table-layout: fixed; width: 100%; }
+.form-table :is(th, td) { padding-inline: var(--space-2); }
+.form-table td :is(select, .suggest-wrap, .number-field-inputs), .form-table td input:not([type="checkbox"]):not([type="radio"]) { width: 100%; }
+.form-table td .number-field-inputs { display: flex; }
+.form-table td .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+
+/* A table's action column, such as a × that removes each row, keeps one button's width, its button at the end under the table's tools. */
+:is(th, td).action-cell { width: calc(var(--control-height) + 2 * var(--space-2)); text-align: right; }
+
+/* A row moved by its grip: the grip sits in the room before the first cell's content and is the only place a drag starts,
+   so the row's fields keep their own text selection; focused, the arrow keys move the row. */
+tbody td:has(> .row-grip) { position: relative; }
+@media (min-width: 641px) {
+  tbody td:has(> .row-grip):not(.tree-cell) { padding-inline-start: var(--space-6); }
+}
+td.tree-cell:has(> .row-grip) { padding-inline-start: calc(var(--space-6) + var(--space-5) + var(--tree-depth, 0) * (var(--space-7) + var(--space-2))); }
+button.row-grip { position: absolute; top: 50%; left: var(--space-1); display: inline-flex; align-items: center; justify-content: center; width: var(--space-5); height: var(--space-7); min-height: 0; padding: 0; border: none; background: none; color: var(--text-secondary); transform: translateY(-50%); cursor: grab; }
+button.row-grip:hover { color: var(--text-heading); }
+button.row-grip:active { cursor: grabbing; }
+button.row-grip > svg { width: var(--icon-size-small); height: var(--icon-size-small); flex: none; }
+tbody tr[draggable="true"]:has(> td > .row-grip) > td:first-child::after { content: none; }
+
+/* A section of a form or of settings: its heading over a card whose rows are parted by lines, its first and last rows as far
+   from the card's top and bottom (its padding and theirs) as its rows are from its sides. */
+.form-section { display: grid; gap: var(--space-3); }
+.form-section-card { padding: var(--space-4) var(--space-6); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-default); }
+.form-sections { display: grid; gap: var(--space-7); max-width: 48rem; }
+/* In a dialog the sections take its whole width, which already keeps them readable. */
+.dialog-body .form-sections { max-width: none; }
+/* A section inside another's card, such as a settings group in a settings section, joins that card rather than making its own. */
+.form-section-card .form-section-card { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.setting-row > textarea { width: 100%; }
+.form-table td.unit-cell { color: var(--text-secondary); }
+
+/* Image picker: one picture as a square tile. Empty, a dashed tile to click or drop on; with a picture, Choose another
+   and Remove at its bottom centre, shown on hover or keyboard focus and always on a touch screen. */
+.image-picker { position: relative; width: 112px; aspect-ratio: 1; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-secondary); color: var(--text-secondary); overflow: hidden; }
+.image-picker > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+button.image-picker { height: auto; min-height: 0; padding: 0; font: inherit; }
+.image-picker.empty { display: grid; place-items: center; align-content: center; gap: var(--space-2); border-style: dashed; font-size: var(--text-caption); text-align: center; cursor: pointer; }
+.image-picker.empty.drop-over { border-color: var(--accent); color: var(--accent); }
+.image-picker.empty > .line-icon { width: 32px; height: 32px; }
+.image-picker-actions { position: absolute; right: 0; bottom: var(--space-2); left: 0; display: flex; justify-content: center; gap: var(--space-2); transition: opacity 120ms; }
+.image-picker-actions > button.icon { width: 28px; height: 28px; background-color: var(--surface-default); box-shadow: var(--shadow-card); }
+@media (hover: hover) { .image-picker:not(:hover):not(:focus-within) .image-picker-actions { opacity: 0; } }
+
+/* Tag picker: the chosen tags as chips inside one field box that is also the search; each chip shows its whole path,
+   parents fainter and parted by chevrons; typing opens the tag tree below, the chosen ones ticked. */
+.tag-picker { position: relative; }
+.tag-picker-box { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-1) var(--space-3); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); background-color: var(--surface-default); cursor: text; }
+.tag-picker-box:focus-within { border-color: var(--border-focus); }
+.tag-path { display: inline-flex; align-items: center; }
+.tag-path > span { display: inline-flex; align-items: center; }
+.tag-path > .tag-parent { opacity: 0.75; }
+.tag-path .line-icon { width: 14px; height: 14px; margin: 0 1px; opacity: 0.7; }
+/* X-App's TagPicker puts a TreePicker field inside the box, bare; its list ticks the chosen tags. */
+.tag-picker-box > .tree-picker { flex: 1 1 4rem; min-width: 4rem; }
+.tag-picker-box .tree-picker-field:not([type="checkbox"]):not([type="radio"]) { width: 100%; height: 26px; padding: 0; border: 0; background: none; box-shadow: none; outline: none; }
+/* A picker that ticks several, such as a channel's groups, carries a checkbox on every item, as a ticking menu does. */
+.tree-picker-list.checkable .menu-item { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-3); }
+.tree-picker-list.checkable .menu-item[aria-checked="true"] { color: var(--text-body); font-weight: 400; }
 .field-error { font-weight: 600; }
 .form-actions {
   position: sticky;
@@ -1045,14 +1266,16 @@ button.board-group-toggle:hover:not(:disabled) { background: none; color: var(--
 .settings-outline-link { padding: var(--space-1) var(--space-4); border-left: 2px solid transparent; border-radius: 0 var(--radius-small) var(--radius-small) 0; color: var(--text-body); font-size: var(--text-control); text-decoration: none; }
 .settings-outline-link:hover { background-color: var(--surface-secondary); color: var(--text-heading); }
 .settings-outline-link[aria-current] { border-left-color: var(--accent); background-color: var(--surface-secondary); color: var(--text-heading); font-weight: 500; }
-.settings-sections { display: grid; gap: var(--space-8); min-width: 0; }
-.settings-category { display: grid; gap: var(--space-7); }
+/* One column that never grows past the page, so a wide control in a row cannot push the whole page sideways on a phone. */
+.settings-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); min-width: 0; }
+.settings-category { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
 .settings-category-heading { margin: 0; padding-bottom: var(--space-3); border-bottom: var(--border-width) solid var(--border-default); color: var(--text-heading); font-size: var(--text-h2); font-weight: 600; }
 .settings-section { scroll-margin-top: var(--space-5); }
 @container (max-width: 720px) {
   .settings-layout { grid-template-columns: minmax(0, 1fr); }
-  .settings-outline { position: static; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); max-height: none; }
-  .settings-outline-category { display: flex; flex-wrap: wrap; align-items: center; }
+  /* Above the sections the outline keeps its tree: each category's heading over its links, the categories side by side
+     in as many columns as fit. */
+  .settings-outline { position: static; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); align-items: start; gap: var(--space-5) var(--space-6); max-height: none; }
 }
 
 /* An outline of a page's sections, such as an article's headings, marks the one being read with the accent edge the
@@ -1066,39 +1289,49 @@ button.board-group-toggle:hover:not(:disabled) { background: none; color: var(--
 .outline-link:hover { color: var(--text-heading); }
 .outline-link[aria-current] { border-left-color: var(--accent); color: var(--accent); font-weight: 500; }
 
-.settings-group { display: grid; gap: var(--space-4); }
+.settings-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .settings-heading {
-  margin: 0;
+  margin: 0 0 var(--space-2);
   color: var(--text-secondary);
   font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;
 }
+/* One row of a form or of settings: its name and description at the left, its control in a column at the right that
+   every control fills, rows parted by a line. A switch, a button or row actions keep their size at the column's end. */
 .setting-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding: var(--space-5) var(--space-6);
-  border: var(--border-width) solid var(--border-default);
-  border-radius: var(--radius-default);
-  background-color: var(--surface-default);
-  box-shadow: var(--shadow-card);
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--border-default);
 }
+.setting-row:last-child { border-bottom: none; }
 label.setting-row { cursor: pointer; }
-.setting-text { display: flex; flex: 1; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.setting-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .setting-label { color: var(--text-heading); font-size: var(--text-control); font-weight: 500; }
 .setting-hint { margin: 0; color: var(--text-tertiary); font-size: var(--text-caption); }
 .setting-text .path { font-family: var(--font-family-monospace); }
-.setting-row > button, .setting-row > select, .setting-row > .segmented { flex: none; }
-.setting-row > .row-actions { flex: none; flex-wrap: nowrap; }
+.setting-row > :not(.setting-text) { width: 100%; min-width: 0; max-width: none; }
+.setting-row > :is(input[type="checkbox"], button, .row-actions) { justify-self: end; width: auto; }
+/* The image picker's tile keeps its size at the column's end too. */
+.setting-row > .image-picker, .setting-row > button.image-picker { justify-self: end; width: 112px; }
+.setting-row > .row-actions { flex-wrap: nowrap; }
+.setting-row > .segmented { display: flex; }
+.setting-row > .segmented > button { flex: 1 1 0; min-width: 0; justify-content: center; }
+.setting-row .number-field-inputs { display: flex; }
+.setting-row .number-field-inputs > input { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+/* A list, such as a table of a food's other units, takes the row's whole width under its name and description. */
+.setting-row.list { grid-template-columns: minmax(0, 1fr); }
 .setting-label, .setting-hint { overflow-wrap: anywhere; }
 /* On a phone a setting's control goes under its text, so a long label or a pair of buttons never widens the page. */
 @media (max-width: 700px) {
-  .setting-row { flex-wrap: wrap; }
-  .setting-row > .setting-text { flex-basis: 100%; }
+  .setting-row { grid-template-columns: minmax(0, 1fr); }
+  .setting-row > :is(input[type="checkbox"], button, .row-actions) { justify-self: start; }
   .setting-row > .row-actions { flex-wrap: wrap; }
+  .setting-row > .segmented > button { height: auto; min-height: var(--control-height); padding-block: var(--space-2); line-height: 1.2; white-space: normal; }
 }
 
 /* A date, its optional time and its clear button make one joined control, shaped like a segmented switch. */
@@ -1231,7 +1464,13 @@ select.tree-select selectedcontent .tree-option-path { display: inline; }
 
 /* ── Tables ───────────────────────────────────────────────────────────────── */
 
-.table-wrap { overflow-x: auto; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); box-shadow: var(--shadow-card); }
+/* A table's control row above it: the app's own tools first, then the table's own (clear filters, group by, columns,
+   add) at the far end, wrapping onto more lines on a narrow screen. */
+/* A table with its control row is one block, the row as far above the table as the page's title is above the row. */
+.table-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.table-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.table-bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-left: auto; }
+.table-wrap { overflow-x: auto; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); }
 /* A scrolling or virtual table scrolls inside its own box under headings that stay put, and a virtual one's spacer rows stay blank. */
 .table-wrap:is(.scroll, .virtual) { min-height: 0; overflow: auto; }
 .table-wrap:is(.scroll, .virtual) thead th { position: sticky; top: 0; z-index: 1; }
@@ -1269,6 +1508,17 @@ th .sort:hover, th[aria-sort="ascending"], th[aria-sort="descending"] { color: v
 .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .actions-cell { text-align: right; }
 .row-actions { display: inline-flex; gap: var(--space-1); justify-content: flex-end; flex-wrap: wrap; }
+/* Controls side by side, wrapping onto new lines at phone width, such as a field with its Save and Remove buttons. */
+.inline-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
+/* Two ends of a line, such as a name and its buttons, pushed apart and wrapping on a phone. */
+.spread-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+/* A dropdown in a row of controls takes the row's space instead of widening the page; its width of 0 keeps its longest
+   option out of the row's minimum size, and its flex basis sets the size it asks for. */
+.inline-row > select { flex: 1 1 12rem; width: 0; min-width: 0; max-width: 100%; }
+/* A row of fields, some with a label above: every input, select and button sits on one bottom line, and a select keeps
+   its own width. */
+.inline-row.fields { align-items: flex-end; }
+.inline-row.fields > select { flex: none; width: auto; }
 /* While rows are picked, a bar floats at the foot of the page with their count and actions. */
 .selection-bar {
   position: fixed;
@@ -1316,7 +1566,8 @@ body.has-status-bar:has(.selection-bar) .toasts { bottom: calc(var(--row-height)
 .table-tools-inner button.icon { width: 20px; height: 20px; padding: 0; color: var(--text-secondary); }
 .table-tools-inner svg { fill: currentColor; }
 /* The last heading leaves room for the tools instead of running under them. */
-.table-wrap:has(> .table-tools) thead th:last-child { padding-right: calc(var(--space-5) + var(--row-height) + var(--space-2)); }
+/* The last heading keeps room for the tools over it, as wide as X-App measures them, or one button's room otherwise. */
+.table-wrap:has(> .table-tools) thead th:last-child { padding-right: calc(var(--table-tools-width, calc(var(--space-5) + var(--row-height))) + var(--space-2)); }
 /* A fitted table shrinks its columns to the room it has, cutting off what does not fit. */
 .table-wrap.fit > table { table-layout: fixed; }
 .table-wrap.fit :is(th, td) { overflow: hidden; text-overflow: ellipsis; }
@@ -1346,6 +1597,8 @@ th .filter-button {
 th .filter-button:hover:not(:disabled) { color: var(--text-heading); }
 th:hover .filter-button, th .filter-button:focus-visible, th .filter-button[aria-expanded="true"], th .filter-button.active { visibility: visible; }
 th .filter-button.active, th .filter-button.active:hover:not(:disabled) { color: var(--accent); }
+/* A right-aligned heading's filter button sits at the cell's start, so the label ends where the numbers under it end. */
+th.number .filter-button { position: absolute; top: 50%; left: var(--space-3); margin: 0; transform: translateY(-50%); }
 @media (hover: none) { th .filter-button { visibility: visible; } }
 
 /* A dragged column fades, and a line on the near edge of another shows where it will land. */
@@ -1365,7 +1618,7 @@ tbody tr.group-row > th {
 }
 /* A group's count follows its name, quieter than it. */
 .group-count { color: var(--text-tertiary); font-weight: 400; font-variant-numeric: tabular-nums; }
-tr.group-row .group-count { margin-left: var(--space-3); }
+tr.group-row .group-count, .panel-head .group-count { margin-left: var(--space-3); }
 
 /* A dragged row's landing place is a line above or below it, or a ring when it drops inside. */
 tbody tr.drop-before > td { box-shadow: inset 0 2px 0 var(--accent); }
@@ -1453,6 +1706,8 @@ td.tree-cell > :not(.tree-toggle, .tree-spacer) { display: inline-flex; align-it
 
 /* A line icon is drawn in the text's colour at the small icon size, and a spinning one turns while work is under way. */
 .line-icon { flex: none; width: var(--icon-size-small); height: var(--icon-size-small); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* A filled icon, such as Material Symbols, drawn in the text colour rather than stroked. */
+.line-icon.filled { fill: currentColor; stroke: none; }
 .spinning { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -1619,6 +1874,13 @@ td.tree-cell > :not(.tree-toggle, .tree-spacer) { display: inline-flex; align-it
 .menu-item:hover:not(:disabled):not([aria-disabled="true"]), .menu-item:focus-visible { background-color: var(--surface-navigation-hover); color: var(--text-heading); }
 .menu-item.danger { color: var(--status-danger); }
 .menu-item[aria-checked="true"] { color: var(--accent); font-weight: 600; }
+/* A menu item that ticks on and off carries a checkbox before its words, ticked or not, so what is picked shows at once. */
+.menu-item[role="menuitemcheckbox"][aria-checked] { color: var(--text-body); font-weight: 400; }
+.menu-item > .menu-check { flex: none; margin: 0; pointer-events: none; }
+.menu-item > .menu-check + .menu-label { flex: 1; }
+/* A menu button that shows words, such as the groups a channel is in, is a plain button with a caret after them. */
+button.menu-trigger-text { display: inline-flex; align-items: center; gap: var(--space-2); }
+button.menu-trigger-text > .caret { color: var(--text-secondary); font-size: var(--text-caption); }
 .menu-item[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .menu-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .menu-hint { flex: none; color: var(--text-tertiary); font-size: var(--text-label); }
@@ -1736,6 +1998,9 @@ button.menu-trigger { flex: none; background-color: var(--surface-default); colo
 .suggestions .menu-item[aria-selected="true"] { background-color: var(--surface-navigation-hover); color: var(--text-heading); }
 .suggestion-main, .suggestion-detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* A listed field: its suggesting field, then the values its source lists, or why there are none, close under it. */
+.listed-field { display: grid; gap: var(--space-1); min-width: 0; }
+
 /* A chip field: the chips picked, then a suggesting field with its Add button beside it. */
 .chip-field { display: grid; gap: var(--space-4); min-width: 0; }
 .chip-field-add { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
@@ -1751,6 +2016,9 @@ button.menu-trigger { flex: none; background-color: var(--surface-default); colo
 .tree-picker-list .menu-item.chosen { color: var(--accent); font-weight: 600; }
 .tree-picker-list .menu-item[aria-disabled="true"] { opacity: 1; color: var(--text-tertiary); cursor: default; }
 .tree-picker-empty { padding: var(--space-3) var(--space-4); color: var(--text-tertiary); }
+/* A searchable select's option groups head their options, and its blank choice, such as "None", reads quieter than a real one. */
+.tree-picker-heading { padding: var(--space-3) var(--space-4) var(--space-1) calc(var(--space-4) + var(--depth, 0) * var(--space-6)); overflow: hidden; color: var(--text-secondary); font-size: var(--text-caption); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.tree-picker-list .menu-item.tree-picker-blank:not(.chosen) { color: var(--text-secondary); }
 
 /* Rendered Markdown reads as prose: its own headings, lists, code, quotes and tables. */
 .markdown { font-size: var(--text-prose); line-height: var(--line-height-body); overflow-wrap: anywhere; }
@@ -1825,6 +2093,22 @@ body.resizing.vertical { cursor: row-resize; }
 .strip .cell-pass { background-color: var(--status-success); }
 .strip .cell-fail { background-color: var(--status-danger); }
 .strip .cell-none { background-color: var(--border-default); }
+/* A day grid: one row per item, its label then one cell per day, oldest on the left; --days sets the count. */
+.day-grid { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: var(--space-2) var(--space-4); align-items: center; margin: 0; padding: 0; list-style: none; }
+.day-grid > li { display: contents; }
+.day-grid-label { min-width: 0; max-width: 16rem; overflow: hidden; color: var(--text-secondary); font-size: var(--text-control); text-overflow: ellipsis; white-space: nowrap; }
+.day-grid-cells { display: grid; grid-template-columns: repeat(var(--days, 30), minmax(0, 1fr)); gap: 2px; min-width: 0; }
+.day-grid-cells .cell { min-width: 0; height: 14px; border-radius: 2px; }
+.day-grid-cells .cell-pass { background-color: var(--status-success); }
+.day-grid-cells .cell-warn { background-color: var(--status-warning); }
+.day-grid-cells .cell-fail { background-color: var(--status-danger); }
+.day-grid-cells .cell-none { background-color: var(--border-default); }
+.day-grid-axis { display: flex; justify-content: space-between; color: var(--text-tertiary); font-size: var(--text-label); }
+@media (max-width: 480px) {
+  .day-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
+  .day-grid-label { max-width: none; }
+  .day-grid > li:first-child > .day-grid-label { display: none; }
+}
 .meters { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 .meter-head { display: flex; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-1); font-size: var(--text-control); }
 .meter-value { color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1898,6 +2182,71 @@ body.resizing.vertical { cursor: row-resize; }
 .flow-swatch-critical { --swatch: var(--status-danger); }
 .flow-swatch-running { --swatch: var(--accent); }
 
+/* ── Dashboards ───────────────────────────────────────────────────────────── */
+
+/* X-Libs' Dashboards: a card fills its grid cell as a column, its title row over a body that takes the height left. */
+.dashboard-card { display: flex; flex-direction: column; gap: var(--space-4); height: 100%; min-height: 0; }
+.dashboard-card-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--control-height); }
+/* While the card can be moved, the grid's handle sits at the end of its title row, the same size and look as the card's
+   menu beside it. */
+.card-grid-item:has(.dashboard-card) > button.card-grid-handle {
+  top: calc(var(--space-5) + (var(--control-height) - var(--row-height)) / 2);
+  right: var(--space-6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--row-height);
+  height: var(--row-height);
+  padding: 0;
+  border-color: var(--border-default);
+  background-color: var(--surface-default);
+  opacity: 1;
+}
+.card-grid-item:has(.dashboard-card) > button.card-grid-handle:hover { border-color: var(--accent); color: var(--text-heading); }
+.card-grid-item:has(> .card-grid-handle) .dashboard-card-head { padding-right: calc(var(--row-height) + var(--space-2)); }
+.dashboard-card-title { min-width: 0; margin: 0; overflow: hidden; color: var(--text-heading); font-size: var(--text-control); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.dashboard-card-body { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: auto; }
+/* A chart in a card scales to the card's height as well as its width, its title left to the card's own. */
+.dashboard-card-body > .chart { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; padding: 0; border: none; background: none; }
+.dashboard-card-body > .chart > figcaption { display: none; }
+.dashboard-card-body > .chart > svg { flex: 1 1 0; min-height: 0; height: 100%; }
+.dashboard-card-body > .chart > .muted { margin: auto 0; text-align: center; }
+.dashboard-card-body > .donut > .donut-body { flex: 1 1 auto; flex-wrap: nowrap; min-height: 0; }
+.dashboard-card-body > .donut svg { flex: 0 1 auto; width: auto; max-width: 50%; height: 100%; max-height: 100%; }
+/* In a narrow card the ring sits over its legend, so neither squeezes the other. */
+.dashboard-card { container-type: inline-size; }
+@container (max-width: 360px) {
+  .dashboard-card-body > .donut > .donut-body { flex-direction: column; justify-content: center; gap: var(--space-4); }
+  .dashboard-card-body > .donut svg { flex: 0 1 120px; width: 120px; max-width: 100%; height: auto; min-height: 0; }
+  .dashboard-card-body > .donut .donut-legend { flex: none; align-self: stretch; min-width: 0; }
+}
+.dashboard-card-body > .treemap { flex: 1 1 auto; height: auto; min-height: 120px; }
+.dashboard-card-body > .share-legend { flex: none; margin-top: var(--space-3); }
+.dashboard-card-body > :is(.empty, .failure, .skeleton) { margin-block: auto; }
+/* The number view: one large figure over what it measures, sized by the card's width. */
+.dashboard-number { display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); container-type: inline-size; text-align: center; }
+.dashboard-number-value { color: var(--text-heading); font-size: clamp(var(--text-h2), 18cqi, 64px); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; overflow-wrap: anywhere; }
+/* The chart editor: the form beside a live preview drawn as a card, then the preview under the form in a narrow window. */
+.dashboard-editor { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-7); align-items: start; }
+.dashboard-preview {
+  position: sticky;
+  top: 0;
+  height: 280px;
+  padding: var(--space-5) var(--space-6);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-default);
+  background-color: var(--surface-default);
+}
+/* A pair lines up the controls of one setting in a row that wraps; a condition is such a row with its remove button beside it. */
+.dashboard-conditions { display: grid; gap: var(--space-3); }
+.dashboard-editor-pair { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.dashboard-editor-pair > :is(select, input) { flex: 1 1 7em; min-width: 0; }
+.dashboard-condition { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-3); }
+@media (max-width: 900px) {
+  .dashboard-editor { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-preview { position: static; }
+}
+
 /* ── Scrollbars (§6.8) ────────────────────────────────────────────────────── */
 
 /* Only a browser without the webkit bar takes the standard properties, which would otherwise swap the thumb for the system's own bar. */
@@ -1948,6 +2297,8 @@ body.resizing.vertical { cursor: row-resize; }
 
 @media (max-width: 640px) {
   input.filter { min-width: 0; width: 100%; }
+  /* A phone's touch drags nothing, so a row's grip leaves its card. */
+  button.row-grip { display: none; }
   .toolbar > * { flex: 1 1 140px; }
   /* A strip of choices takes a whole row, so none of it scrolls out of sight, and an icon button stays its own size. */
   .toolbar > .segmented { flex-basis: 100%; }
@@ -1982,7 +2333,24 @@ body.resizing.vertical { cursor: row-resize; }
   table.responsive tr.now-playing { background-color: color-mix(in srgb, var(--accent) 15%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
   table.responsive tr[aria-selected="true"] > td { background-color: transparent; }
   table.responsive tr[aria-selected="true"] { background-color: var(--row-selected); }
+  /* A form table's row is a compact card: each field's label small above its control, the fields side by side and
+     wrapping as the width runs out. A field with no card label, such as a name that says what it is, sits level with the rest. */
+  .form-table table.responsive tr { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-4); }
+  .form-table table.responsive td { flex: 1 1 8rem; width: auto; min-width: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: var(--space-1); text-align: left; }
+  .form-table table.responsive td::before { font-size: var(--text-caption); }
+  .form-table table.responsive td.tree-cell { flex-direction: row; flex-wrap: wrap; align-items: center; padding-inline-start: calc(var(--tree-depth, 0) * var(--space-6)); }
+  .form-table table.responsive td.tree-cell::before { flex-basis: 100%; margin-right: 0; }
+  .form-table table.responsive td.tree-cell > * { max-width: none; }
+  .form-table table.responsive td:is(.unit-cell, .action-cell) { flex: none; }
+  .form-table table.responsive td.action-cell::before { content: none; }
+  .form-table table.responsive td[data-label=""] { align-self: center; }
+  .form-table table.responsive td.action-cell { align-self: flex-end; }
   .dialog.full { width: 100vw; height: 100vh; border: none; border-radius: 0; }
+  /* A phone lists dashboard cards as tall as their content, so a chart takes its own height from its width again. */
+  .card-grid.is-phone .dashboard-card-body { overflow: visible; }
+  .card-grid.is-phone .dashboard-card-body > .chart > svg { flex: none; height: auto; }
+  .card-grid.is-phone .dashboard-card-body > .treemap { flex: none; height: 232px; }
+  .card-grid.is-phone .dashboard-card-body > .donut svg { width: 140px; height: auto; }
   .form-row { grid-template-columns: 1fr; }
   .form-row label { padding-top: 0; }
 }

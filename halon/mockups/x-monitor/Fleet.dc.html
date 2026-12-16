@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>TechNet fleet overview</title>
+<title>Fleet overview</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@ a{color:#60a5fa}a:hover{color:#93c5fd}
 <div class="wrap">
 
 <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
-<h1 style="margin: 0; font-size: 26px; font-weight: 650">TechNet</h1>
+<h1 style="margin: 0; font-size: 26px; font-weight: 650">Homelab</h1>
 <span class="muted">5 hosts · 10 IoT devices · 1 warning, 1 failed</span>
 </div>
 
@@ -79,7 +79,7 @@ a{color:#60a5fa}a:hover{color:#93c5fd}
 </sc-for>
 </div>
 </div>
-<div class="muted" style="margin-top: 10px">Odin's Vorta → Ragnarok missed 3 nights while Ragnarok was off.</div>
+<div class="muted" style="margin-top: 10px">Orbit's Vorta → Ridge missed 3 nights while Ridge was off.</div>
 </div>
 
 <div class="card">
@@ -102,7 +102,7 @@ a{color:#60a5fa}a:hover{color:#93c5fd}
 
 <div style="display: flex; gap: 20px; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid #334155; flex-wrap: wrap">
 <div style="flex: 1 1 200px">
-<p class="lbl">Nix store · Heimdall</p>
+<p class="lbl">Nix store · Hearth</p>
 <div style="display: flex; height: 14px; border-radius: 4px; overflow: hidden; margin-top: 8px; background: #263453">
 <div style="width: 46%; background: #60a5fa"></div><div style="width: 12%; background: #64748b"></div>
 </div>
@@ -153,11 +153,11 @@ class Component extends DCLogic {
     const area = (vals, max) => vals.map((v, i) => (i ? 'L' : 'M') + (i / (vals.length - 1) * 600).toFixed(1) + ',' + (140 - Math.min(v / max, 1) * 140).toFixed(1)).join(' ') + ' L600,140 L0,140 Z';
 
     const hosts = [
-      ['Ragnarok', 'desktop', 31, '12%', '44%', '58%', 'up 3d · Vorta last 02:10', OK],
-      ['Heimdall', 'server', 32, '23%', '61%', '78%', 'VLC unit failed', BAD],
-      ['Odin', 'laptop', 33, '9%', '52%', '63%', 'battery 81% · on AC', OK],
-      ['Thor', 'phone', 34, '6%', '70%', '41%', 'flake 9 days behind', WARN],
-      ['ThorX', 'phone', 35, '—', '—', '—', 'reachable · scan only', OK],
+      ['Ridge', 'desktop', 31, '12%', '44%', '58%', 'up 3d · Vorta last 02:10', OK],
+      ['Hearth', 'server', 32, '23%', '61%', '78%', 'VLC unit failed', BAD],
+      ['Orbit', 'laptop', 33, '9%', '52%', '63%', 'battery 81% · on AC', OK],
+      ['Tide', 'phone', 34, '6%', '70%', '41%', 'flake 9 days behind', WARN],
+      ['TideX', 'phone', 35, '—', '—', '—', 'reachable · scan only', OK],
     ].map(([name, role, seed, c, m, d, note, color]) => ({
       name, role, c, m, d, note, color,
       noteColor: color === OK ? '#94a3b8' : color,
@@ -168,7 +168,7 @@ class Component extends DCLogic {
     const strip = (n, downs) => Array.from({ length: n }, (_, i) => (downs.some(([a, b]) => i >= a && i <= b) ? BAD : OK));
     const iot = [
       ['Bedroom Light', []], ['Bedroom Desk Light', []], ['Kitchen Light', []], ['Bathroom Light', [[60, 62]]],
-      ['Outside Light', [[12, 19]]], ['Fan Socket', []], ['Ragnarok Socket', []], ['Fan IR', [[94, 95]]],
+      ['Outside Light', [[12, 19]]], ['Fan Socket', []], ['Ridge Socket', []], ['Fan IR', [[94, 95]]],
       ['Bedroom Sensor', []], ['Bathroom Sensor', []],
     ].map(([name, d]) => {
       const cells = strip(96, d);
@@ -178,23 +178,23 @@ class Component extends DCLogic {
 
     const days = (missed, every) => Array.from({ length: 30 }, (_, i) => (missed.includes(i) ? BAD : i % every === 0 || every === 1 ? OK : IDLE));
     const backups = [
-      ['Heimdall', 'Borgmatic', 'On Disk', [], 1], ['Heimdall', 'Borgmatic', 'Ragnarok', [], 1],
-      ['Odin', 'Vorta', 'On Disk', [], 1], ['Odin', 'Vorta', 'Heimdall', [], 1], ['Odin', 'Vorta', 'Ragnarok', [21, 22, 23], 1],
-      ['Odin', 'Borgmatic', 'On Disk', [], 7], ['Odin', 'Borgmatic', 'Heimdall', [], 7], ['Odin', 'Borgmatic', 'Ragnarok', [], 7],
+      ['Hearth', 'Borgmatic', 'On Disk', [], 1], ['Hearth', 'Borgmatic', 'Ridge', [], 1],
+      ['Orbit', 'Vorta', 'On Disk', [], 1], ['Orbit', 'Vorta', 'Hearth', [], 1], ['Orbit', 'Vorta', 'Ridge', [21, 22, 23], 1],
+      ['Orbit', 'Borgmatic', 'On Disk', [], 7], ['Orbit', 'Borgmatic', 'Hearth', [], 7], ['Orbit', 'Borgmatic', 'Ridge', [], 7],
     ].map(([host, tool, repo, missed, every]) => ({ host, tool, repo, days: days(missed, every) }));
 
     const mark = (x, built) => ({ x, fill: built ? '#16213a' : '#60a5fa', color: '#60a5fa' });
     const deploys = [
-      ['Heimdall', [[7, 0], [36, 0], [64, 0], [93, 0]], 'in sync', OK],
-      ['Odin', [[7, 0], [21, 0], [50, 0], [64, 0], [93, 0]], 'in sync', OK],
-      ['Thor', [[14, 0], [36, 1], [64, 1]], 'drift · 9 days', WARN],
-      ['Ragnarok', [[7, 0], [64, 0], [86, 0]], 'reboot pending', WARN],
+      ['Hearth', [[7, 0], [36, 0], [64, 0], [93, 0]], 'in sync', OK],
+      ['Orbit', [[7, 0], [21, 0], [50, 0], [64, 0], [93, 0]], 'in sync', OK],
+      ['Tide', [[14, 0], [36, 1], [64, 1]], 'drift · 9 days', WARN],
+      ['Ridge', [[7, 0], [64, 0], [86, 0]], 'reboot pending', WARN],
     ].map(([name, ms, state, color]) => ({ name, state, color, marks: ms.map(([x, b]) => mark(x, b)) }));
 
     const gc = [62, 40, 55, 38, 71, 45, 50, 33, 80, 100];
 
     const vulns = [
-      ['Heimdall', 0, 2, 9, 14], ['Ragnarok', 0, 1, 4, 6], ['Odin', 0, 0, 3, 3], ['Thor', 1, 1, 2, 4], ['ThorX', 0, 0, 1, 2],
+      ['Hearth', 0, 2, 9, 14], ['Ridge', 0, 1, 4, 6], ['Orbit', 0, 0, 3, 3], ['Tide', 1, 1, 2, 4], ['TideX', 0, 0, 1, 2],
     ].map(([name, v, l, n, ports]) => ({
       name, vw: v * 6, lw: l * 6, nw: n * 6,
       text: v + ' · ' + l + ' · ' + n + '  ·  ' + ports + ' open ports',

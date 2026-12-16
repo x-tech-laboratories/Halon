@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Heimdall running services</title>
+<title>Hearth running services</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -33,7 +33,7 @@ svg.chart line{vector-effect:non-scaling-stroke;stroke:#334155;stroke-width:1}
 
 <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
 <h1 style="margin: 0; font-size: 26px; font-weight: 650">Running services</h1>
-<span class="muted">Heimdall · 18 of 19 units active</span>
+<span class="muted">Hearth · 18 of 19 units active</span>
 </div>
 
 <div class="card">
@@ -255,7 +255,7 @@ class Component extends DCLogic {
       return { name, pct, note, color, bg: color === WARN ? 'rgba(245,158,11,.08)' : 'transparent' };
     });
 
-    const tracker = [['Phone', 0.2], ['Thor', 1.5], ['Car', 8.4]].map(([name, h]) => ({
+    const tracker = [['Phone', 0.2], ['Tide', 1.5], ['Car', 8.4]].map(([name, h]) => ({
       name, age: h < 1 ? Math.round(h * 60) + ' min' : h.toFixed(1) + ' h', w: Math.min(100, h / 12 * 100), color: h >= 6 ? WARN : '#60a5fa',
     }));
 

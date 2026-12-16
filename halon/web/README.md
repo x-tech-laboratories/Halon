@@ -75,7 +75,24 @@ inside it. A `.board-card-title` with nothing after it, or only an empty `.board
 `tone-edge-good` as an edge on its left in that tone, and a `.check` switch in a `.toolbar` is as tall as the controls
 beside it.
 
-A file's change, as X-Libs' `FileDiff` and `EditDiff` draw it, is a `table.diff-lines` in a `.diff-scroll`, `diff-split`
+A `.card-grid` holds X-Libs' `CardGrid`: each `.card-grid-item` is a card the reader moves by its `.card-grid-handle` and
+resizes from its corner, with react-grid-layout's placeholder drawn as a dashed accent outline; `.is-phone` lists the
+cards in a column.
+
+X-App's `ListedField` (`web/react/suggestions`) is a `.listed-field`: its suggesting field with the values its source
+lists, or why there are none, close under it in a small muted line, and it narrows with its column rather than widening it.
+
+X-Libs' `Dashboards` puts its tabs and buttons in a `.tab-row` and each card in a `.card-grid-item` as a
+`.dashboard-card`: a `.dashboard-card-head` with its `.dashboard-card-title` and menu over a `.dashboard-card-body` that
+takes the height left. A `.chart` in that body drops its own frame and caption and scales its drawing to the card's
+height as well as its width, a donut and a treemap fill it too, and on a phone each takes its own height again; a chart
+outside a dashboard card is unchanged. `.dashboard-number` shows one figure in `.dashboard-number-value`, sized by the
+card's width, over a `.tile-label`, and a `.share-legend` under a chart names its splits. The chart editor's
+`.dashboard-editor` puts its form beside a `.dashboard-preview` card, under it below 900px; a `.dashboard-editor-pair`
+lines the controls of one setting up in a row that wraps, and each `.dashboard-condition` in its `.dashboard-conditions`
+holds such a row with its remove button beside it.
+
+A file's change, as X-App's `FileDiff` and `EditDiff` draw it, is a `table.diff-lines` in a `.diff-scroll`, `diff-split`
 for old beside new or `diff-unified` for one column, with `.diff-number`, `.diff-mark` and `.diff-text` cells. A row or
 cell marked `diff-removed` or `diff-added` is tinted in the danger or success tone, a `.diff-word` inside it (a `<mark>`)
 tinted again for the words that changed, and `diff-empty` greys the side a line is missing from; `.diff-hunk` and
@@ -104,6 +121,5 @@ the `--shiki-*` variables Shiki's CSS-variables theme writes, so code follows th
 
 ## Publish
 
-```sh
-cd halon/web && npm publish --access public
-```
+A release is a version bump in `package.json` merged into `main`: the Publish Halon workflow then publishes that version from CI with npm
+provenance, through npm's trusted publishing for this repository.
