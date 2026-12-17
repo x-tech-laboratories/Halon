@@ -1,0 +1,12 @@
+# joplin-white's build tools run only inside the nix build; their major versions need a port of the old Joplin plugin template.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /joplin-white
+    schedule:
+      interval: weekly
+    # Security updates only.
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
