@@ -1,6 +1,6 @@
 /* The one reader of Halon's token sheet, halon.otheme.json (Open Theming Schema 0.1).
  *
- * Every build script gets its colours from here. The sheet is resolved per scheme:
+ * Every build script gets its colours and metrics from here. The sheet is resolved per scheme:
  * the base set, then the scheme's context (later wins), then every {group.token}
  * alias, with an error on a cycle. The result is exposed under Halon's flat token
  * names, in the order the GTK token files list them, with the same colour strings
@@ -169,6 +169,115 @@ export function loadTokens(scheme, root = defaultRoot) {
     };
     const names = Object.keys(raw);
     return { names, raw, resolve, resolved: Object.fromEntries(names.map((n) => [n, resolve(n)])) };
+}
+
+/* Halon's CSS name for each sheet metric, font and vendor role: the web sheet's
+ * custom property without its leading "--". Ports that write CSS keep these names,
+ * the same way the colour table above keeps the GTK token names. The vendor group
+ * holds the web app's layout values, which are not schema roles (spec 0.1, 2.5). */
+export const METRICS = [
+    ["font-family-interface", "font.interface"],
+    ["font-family-monospace", "font.monospace"],
+    ["space-1", "metrics.space.1"],
+    ["space-2", "metrics.space.2"],
+    ["space-3", "metrics.space.3"],
+    ["space-4", "metrics.space.4"],
+    ["space-5", "metrics.space.5"],
+    ["space-6", "metrics.space.6"],
+    ["space-7", "metrics.space.7"],
+    ["space-8", "metrics.space.8"],
+    ["control-height", "metrics.control.height"],
+    ["control-padding-x", "metrics.control.padding-x"],
+    ["icon-button-size", "metrics.icon-button.size"],
+    ["row-height", "metrics.row.height"],
+    ["title-bar-height", "metrics.title-bar.height"],
+    ["icon-size-small", "metrics.icon.small"],
+    ["icon-size-large", "metrics.icon.large"],
+    ["border-width", "metrics.border.width"],
+    ["focus-ring-width", "metrics.focus-ring.width"],
+    ["radius-small", "metrics.radius.small"],
+    ["radius-default", "metrics.radius.default"],
+    ["text-label", "font.size.label"],
+    ["text-caption", "font.size.caption"],
+    ["text-control", "font.size.control"],
+    ["text-prose", "font.size.prose"],
+    ["text-h3", "font.size.h3"],
+    ["text-h2", "font.size.h2"],
+    ["text-h1", "font.size.h1"],
+    ["line-height-ui", "font.line-height.interface"],
+    ["line-height-body", "font.line-height.body"],
+    ["duration-fast", "metrics.duration.fast"],
+    ["duration-slow", "metrics.duration.slow"],
+    ["top-bar-height", "vendor.x-app.top-bar.height"],
+    ["sidebar-width", "vendor.x-app.sidebar.width"],
+    ["table-header-height", "vendor.x-app.table.header-height"],
+    ["cell-padding-y", "vendor.x-app.table.cell-padding-y"],
+    ["layer-sticky", "vendor.x-app.layer.sticky"],
+    ["layer-menu", "vendor.x-app.layer.menu"],
+    ["layer-modal", "vendor.x-app.layer.modal"],
+    ["layer-toast", "vendor.x-app.layer.toast"],
+    ["layer-tooltip", "vendor.x-app.layer.tooltip"],
+];
+
+/* A family name is quoted when it holds a space, as CSS font stacks write it. */
+const family = (name) => (/\s/.test(name) ? `"${name}"` : name);
+
+/* A sheet metric as the string a stylesheet uses: 32px, 120ms, 1.55, or a font stack. */
+function metricString(value, role) {
+    if (typeof value === "number") return String(value);
+    if (Array.isArray(value)) return value.map(family).join(", ");
+    if (value !== null && typeof value === "object" && typeof value.value === "number" && typeof value.unit === "string") {
+        return `${value.value}${value.unit}`;
+    }
+    throw new Error(`${role}: not a dimension, duration, number or font family`);
+}
+
+/* One scheme's metrics, shaped like loadTokens' colours:
+ *   names             the CSS names, in METRICS order
+ *   raw[name]         the value as written: a string such as 32px, or "@other" for an alias
+ *   resolve(name)     the string after following aliases
+ *   px(name)          the number of a px value, for a port that does arithmetic on it
+ * Metrics do not change with the scheme in Halon; the scheme is taken so a sheet
+ * that does change them is read correctly. */
+export function loadMetrics(scheme = "light", root = defaultRoot) {
+    const roles = combine(loadSheet(root), scheme);
+    const flat = Object.fromEntries(METRICS.map(([name, path]) => [path, name]));
+    const raw = {};
+    for (const [name, path] of METRICS) {
+        if (!(path in roles)) throw new Error(`the sheet has no ${path} (${name}) in ${scheme}`);
+        const value = roles[path];
+        if (typeof value === "string") {
+            const target = value.match(/^\{([^}]+)\}$/);
+            if (!target) throw new Error(`${path}: unexpected value ${value}`);
+            if (!(target[1] in flat)) throw new Error(`${path}: alias to ${target[1]}, which has no metric name`);
+            raw[name] = "@" + flat[target[1]];
+        } else {
+            raw[name] = metricString(value, path);
+        }
+    }
+    for (const [, path] of METRICS) dereference(roles, path);
+    const resolve = (name, seen = new Set()) => {
+        if (seen.has(name)) throw new Error(`circular metric: ${name}`);
+        seen.add(name);
+        const v = raw[name];
+        if (v === undefined) throw new Error(`undefined metric: @${name}`);
+        return v.startsWith("@") ? resolve(v.slice(1), seen) : v;
+    };
+    const px = (name) => {
+        const m = resolve(name).match(/^(-?[\d.]+)px$/);
+        if (!m) throw new Error(`${name} is not a px value: ${resolve(name)}`);
+        return Number(m[1]);
+    };
+    const names = Object.keys(raw);
+    return { names, raw, resolve, px, resolved: Object.fromEntries(names.map((n) => [n, resolve(n)])) };
+}
+
+/* CSS custom property declarations for the named metrics, one per line, a blank
+ * line between groups: the block a port's token layer opens with. */
+export function metricDeclarations(metrics, groups, indent = "    ") {
+    return groups
+        .map((group) => group.map((name) => `${indent}--${name}: ${metrics.resolve(name)};`).join("\n"))
+        .join("\n\n");
 }
 
 /* The web sheet's --row-selected (web/_tokens.css): the tint of a selected row of

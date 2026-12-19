@@ -69,12 +69,65 @@
             "radius": {
               "small": { "$value": { "value": 4, "unit": "px" } },
               "default": { "$value": { "value": 8, "unit": "px" } }
+            },
+            "icon-button": {
+              "size": { "$value": { "value": 32, "unit": "px" } }
+            },
+            "title-bar": {
+              "height": { "$value": { "value": 34, "unit": "px" } }
+            },
+            "border": {
+              "width": { "$value": { "value": 1, "unit": "px" } }
+            },
+            "focus-ring": {
+              "width": { "$value": { "value": 3, "unit": "px" } }
+            },
+            "duration": {
+              "$type": "duration",
+              "fast": { "$value": { "value": 120, "unit": "ms" } },
+              "slow": { "$value": { "value": 300, "unit": "ms" } }
             }
           },
           "font": {
             "$type": "fontFamily",
             "interface": { "$value": ["Noto Sans","system-ui","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Cantarell","Helvetica Neue","Arial","sans-serif","Apple Color Emoji","Segoe UI Emoji"] },
-            "monospace": { "$value": ["ui-monospace","SFMono-Regular","SF Mono","Menlo","Consolas","DejaVu Sans Mono","monospace"] }
+            "monospace": { "$value": ["ui-monospace","SFMono-Regular","SF Mono","Menlo","Consolas","DejaVu Sans Mono","monospace"] },
+            "size": {
+              "$type": "dimension",
+              "label": { "$value": { "value": 11, "unit": "px" } },
+              "caption": { "$value": { "value": 12, "unit": "px" } },
+              "control": { "$value": { "value": 13, "unit": "px" } },
+              "prose": { "$value": { "value": 14, "unit": "px" } },
+              "h3": { "$value": { "value": 15, "unit": "px" } },
+              "h2": { "$value": { "value": 19, "unit": "px" } },
+              "h1": { "$value": { "value": 26, "unit": "px" } }
+            },
+            "line-height": {
+              "interface": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+              "body": { "$type": "number", "$value": 1.55 }
+            }
+          },
+          "vendor": {
+            "x-app": {
+              "top-bar": {
+                "height": { "$type": "dimension", "$value": { "value": 49, "unit": "px" } }
+              },
+              "sidebar": {
+                "width": { "$type": "dimension", "$value": { "value": 248, "unit": "px" } }
+              },
+              "table": {
+                "header-height": { "$type": "dimension", "$value": { "value": 34, "unit": "px" } },
+                "cell-padding-y": { "$type": "dimension", "$value": "{metrics.space.3}" }
+              },
+              "layer": {
+                "$type": "number",
+                "sticky": { "$value": 100 },
+                "menu": { "$value": 200 },
+                "modal": { "$value": 300 },
+                "toast": { "$value": 400 },
+                "tooltip": { "$value": 500 }
+              }
+            }
           }
         }
       ]
