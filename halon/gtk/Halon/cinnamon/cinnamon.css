@@ -2,10 +2,10 @@
  *
  * Built from cinnamon/_template.css with the light token set by
  * scripts/build-cinnamon.mjs. Edit the template, then rebuild.
- * Base: /run/current-system/sw/share/cinnamon/theme/cinnamon.css
+ * Base: cinnamon-6.8.6
  */
 
-/* ---------- base: /run/current-system/sw/share/cinnamon/theme/cinnamon.css (palette-neutralized) ----------
+/* ---------- base: cinnamon-6.8.6 (palette-neutralized) ----------
    Stock geometry only: paddings, spacing, arrows, radii. Every colour,
    shadow and gradient was stripped at build time so unstyled widgets
    inherit Halon's palette instead of the stock dark theme's. */
@@ -45,23 +45,23 @@ stage {
     
      }
 
-.polkit-dialog-user-combo, .icon-button.flat, .button.flat, .sound-player StButton:small {
+.hover-click-lock-button, .hover-click-button, .polkit-dialog-user-combo, .icon-button.flat, .button.flat, .sound-player StButton:small {
   
    }
-  .polkit-dialog-user-combo:focus, .icon-button.flat:focus, .button.flat:focus, .sound-player StButton:focus:small {
+  .hover-click-lock-button:focus, .hover-click-button:focus, .polkit-dialog-user-combo:focus, .icon-button.flat:focus, .button.flat:focus, .sound-player StButton:focus:small {
     
     
      }
-  .polkit-dialog-user-combo:hover, .icon-button.flat:hover, .button.flat:hover, .sound-player StButton:hover:small {
+  .hover-click-lock-button:hover, .hover-click-button:hover, .polkit-dialog-user-combo:hover, .icon-button.flat:hover, .button.flat:hover, .sound-player StButton:hover:small {
     
      }
-  .polkit-dialog-user-combo:insensitive, .icon-button.flat:insensitive, .button.flat:insensitive, .sound-player StButton:insensitive:small {
+  .hover-click-lock-button:insensitive, .hover-click-button:insensitive, .polkit-dialog-user-combo:insensitive, .icon-button.flat:insensitive, .button.flat:insensitive, .sound-player StButton:insensitive:small {
     
      }
-  .polkit-dialog-user-combo:selected, .icon-button.flat:selected, .button.flat:selected, .sound-player StButton:selected:small, .polkit-dialog-user-combo:active, .icon-button.flat:active, .button.flat:active, .sound-player StButton:active:small {
+  .hover-click-lock-button:selected, .hover-click-button:selected, .polkit-dialog-user-combo:selected, .icon-button.flat:selected, .button.flat:selected, .sound-player StButton:selected:small, .hover-click-lock-button:active, .hover-click-button:active, .polkit-dialog-user-combo:active, .icon-button.flat:active, .button.flat:active, .sound-player StButton:active:small {
     
      }
-  .polkit-dialog-user-combo:checked, .icon-button.flat:checked, .button.flat:checked, .sound-player StButton:checked:small {
+  .hover-click-lock-button:checked, .hover-click-button:checked, .polkit-dialog-user-combo:checked, .icon-button.flat:checked, .button.flat:checked, .sound-player StButton:checked:small {
     
      }
 
@@ -811,6 +811,54 @@ StScrollBar StButton#hhandle {
     .autorun-dialog .dialog-content-box .autorun-dialog-subheading {
       text-align: center; }
 
+.hover-click-dialog {
+  padding: 6px;
+  border-radius: 12px; }
+  .hover-click-dialog .dialog-content-box {
+    margin: 0;
+    spacing: 0;
+    max-width: auto; }
+
+.hover-click-header {
+  height: 20px; }
+
+.hover-click-box,
+.hover-click-actions {
+  spacing: 4px; }
+
+.hover-click-button {
+  
+  border-radius: 8px;
+  padding: 6px; }
+  .hover-click-button:checked {
+    
+     }
+  .hover-click-button:checked:hover {
+    
+     }
+
+.hover-click-button-box {
+  spacing: 4px; }
+
+.hover-click-button-label {
+  text-align: center; }
+
+.hover-click-separator {
+   }
+
+.hover-click-box.vertical .hover-click-separator {
+  height: 1px;
+  margin: 4px 0; }
+
+.hover-click-box.horizontal .hover-click-separator {
+  width: 1px;
+  margin: 0 4px; }
+
+.hover-click-lock-button {
+  
+  border-radius: 8px;
+  padding: 6px; }
+
 .screen-shield {
    }
   .screen-shield .screen-shield-background {
@@ -839,6 +887,12 @@ StScrollBar StButton#hhandle {
     .screen-shield .prompt-dialog-password-entry {
       width: 20em;
       
+       }
+    .screen-shield .prompt-dialog-error-label {
+      font-size: 1em;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
        }
   .screen-shield .clock-widget {
     padding: 6px;
@@ -913,9 +967,6 @@ StScrollBar StButton#hhandle {
 
 .workspace-thumbnails-background {
   padding: 8px; }
-
-.workspace-overview-background-shade {
-   }
 
 .workspace-add-button {
   background-image: url("add-workspace.svg");
@@ -1516,30 +1567,17 @@ StScrollBar StButton#hhandle {
   
   border-radius: 8px;
    }
-  .grouped-window-list-thumbnail-menu > StBoxLayout {
-    padding: 4px; }
+  .grouped-window-list-thumbnail-menu StScrollView {
+    -st-vfade-offset: 32px;
+    -st-hfade-offset: 32px; }
   .grouped-window-list-thumbnail-menu .item-box {
     padding: 10px;
     spacing: 4px;
-    border-radius: 0; }
-    .grouped-window-list-thumbnail-menu .item-box:first-child {
-      border-radius: 8px 0 0 8px; }
-    .grouped-window-list-thumbnail-menu .item-box:last-child {
-      border-radius: 0 8px 8px 0; }
+    border-radius: 4px; }
     .grouped-window-list-thumbnail-menu .item-box:outlined {
       border: 2px solid transparent; }
-      .grouped-window-list-thumbnail-menu .item-box:outlined:first-child {
-        border-radius: 8px 0 0 8px; }
-      .grouped-window-list-thumbnail-menu .item-box:outlined:last-child {
-        border-radius: 0 8px 8px 0; }
     .grouped-window-list-thumbnail-menu .item-box:selected {
        }
-      .grouped-window-list-thumbnail-menu .item-box:selected:only-child, .grouped-window-list-thumbnail-menu .item-box:selected:first-child:last-child {
-        border-radius: 8px; }
-      .grouped-window-list-thumbnail-menu .item-box:selected:first-child {
-        border-radius: 8px 0 0 8px; }
-      .grouped-window-list-thumbnail-menu .item-box:selected:last-child {
-        border-radius: 0 8px 8px 0; }
   .grouped-window-list-thumbnail-menu .thumbnail {
     width: 256px; }
   .grouped-window-list-thumbnail-menu .separator {
@@ -1877,12 +1915,13 @@ stage {
 .popup-menu-item:hover,
 .popup-menu-item:active,
 .popup-menu-item.selected {
-    background-color: #f1f5f9;
+    background-color: #e2e8f0;
     color: #0f172a;
 }
 
+/* A disabled item or control is the whole thing at half opacity, §6.1. */
 .popup-menu-item:insensitive {
-    color: #64748b;
+    opacity: 0.5;
 }
 
 .popup-inactive-menu-item {
@@ -1890,7 +1929,7 @@ stage {
 }
 
 .popup-inactive-menu-item:insensitive {
-    color: #64748b;
+    opacity: 0.5;
 }
 
 .popup-menu-icon {
@@ -1982,7 +2021,7 @@ stage {
 .menu-category-button-selected,
 .menu-application-button:hover,
 .menu-category-button:hover {
-    background-color: #f1f5f9;
+    background-color: #e2e8f0;
     color: #0f172a;
 }
 
@@ -2017,7 +2056,7 @@ stage {
     background-color: #ffffff;
     color: #1a1a2e;
     border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 7px 11px;
     caret-color: #2563eb;
     selection-background-color: #2563eb;
@@ -2041,8 +2080,7 @@ stage {
 #menu-search-entry:insensitive,
 #appmenu-search-entry:insensitive,
 .run-dialog-entry:insensitive {
-    background-color: #f1f5f9;
-    color: #64748b;
+    opacity: 0.5;
 }
 
 #menu-search-entry StLabel.hint-text,
@@ -2186,7 +2224,7 @@ stage {
 .dialog-button {
     background-color: transparent;
     border: 1px solid #2563eb;
-    border-radius: 8px;
+    border-radius: 4px;
     color: #2563eb;
     padding: 7px 14px;
     font-weight: 500;
@@ -2198,10 +2236,13 @@ stage {
     color: #2563eb;
 }
 
+/* Focus is the 3px focus-ring ring around the accent border, §6.2, drawn as a
+   spread shadow since St has no outline. */
 .modal-dialog-button:focus,
 .dialog-button:focus {
     border: 1px solid #2563eb;
-    background-color: rgba(37, 99, 235, 0.15);
+    background-color: transparent;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 .modal-dialog-button:active {
@@ -2396,7 +2437,7 @@ stage {
 .run-dialog-entry {
     background-color: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 7px 11px;
     color: #1a1a2e;
     caret-color: #2563eb;
@@ -2553,7 +2594,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 .appmenu-search-box StEntry {
     background-color: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border-radius: 4px;
     color: #1a1a2e;
     padding: 7px 11px;
 }
@@ -2656,7 +2697,7 @@ StScrollView StScrollBar StButton#hhandle:active {
     background-color: transparent;
     background-gradient-direction: none;
     border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border-radius: 4px;
     color: #1a1a2e;
     padding: 6px 14px;
     font-weight: 500;
@@ -2687,8 +2728,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 
 .button:insensitive,
 .icon-button:insensitive {
-    color: #64748b;
-    border: 1px solid #e2e8f0;
+    opacity: 0.5;
 }
 
 /* St dialogs beyond .modal-dialog: session end, polkit, autorun, prompts. */
@@ -2818,7 +2858,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 }
 
 .workspace-overview-background-shade {
-    background-color: rgba(15, 23, 42, 0.45);
+    background-color: rgba(15, 23, 42, 0.40);
 }
 
 /* On-screen keyboard: frame chrome, tabs-like keys. */

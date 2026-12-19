@@ -20,12 +20,13 @@ jobs:
       - name: Build every theme package
         run: nix flake check -L
       # Generated stylesheets are committed, so this fails when they no longer match the tokens.
-      # Cinnamon's sheet is built on the installed Cinnamon's stock sheet, which a runner does not have.
+      # Cinnamon's sheet is built on the stock sheet of the Cinnamon that flake.lock pins.
       - name: Halon generated files are current
         run: |
           for script in gtk vscode firefox steam qt lmms lightdm trilium web tokens; do
             nix shell nixpkgs#nodejs -c node "halon/scripts/build-$script.mjs" --check
           done
+          nix run .#build-cinnamon -- --check
       - name: Halon contrast audit
         run: nix run .#audit
       - name: Halon lint

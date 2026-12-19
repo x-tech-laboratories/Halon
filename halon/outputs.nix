@@ -170,12 +170,29 @@
           '';
         };
 
+        # Cinnamon's sheet is built on the stock sheet of the pinned Cinnamon, so a
+        # build or a check gives the same bytes on every machine.
+        cinnamonBase = "${pkgs.cinnamon}/share/cinnamon/theme/cinnamon.css";
+
+        # Builds, or with --check verifies, both schemes of the Cinnamon theme.
+        build-cinnamon = pkgs.writeShellApplication {
+          name = "halon-build-cinnamon";
+          runtimeInputs = [ pkgs.nodejs ];
+          text = ''
+            ${findRoot}
+            export HALON_CINNAMON_BASE="${cinnamonBase}"
+            node "$root/scripts/build-cinnamon.mjs" "$@"
+            node "$root/scripts/build-cinnamon.mjs" --dark "$@"
+          '';
+        };
+
         # Regenerates every derived stylesheet from the shared token files.
         build = pkgs.writeShellApplication {
           name = "halon-build";
           runtimeInputs = [ pkgs.nodejs ];
           text = ''
             ${findRoot}
+            export HALON_CINNAMON_BASE="${cinnamonBase}"
             node "$root/scripts/build-gtk.mjs" "$@"
             node "$root/scripts/build-cinnamon.mjs" "$@"
             node "$root/scripts/build-cinnamon.mjs" --dark "$@"
@@ -203,7 +220,7 @@
       {
         packages = {
           inherit preview-gtk3 preview-gtk4 demo-gtk3 demo-gtk4 demo-adwaita icons-gtk3
-            preview-lightdm preview-lmms audit lint build shots shots-lightdm;
+            preview-lightdm preview-lmms audit lint build build-cinnamon shots shots-lightdm;
 
           # Both theme directories in one derivation: Halon-Dark's stylesheets
           # import ../Halon/shared, so they must be installed side by side.
@@ -566,6 +583,7 @@
           preview-lmms = { type = "app"; program = "${preview-lmms}/bin/preview-lmms"; };
           audit = { type = "app"; program = "${audit}/bin/halon-audit"; };
           build = { type = "app"; program = "${build}/bin/halon-build"; };
+          build-cinnamon = { type = "app"; program = "${build-cinnamon}/bin/halon-build-cinnamon"; };
           shots = { type = "app"; program = "${shots}/bin/halon-shots"; };
           shots-lightdm = { type = "app"; program = "${shots-lightdm}/bin/halon-shots-lightdm"; };
           lint = { type = "app"; program = "${lint}/bin/halon-lint"; };
@@ -601,6 +619,7 @@
             audit
             lint
             build
+            build-cinnamon
             shots
             shots-lightdm
             self.packages.${system}.halon-icon-theme
