@@ -118,6 +118,7 @@ QTreeView {
 
 QTreeWidget::item {
 	padding: 5px 8px;
+	border: 1px solid transparent;
 	border-radius: 4px;
 }
 
@@ -128,11 +129,17 @@ QTreeWidget::branch:hover {
 	padding-left: 0px;
 }
 
-QTreeWidget::item:selected,
-QTreeWidget::branch:selected {
-	background-color: ${t("accent")};
-	color: ${t("text-on-fill")};
+/* §6.5 — the browser is navigation, so a selected row is raised. A style sheet
+   cannot draw a shadow on a row, so the card is drawn with a hairline instead. */
+QTreeWidget::item:selected {
+	background-color: ${canvas};
+	border-color: ${t("border-default")};
+	color: ${t("text-heading")};
 	padding-left: 0px;
+}
+
+QTreeWidget::branch:selected {
+	background-color: transparent;
 }
 
 QTreeView::branch:has-children:open {
@@ -165,12 +172,16 @@ QLineEdit:hover {
 	border: 1px solid ${t("border-focus")};
 }
 
+/* A style sheet cannot draw a ring outside the widget, so focus is a 2px accent
+   border, the padding giving back the extra pixel so nothing moves. */
 QLineEdit:focus {
-	border: 1px solid ${t("border-focus")};
+	border: 2px solid ${t("accent")};
+	padding: 3px 10px;
 }
 
 QLineEdit:read-only {
 	border: 1px solid transparent;
+	padding: 4px 11px;
 	background: transparent;
 }
 
@@ -220,8 +231,8 @@ QMenu::item {
 }
 
 QMenu::item:selected {
-	color: ${t("text-on-fill")};
-	background-color: ${t("accent")};
+	color: ${t("text-heading")};
+	background-color: ${frameHover};
 }
 
 QMenu::item:disabled {
@@ -296,6 +307,12 @@ QPushButton:pressed, QPushButton:default {
 	border: 1px solid ${t("accent")};
 }
 
+/* Only the dialogs' buttons: LMMS's own buttons are styled by name further down. */
+QDialog QPushButton:focus, QMessageBox QPushButton:focus {
+	border: 2px solid ${t("accent")};
+	padding: 4px 13px;
+}
+
 QPushButton:disabled {
 	color: ${t("text-tertiary")};
 	background: transparent;
@@ -314,6 +331,11 @@ QComboBox {
 
 QComboBox:hover {
 	border: 1px solid ${t("accent")};
+}
+
+QComboBox:focus {
+	border: 2px solid ${t("accent")};
+	padding: 3px 7px;
 }
 
 QComboBox::drop-down {
@@ -338,9 +360,13 @@ QSpinBox, QDoubleSpinBox {
 	color: ${t("text-body")};
 }
 
-QSpinBox:hover, QDoubleSpinBox:hover,
-QSpinBox:focus, QDoubleSpinBox:focus {
+QSpinBox:hover, QDoubleSpinBox:hover {
 	border: 1px solid ${t("border-focus")};
+}
+
+QSpinBox:focus, QDoubleSpinBox:focus {
+	border: 2px solid ${t("accent")};
+	padding: 3px 5px;
 }
 
 /* §6.2 — toggles are the exception that keeps a 3:1 boundary, because the border is the control. */
