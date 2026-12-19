@@ -4,7 +4,8 @@
  * two-layer rule from §2 cannot survive in the output: every colour has to be a
  * literal. Rather than abandon the architecture, this template keeps @token
  * references and `scripts/build-cinnamon.mjs` substitutes them from the same
- * _tokens-{light,dark}.css the GTK theme uses.
+ * _tokens-{light,dark}.css the GTK theme uses. Metrics are @names too
+ * (@radius-small, @border-width, @text-control), filled from halon.otheme.json.
  *
  * Edit this file. Never edit the generated cinnamon.css.
  *
@@ -18,7 +19,7 @@
    ========================================================================== */
 
 stage {
-    font-size: 13px;
+    font-size: @text-control;
     color: @text-body;
 }
 
@@ -26,15 +27,15 @@ stage {
     background-color: @surface-shell;
     color: @text-on-navigation;
     border: none;
-    font-size: 13px;
+    font-size: @text-control;
 }
 
 #panel.panel-top {
-    border-bottom: 1px solid @surface-shell;
+    border-bottom: @border-width solid @surface-shell;
 }
 
 #panel.panel-bottom {
-    border-top: 1px solid @surface-shell;
+    border-top: @border-width solid @surface-shell;
 }
 
 #panel:highlight {
@@ -52,8 +53,8 @@ stage {
 .applet-box {
     color: @text-on-navigation;
     padding: 0 6px;
-    border-radius: 4px;
-    transition-duration: 120ms;
+    border-radius: @radius-small;
+    transition-duration: @duration-fast;
 }
 
 .applet-box:hover,
@@ -69,7 +70,7 @@ stage {
 
 .applet-icon {
     color: inherit;
-    icon-size: 16px;
+    icon-size: @icon-size-small;
 }
 
 .panel-status-button {
@@ -90,10 +91,10 @@ stage {
 .grouped-window-list-item-box,
 .window-list-item-box {
     color: @text-on-navigation;
-    border-radius: 4px;
+    border-radius: @radius-small;
     padding: 1px 8px;
     margin: 2px 1px;
-    transition-duration: 120ms;
+    transition-duration: @duration-fast;
 }
 
 .grouped-window-list-item-box:hover,
@@ -121,19 +122,19 @@ stage {
 .grouped-window-list-badge {
     background-color: @accent;
     color: @text-on-fill;
-    border-radius: 4px;
+    border-radius: @radius-small;
 }
 
 .grouped-window-list-number-label {
     color: @text-on-fill;
-    font-size: 11px;
+    font-size: @text-label;
 }
 
 .window-list-preview {
     background-color: @surface-default;
     color: @text-body;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     padding: 8px;
 }
 
@@ -142,10 +143,10 @@ stage {
    ========================================================================== */
 
 .popup-menu-boxpointer {
-    -arrow-border-radius: 8px;
+    -arrow-border-radius: @radius-default;
     -arrow-background-color: @surface-default;
     -arrow-border-color: @border-default;
-    -arrow-border-width: 1px;
+    -arrow-border-width: @border-width;
     -arrow-base: 16px;
     -arrow-rise: 8px;
     -boxpointer-gap: 4px;
@@ -158,14 +159,14 @@ stage {
 
 .popup-menu-content {
     background-color: @surface-default;
-    border-radius: 8px;
+    border-radius: @radius-default;
     padding: 5px;
 }
 
 .popup-menu-item {
     padding: 6px 9px;
     spacing: 9px;
-    border-radius: 4px;
+    border-radius: @radius-small;
     color: @text-body;
     transition-duration: 100ms;
 }
@@ -192,7 +193,7 @@ stage {
 
 .popup-menu-icon {
     color: @text-secondary;
-    icon-size: 16px;
+    icon-size: @icon-size-small;
 }
 
 .popup-separator-menu-item {
@@ -205,7 +206,7 @@ stage {
    surface and reads as part of the same menu. */
 .popup-sub-menu {
     background-color: @surface-default;
-    border-radius: 4px;
+    border-radius: @radius-small;
 }
 
 .popup-menu-arrow {
@@ -251,8 +252,8 @@ stage {
 
 .menu {
     background-color: @surface-default;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     color: @text-body;
 }
 
@@ -263,14 +264,14 @@ stage {
 .menu-favorites-box {
     background-color: @surface-secondary;
     padding: 8px;
-    border-radius: 8px;
+    border-radius: @radius-default;
     margin: 8px;
 }
 
 .menu-application-button,
 .menu-category-button {
     padding: 5px 8px;
-    border-radius: 4px;
+    border-radius: @radius-small;
     color: @text-body;
     spacing: 8px;
 }
@@ -291,7 +292,7 @@ stage {
 
 .menu-favorites-button {
     padding: 6px;
-    border-radius: 4px;
+    border-radius: @radius-small;
 }
 
 .menu-favorites-button:hover {
@@ -313,8 +314,8 @@ stage {
 .run-dialog-entry {
     background-color: @surface-default;
     color: @text-body;
-    border: 1px solid @border-default;
-    border-radius: 4px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-small;
     padding: 7px 11px;
     caret-color: @accent;
     selection-background-color: @accent;
@@ -332,7 +333,7 @@ stage {
 .run-dialog-entry:focus {
     background-color: @surface-default;
     color: @text-body;
-    border: 1px solid @accent;
+    border: @border-width solid @accent;
 }
 
 #menu-search-entry:insensitive,
@@ -370,15 +371,15 @@ stage {
     background-color: @surface-shell;
     color: @text-heading;
     border: none;
-    border-radius: 4px;
+    border-radius: @radius-small;
     padding: 5px 9px;
-    font-size: 12px;
+    font-size: @text-caption;
 }
 
 .osd-window {
     background-color: @surface-shell;
     color: @text-heading;
-    border-radius: 8px;
+    border-radius: @radius-default;
     padding: 12px;
     spacing: 8px;
 }
@@ -401,7 +402,7 @@ stage {
     background-color: @surface-shell;
     color: @text-heading;
     border: none;
-    border-radius: 8px;
+    border-radius: @radius-default;
     padding: 12px;
     spacing-rows: 6px;
     spacing-columns: 10px;
@@ -421,7 +422,7 @@ stage {
     background-color: @surface-shell;
     color: @text-heading;
     border: none;
-    border-radius: 8px;
+    border-radius: @radius-default;
     padding: 12px;
     spacing: 8px;
 }
@@ -435,10 +436,10 @@ stage {
     background-color: @surface-shell-hover;
     background-gradient-direction: none;
     border: none;
-    border-radius: 4px;
+    border-radius: @radius-small;
     color: @text-heading;
     padding: 6px 12px;
-    font-size: 13px;
+    font-size: @text-control;
     font-weight: 500;
 }
 
@@ -458,7 +459,7 @@ stage {
 
 #notification .notification-button:focus,
 .notification-button:focus {
-    border: 1px solid @accent;
+    border: @border-width solid @accent;
 }
 
 /* ==========================================================================
@@ -468,8 +469,8 @@ stage {
 .modal-dialog {
     background-color: @surface-default;
     color: @text-body;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     padding: 16px;
 }
 
@@ -481,10 +482,10 @@ stage {
 .modal-dialog-button,
 .dialog-button {
     background-color: transparent;
-    border: 1px solid @accent;
-    border-radius: 4px;
+    border: @border-width solid @accent;
+    border-radius: @radius-small;
     color: @accent;
-    padding: 7px 14px;
+    padding: 7px @control-padding-x;
     font-weight: 500;
 }
 
@@ -498,9 +499,9 @@ stage {
    spread shadow since St has no outline. */
 .modal-dialog-button:focus,
 .dialog-button:focus {
-    border: 1px solid @accent;
+    border: @border-width solid @accent;
     background-color: transparent;
-    box-shadow: 0 0 0 3px @focus-ring;
+    box-shadow: 0 0 0 @focus-ring-width @focus-ring;
 }
 
 .modal-dialog-button:active {
@@ -514,8 +515,8 @@ stage {
 
 .switcher-list {
     background-color: @surface-default;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     padding: 12px;
     color: @text-body;
 }
@@ -526,7 +527,7 @@ stage {
 
 .switcher-list .item-box {
     padding: 8px;
-    border-radius: 4px;
+    border-radius: @radius-small;
 }
 
 .switcher-list .item-box:outlined,
@@ -547,12 +548,12 @@ stage {
 
 .workspace-thumbnail {
     background-color: @surface-secondary;
-    border-radius: 4px;
+    border-radius: @radius-small;
 }
 
 .workspace-thumbnail:active,
 .workspace-thumbnail:hover {
-    border: 1px solid @accent;
+    border: @border-width solid @accent;
 }
 
 /* ==========================================================================
@@ -565,7 +566,7 @@ stage {
 
 .workspace-button {
     color: @text-on-navigation;
-    border-radius: 4px;
+    border-radius: @radius-small;
     padding: 2px 6px;
 }
 
@@ -577,7 +578,7 @@ stage {
 
 .workspace-graph .workspace {
     background-color: @surface-shell-hover;
-    border: 1px solid @surface-shell;
+    border: @border-width solid @surface-shell;
 }
 
 .workspace-graph .workspace:active {
@@ -590,8 +591,8 @@ stage {
 
 .calendar {
     background-color: @surface-default;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     padding: 8px;
     color: @text-body;
     spacing-rows: 2px;
@@ -607,7 +608,7 @@ stage {
 .calendar-change-month-back,
 .calendar-change-month-forward {
     color: @text-secondary;
-    border-radius: 4px;
+    border-radius: @radius-small;
     padding: 4px;
 }
 
@@ -618,10 +619,10 @@ stage {
 }
 
 .calendar-day-base {
-    border-radius: 4px;
+    border-radius: @radius-small;
     padding: 4px;
     color: @text-body;
-    font-size: 12px;
+    font-size: @text-caption;
 }
 
 .calendar-day-base:hover {
@@ -631,7 +632,7 @@ stage {
 
 .calendar-day-heading {
     color: @text-secondary;
-    font-size: 11px;
+    font-size: @text-label;
     font-weight: bold;
 }
 
@@ -674,8 +675,8 @@ stage {
 
 .desklet-with-borders {
     background-color: @surface-default;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     color: @text-body;
 }
 
@@ -686,16 +687,16 @@ stage {
 
 .run-dialog {
     background-color: @surface-default;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     padding: 16px;
     color: @text-body;
 }
 
 .run-dialog-entry {
     background-color: @surface-default;
-    border: 1px solid @border-default;
-    border-radius: 4px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-small;
     padding: 7px 11px;
     color: @text-body;
     caret-color: @accent;
@@ -759,8 +760,8 @@ StScrollView StScrollBar StButton#hhandle:active {
 .appmenu-background,
 .appmenu-main-box {
     background-color: @surface-default;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     color: @text-body;
 }
 
@@ -768,7 +769,7 @@ StScrollView StScrollBar StButton#hhandle:active {
    a primary sheet and stays on the default one. */
 .appmenu-sidebar {
     background-color: @surface-secondary;
-    border-radius: 8px;
+    border-radius: @radius-default;
 }
 
 .appmenu-categories-applications-box,
@@ -786,32 +787,32 @@ StScrollView StScrollBar StButton#hhandle:active {
    is the one danger fill in the menu; lock and logout stay quiet. */
 .appmenu-system-button {
     background-color: @surface-default;
-    border: 1px solid @border-default;
-    border-radius: 4px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-small;
     color: @text-secondary;
 }
 
 .appmenu-system-button:hover {
-    border: 1px solid @accent;
+    border: @border-width solid @accent;
     color: @text-heading;
 }
 
 .appmenu-system-button-lock:hover,
 .appmenu-system-button-logout:hover {
     background-color: @border-default;
-    border: 1px solid @border-default;
+    border: @border-width solid @border-default;
     color: @text-heading;
 }
 
 .appmenu-system-button-shutdown {
     background-color: @status-danger;
-    border: 1px solid @status-danger;
+    border: @border-width solid @status-danger;
     color: @text-on-fill;
 }
 
 .appmenu-system-button-shutdown:hover {
     background-color: @status-danger;
-    border: 1px solid @status-danger;
+    border: @border-width solid @status-danger;
     color: @text-on-fill;
 }
 
@@ -820,7 +821,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 .appmenu-sidebar-button,
 .appmenu-system-button {
     color: @text-body;
-    border-radius: 4px;
+    border-radius: @radius-small;
     padding: 5px 8px;
 }
 
@@ -841,7 +842,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 
 .appmenu-application-button-description {
     color: @text-secondary;
-    font-size: 12px;
+    font-size: @text-caption;
 }
 
 .appmenu-category-button-greyed {
@@ -851,8 +852,8 @@ StScrollView StScrollBar StButton#hhandle:active {
 .appmenu-search-box .menu-search-entry,
 .appmenu-search-box StEntry {
     background-color: @surface-default;
-    border: 1px solid @border-default;
-    border-radius: 4px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-small;
     color: @text-body;
     padding: 7px 11px;
 }
@@ -882,7 +883,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 
 .calendar-week-number {
     color: @text-tertiary;
-    font-size: 11px;
+    font-size: @text-label;
 }
 
 .calendar-not-today {
@@ -895,7 +896,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 }
 
 .calendar-event-button {
-    border-radius: 4px;
+    border-radius: @radius-small;
     padding: 6px 8px;
     color: @text-body;
 }
@@ -954,10 +955,10 @@ StScrollView StScrollBar StButton#hhandle:active {
 .sound-player StButton {
     background-color: transparent;
     background-gradient-direction: none;
-    border: 1px solid @border-default;
-    border-radius: 4px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-small;
     color: @text-body;
-    padding: 6px 14px;
+    padding: 6px @control-padding-x;
     font-weight: 500;
 }
 
@@ -965,7 +966,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 .icon-button:hover,
 .sound-player StButton:hover {
     background-color: transparent;
-    border: 1px solid @accent;
+    border: @border-width solid @accent;
     color: @text-body;
 }
 
@@ -973,14 +974,14 @@ StScrollView StScrollBar StButton#hhandle:active {
 .icon-button:active,
 .sound-player StButton:active {
     background-color: @accent;
-    border: 1px solid @accent;
+    border: @border-width solid @accent;
     color: @text-on-fill;
 }
 
 .button:focus,
 .icon-button:focus,
 .sound-player StButton:focus {
-    border: 1px solid @accent;
+    border: @border-width solid @accent;
     box-shadow: none;
 }
 
@@ -996,8 +997,8 @@ StScrollView StScrollBar StButton#hhandle:active {
 .autorun-dialog {
     background-color: @surface-default;
     color: @text-body;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     padding: 16px;
 }
 
@@ -1012,7 +1013,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 
 .run-dialog-description {
     color: @text-secondary;
-    font-size: 12px;
+    font-size: @text-caption;
 }
 
 .caps-lock-warning-label {
@@ -1040,7 +1041,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 .sound-player-generic-coverart {
     background-color: @surface-secondary;
     color: @text-tertiary;
-    border-radius: 4px;
+    border-radius: @radius-small;
 }
 
 /* Transient OSDs are toasts and take the frame colours, per §6.6. */
@@ -1051,7 +1052,7 @@ StScrollView StScrollBar StButton#hhandle:active {
     background-color: @surface-shell;
     color: @text-heading;
     border: none;
-    border-radius: 8px;
+    border-radius: @radius-default;
     padding: 12px 18px;
     font-weight: 500;
 }
@@ -1061,8 +1062,8 @@ StScrollView StScrollBar StButton#hhandle:active {
 .tile-preview,
 .window-close-area {
     background-color: @focus-ring;
-    border: 1px solid @accent;
-    border-radius: 8px;
+    border: @border-width solid @accent;
+    border-radius: @radius-default;
 }
 
 /* Window list extras. */
@@ -1074,8 +1075,8 @@ StScrollView StScrollBar StButton#hhandle:active {
 .grouped-window-list-thumbnail-menu {
     background-color: @surface-default;
     color: @text-body;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     padding: 8px;
 }
 
@@ -1091,7 +1092,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 
 .grouped-window-list-notifications-badge {
     background-color: @accent;
-    border-radius: 4px;
+    border-radius: @radius-small;
 }
 
 .grouped-window-list-notifications-badge-label {
@@ -1104,15 +1105,15 @@ StScrollView StScrollBar StButton#hhandle:active {
     background-color: @surface-shell;
     color: @text-heading;
     border: none;
-    border-radius: 4px;
+    border-radius: @radius-small;
     padding: 3px 9px;
-    font-size: 12px;
+    font-size: @text-caption;
 }
 
 .window-border,
 .expo-workspace-thumbnail-frame {
     border: 2px solid @accent;
-    border-radius: 8px;
+    border-radius: @radius-default;
 }
 
 .workspace-overview-background-shade {
@@ -1128,7 +1129,7 @@ StScrollView StScrollBar StButton#hhandle:active {
     background-color: @surface-shell-hover;
     color: @text-heading;
     border: none;
-    border-radius: 4px;
+    border-radius: @radius-small;
     font-size: 14px;
 }
 
@@ -1140,7 +1141,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 
 .vkeyboard-subkeys {
     background-color: @surface-shell;
-    border-radius: 8px;
+    border-radius: @radius-default;
     -boxpointer-gap: 4px;
 }
 
@@ -1148,8 +1149,8 @@ StScrollView StScrollBar StButton#hhandle:active {
 .popup-combo-menu {
     background-color: @surface-default;
     color: @text-body;
-    border: 1px solid @border-default;
-    border-radius: 8px;
+    border: @border-width solid @border-default;
+    border-radius: @radius-default;
     padding: 5px;
 }
 
@@ -1196,7 +1197,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 /* Old-menu odds and ends. */
 .menu-selected-app-description {
     color: @text-secondary;
-    font-size: 12px;
+    font-size: @text-caption;
 }
 
 .menu-category-button-greyed {
@@ -1218,5 +1219,5 @@ StScrollView StScrollBar StButton#hhandle:active {
 }
 
 .system-status-icon {
-    icon-size: 16px;
+    icon-size: @icon-size-small;
 }

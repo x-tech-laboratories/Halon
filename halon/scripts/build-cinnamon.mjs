@@ -7,6 +7,9 @@
  * means the Cinnamon theme, the GTK theme and the HTML demo all still derive
  * from one set of token files.
  *
+ * Sizes, radii, font sizes and durations are @names as well, filled from the
+ * sheet's metrics.
+ *
  * Usage:
  *   node scripts/build-cinnamon.mjs             # light scheme -> gtk/Halon
  *   node scripts/build-cinnamon.mjs --dark      # dark scheme  -> gtk/Halon-Dark
@@ -17,7 +20,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync } from
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { boxedSvg, svg as svgTag } from "./assets.mjs";
-import { loadTokens as sheetTokens } from "./sheet.mjs";
+import { loadTokens as sheetTokens, loadMetrics } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const dark = process.argv.includes("--dark");
@@ -43,6 +46,8 @@ const outPath = join(themeDir, "cinnamon/cinnamon.css");
 /* ---------- tokens ---------- */
 
 const { raw, resolve } = sheetTokens(scheme, root);
+/* Metrics are @names in the template too, filled with their values (4px, 120ms). */
+const metrics = loadMetrics(scheme, root);
 
 /* ---------- substitute ---------- */
 
@@ -59,6 +64,7 @@ let out = src
             ? chunk
             : chunk.replace(/@([\w-]+)/g, (match, name) => {
                 if (names.has(name)) return resolve(name);
+                if (metrics.raw[name] !== undefined) return metrics.resolve(name);
                 unknown.add(name);
                 return match;
             }),
