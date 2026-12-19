@@ -13,7 +13,7 @@
  *   node scripts/build-cinnamon.mjs --check     # fail if the output is stale
  */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { boxedSvg, svg as svgTag } from "./assets.mjs";
@@ -30,6 +30,7 @@ const noBase = process.argv.includes("--no-base");
    by shipping the default as a base and overriding on top, which keeps the theme
    small and means new Cinnamon widgets inherit something sane instead of nothing. */
 const BASE_CANDIDATES = [
+    ...(process.env.HALON_CINNAMON_BASE ? [process.env.HALON_CINNAMON_BASE] : []),
     "/run/current-system/sw/share/cinnamon/theme/cinnamon.css",
     "/usr/share/cinnamon/theme/cinnamon.css",
 ];
@@ -69,6 +70,12 @@ if (unknown.size) {
     process.exit(1);
 }
 
+/* The header names the stock sheet by package and version, not by path, so a
+   build on any machine that has the same Cinnamon writes the same bytes. */
+const baseLabel = (p) => {
+    const m = realpathSync(p).match(/\/(?:[a-z0-9]{32}-)?(cinnamon-[\d.]+)\//);
+    return m ? m[1] : "the stock Cinnamon stylesheet";
+};
 const basePath = noBase ? null : BASE_CANDIDATES.find((c) => existsSync(c));
 if (!noBase && !basePath) {
     console.error("No Cinnamon default stylesheet found; pass --no-base to build overrides only.");
@@ -108,7 +115,7 @@ function neutralize(css) {
 if (basePath) {
     const base = neutralize(readFileSync(basePath, "utf8"));
     out =
-        `/* ---------- base: ${basePath} (palette-neutralized) ----------\n` +
+        `/* ---------- base: ${baseLabel(basePath)} (palette-neutralized) ----------\n` +
         `   Stock geometry only: paddings, spacing, arrows, radii. Every colour,\n` +
         `   shadow and gradient was stripped at build time so unstyled widgets\n` +
         `   inherit Halon's palette instead of the stock dark theme's. */\n\n` +
@@ -121,29 +128,17 @@ const header = `/* GENERATED FILE — do not edit.
  *
  * Built from cinnamon/_template.css with the ${scheme} token set by
  * scripts/build-cinnamon.mjs. Edit the template, then rebuild.
- * Base: ${basePath ?? "none (--no-base)"}
+ * Base: ${basePath ? baseLabel(basePath) : "none (--no-base)"}
  */
 
 `;
 out = header + out;
 
-/* ---------- write or check ---------- */
-
-if (check) {
-    if (!existsSync(outPath)) {
-        console.error(`Missing ${outPath} — run: node scripts/build-cinnamon.mjs${dark ? " --dark" : ""}`);
-        process.exit(1);
-    }
-    if (readFileSync(outPath, "utf8") !== out) {
-        console.error(`${outPath} is stale — rebuild it.`);
-        process.exit(1);
-    }
-    console.log(`${scheme}: cinnamon.css is up to date.`);
-    process.exit(0);
-}
-
-mkdirSync(dirname(outPath), { recursive: true });
-writeFileSync(outPath, out);
+/* ---------- write or check ----------
+ * Every file this script owns goes through one table, so --check covers the
+ * stylesheet, the SVGs, index.theme and the GTK entry files alike. */
+const files = new Map();
+files.set(outPath, out);
 
 /* ---------- image assets ----------
  * The stock stylesheet draws St toggles, checkboxes, radios, calendar arrows
@@ -187,29 +182,26 @@ const ASSETS = {
         `<path d="M3 4.5 H13 M6 4.5 V3 h4 v1.5 M4.5 4.5 L5.2 13.5 h5.6 L11.5 4.5 M6.5 7 v4 M9.5 7 v4" fill="none" stroke="${colour("text-secondary")}" stroke-width="1.4" stroke-linecap="round"/>`),
 };
 for (const [name, content] of Object.entries(ASSETS)) {
-    writeFileSync(join(dirname(outPath), name), content);
+    files.set(join(dirname(outPath), name), content);
 }
-console.log(`  assets: ${Object.keys(ASSETS).length} SVGs generated from the ${scheme} tokens`);
 
 /* A dark variant is a whole theme directory, not just a stylesheet. */
 if (dark) {
-    mkdirSync(join(themeDir, "gtk-3.0"), { recursive: true });
-    mkdirSync(join(themeDir, "gtk-4.0"), { recursive: true });
-    writeFileSync(join(themeDir, "index.theme"),
+    files.set(join(themeDir, "index.theme"),
         readFileSync(join(root, "gtk/Halon/index.theme"), "utf8")
             .replace(/Name=Halon/, "Name=Halon-Dark")
             .replace(/GtkTheme=Halon/, "GtkTheme=Halon-Dark")
             .replace(/MetacityTheme=Halon/, "MetacityTheme=Halon-Dark")
-            /* Colloid ships a dark variant; without this the generated file
-               silently reverts the dark theme to the light icon set. */
-            .replace(/IconTheme=Colloid$/m, "IconTheme=Colloid-Dark"));
+            /* Halon's icon theme has a dark twin; without this the generated
+               file silently reverts the dark theme to the light icon set. */
+            .replace(/IconTheme=Halon$/m, "IconTheme=Halon-Dark"));
     /* Entry files mirror Halon's own: base resource, tokens, reset, components.
        The base import is load-bearing — a named theme replaces the default
        stylesheet — and GTK 4's resources are gtk.css / gtk-dark.css only. */
     const gtk3Base = "../../Halon/shared/base/adwaita3-dark.css";
     const gtk4Base = "../../Halon/shared/base/default4-dark.css";
     for (const file of ["gtk-3.0/gtk.css", "gtk-3.0/gtk-dark.css"]) {
-        writeFileSync(join(themeDir, file),
+        files.set(join(themeDir, file),
             `/* Halon-Dark — the dark scheme as its own theme, for desktops that select by name. */\n` +
             `@import url("${gtk3Base}");\n` +
             `@import url("../../Halon/shared/_tokens-dark.css");\n` +
@@ -218,15 +210,33 @@ if (dark) {
             `@import url("../../Halon/shared/_components.css");\n`);
     }
     for (const file of ["gtk-4.0/gtk.css", "gtk-4.0/gtk-dark.css"]) {
-        writeFileSync(join(themeDir, file),
+        files.set(join(themeDir, file),
             `/* Halon-Dark — GTK 4 and libadwaita. */\n` +
             `@import url("${gtk4Base}");\n` +
             `@import url("../../Halon/shared/_tokens-dark.css");\n` +
             `@import url("../../Halon/shared/_adwaita-map.css");\n` +
             `@import url("../../Halon/shared/_icons-dark.css");\n` +
-            `@import url("../../Halon/shared/_components.css");\n`);
+            `@import url("../../Halon/shared/_components.css");\n` +
+            `@import url("../../Halon/shared/_gtk4-focus.css");\n`);
     }
 }
+
+if (check) {
+    const stale = [...files].filter(([path, content]) => !existsSync(path) || readFileSync(path, "utf8") !== content);
+    if (stale.length) {
+        for (const [path] of stale) console.error(`${path} is missing or stale.`);
+        console.error(`Rebuild with: node scripts/build-cinnamon.mjs${dark ? " --dark" : ""}`);
+        process.exit(1);
+    }
+    console.log(`${scheme}: ${files.size} Cinnamon files are up to date.`);
+    process.exit(0);
+}
+
+for (const [path, content] of files) {
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, content);
+}
+console.log(`  ${files.size} files written for the ${scheme} scheme`);
 
 const literals = (out.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(/g) ?? []).length;
 console.log(`Wrote ${outPath}`);
