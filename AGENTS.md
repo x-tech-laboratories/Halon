@@ -11,7 +11,7 @@ This repository holds the X-Tech Laboratories themes: Halon in `halon/` and the 
 
 ## Rules
 
-- Halon follows `halon/THEME-DESIGN-GUIDE.md`. A colour is decided in `halon/halon.otheme.json`
+- Halon follows `halon/THEME-DESIGN-GUIDE.md`. A colour or a metric is decided in `halon/halon.otheme.json`
   and nowhere else. `_tokens-*.css` is generated from it.
 - Never hand-edit a generated file; change the tokens or the build script under `halon/scripts/`, then run `nix run .#build`.
 - Check a visual change by rendering it (`halon-shots`, the preview commands), not only by parsing it.

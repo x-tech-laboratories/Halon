@@ -492,6 +492,9 @@ wearing its colors.
 
 ### 4.1 Metric tokens
 
+The values are decided in `halon.otheme.json`, in its `metrics`, `font` and `vendor.x-app` groups; the block below
+names them as the web sheet does.
+
 ```css
 :root {
   --font-family-interface:
