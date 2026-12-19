@@ -27,7 +27,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadTokens as sheetTokens } from "./sheet.mjs";
+import { loadTokens as sheetTokens, loadMetrics } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -44,6 +44,9 @@ const loadTokens = (scheme) => {
 
 const LIGHT = loadTokens("light");
 const DARK = loadTokens("dark");
+/* Metrics are the same in both schemes, so a metric @name is filled with its value
+   in place (4px, 120ms) rather than given a variable of its own. */
+const METRICS = loadMetrics("light", root);
 
 /* The token block every generated sheet opens with. `color-scheme` is what makes
    light-dark() pick a side, so the scheme files set only that one variable and
@@ -171,6 +174,7 @@ function compile(sources, selectors) {
             return value;
         })
         .replace(/@([a-z][\w-]*)/g, (whole, name) => {
+            if (METRICS.raw[name] !== undefined) return METRICS.resolve(name);
             if (!LIGHT.names.includes(name)) return whole; /* @media, @keyframes, … */
             return `var(--halon-${name})`;
         });

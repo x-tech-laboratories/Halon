@@ -50,12 +50,12 @@
 .TabPanelHeader {
     background: @surface-secondary !important;
     color: @text-on-navigation !important;
-    border-bottom: 1px solid @border-default !important;
+    border-bottom: @border-width solid @border-default !important;
 }
 
 .FriendsListTab {
     color: @text-on-navigation !important;
-    border-radius: 8px !important;           /* --radius-default */
+    border-radius: @radius-default !important;           /* --radius-default */
 }
 
 .FriendsListTab:hover {
@@ -77,7 +77,7 @@
 .AddFriendButton,
 .NewChatGroupButton,
 .FriendsInvitesButton {
-    border-radius: 4px !important;           /* --radius-small */
+    border-radius: @radius-small !important;           /* --radius-small */
     color: @text-on-navigation !important;
 }
 
@@ -96,8 +96,8 @@
 .ChatUnreadMessageIndicator {
     background-color: @accent !important;
     color: @text-on-fill !important;
-    border-radius: 4px !important;           /* --radius-small */
-    font-size: 11px !important;              /* --text-label */
+    border-radius: @radius-small !important;           /* --radius-small */
+    font-size: @text-label !important;              /* --text-label */
     font-weight: 600 !important;
 }
 
@@ -109,7 +109,7 @@
 .friendGroup.onlineFriends .groupName,
 .friendGroup.offlineFriends .groupName {
     color: @text-secondary !important;
-    font-size: 11px !important;
+    font-size: @text-label !important;
     font-weight: 600 !important;
     letter-spacing: .04em !important;
     text-transform: uppercase !important;
@@ -126,7 +126,7 @@
 }
 
 .friend {
-    border-radius: 4px !important;
+    border-radius: @radius-small !important;
     color: @text-body !important;
     box-shadow: none !important;
 }
@@ -178,7 +178,7 @@
 .chatWindow .chatHeader,
 .chatWindow.SingleUserChat .chatHeader {
     background: @surface-secondary !important;
-    border-bottom: 1px solid @border-default !important;
+    border-bottom: @border-width solid @border-default !important;
 }
 
 .chatWindow .chatHeaderGradient {
@@ -193,7 +193,7 @@
    does to every other field: fill at rest, border on interaction. */
 .chatWindow .chatEntry {
     background-color: @surface-secondary !important;
-    border-top: 1px solid @border-default !important;
+    border-top: @border-width solid @border-default !important;
 }
 
 .chatWindow .InsetWindowOpen .chatEntry {
@@ -228,7 +228,7 @@
 
 .chatRoomTextChannel,
 .chatRoomVoiceChannel {
-    border-radius: 4px !important;
+    border-radius: @radius-small !important;
     color: @text-secondary !important;
 }
 

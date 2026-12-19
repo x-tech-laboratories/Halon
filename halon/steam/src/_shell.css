@@ -19,7 +19,7 @@
 
 %MainWindow% {
     background: @surface-root !important;
-    border: 1px solid @border-default !important;
+    border: @border-width solid @border-default !important;
     border-top: none !important;
 }
 
@@ -35,7 +35,7 @@
 %TopBar% {
     background: @surface-navigation !important;
     box-shadow: none !important;
-    border-bottom: 1px solid @border-default !important;
+    border-bottom: @border-width solid @border-default !important;
 }
 
 %TopBar%.Maximized,
@@ -68,8 +68,8 @@
 
 /* Window controls — flat icon buttons on the frame (§6.1's flat weight). */
 .DesktopUI .title-area-icon {
-    border-radius: 4px !important;          /* --radius-small */
-    transition: background-color 120ms ease-out;
+    border-radius: @radius-small !important;          /* --radius-small */
+    transition: background-color @duration-fast ease-out;
 }
 
 .DesktopUI .title-area-icon:hover {
@@ -110,7 +110,7 @@
 
 %NavTab% {
     font-family: inherit !important;
-    font-size: 13px !important;             /* --text-control */
+    font-size: @text-control !important;             /* --text-control */
     font-weight: 500 !important;
     text-transform: none !important;
     letter-spacing: normal !important;
@@ -119,12 +119,12 @@
 
 %NavTab% %NavTabLabel% {
     box-sizing: border-box !important;
-    height: 28px !important;                /* --tab height */
+    height: @row-height !important;                /* --tab height */
     padding: 6px 10px !important;
-    border-radius: 4px !important;          /* --radius-small */
+    border-radius: @radius-small !important;          /* --radius-small */
     color: @text-on-navigation !important;
     text-shadow: none !important;
-    transition: background-color 120ms ease-out, color 120ms ease-out;
+    transition: background-color @duration-fast ease-out, color @duration-fast ease-out;
 }
 
 %NavTab%:hover:not(%NavTabDisabled%) %NavTabLabel% {
@@ -188,5 +188,5 @@
 /* The update banner and the strip it sits in belong to the frame. */
 %BottomBarContainer% {
     background: @surface-navigation !important;
-    border-top: 1px solid @border-default !important;
+    border-top: @border-width solid @border-default !important;
 }

@@ -65,7 +65,7 @@ h1, h2, h3, h4, h5,
 .responsive_page_menu_ctn {
     background-color: @surface-navigation !important;
     background-image: none !important;
-    border-bottom: 1px solid @border-default !important;
+    border-bottom: @border-width solid @border-default !important;
     box-shadow: none !important;
 }
 
@@ -73,7 +73,7 @@ h1, h2, h3, h4, h5,
 .supernav_container .menuitem,
 .pulldown.global_action_link {
     color: @text-on-navigation !important;
-    border-radius: 8px !important;           /* --radius-default */
+    border-radius: @radius-default !important;           /* --radius-default */
 }
 
 #global_header .menuitem:hover,
@@ -102,8 +102,8 @@ h1, h2, h3, h4, h5,
 .home_page_content .home_ctn {
     background-color: @surface-default !important;
     background-image: none !important;
-    border: 1px solid @border-default !important;
-    border-radius: 8px !important;
+    border: @border-width solid @border-default !important;
+    border-radius: @radius-default !important;
     color: @text-body !important;
 }
 
@@ -121,8 +121,8 @@ h1, h2, h3, h4, h5,
 .header_installsteam_btn {
     background: transparent !important;
     background-image: none !important;
-    border: 1px solid @border-default !important;
-    border-radius: 4px !important;
+    border: @border-width solid @border-default !important;
+    border-radius: @radius-small !important;
     color: @text-body !important;
     box-shadow: none !important;
 }
@@ -168,7 +168,7 @@ h1, h2, h3, h4, h5,
 .discount_pct {
     background: @status-success !important;
     color: @text-on-fill !important;
-    border-radius: 4px !important;           /* --radius-small */
+    border-radius: @radius-small !important;           /* --radius-small */
 }
 
 .discount_final_price {
@@ -187,6 +187,6 @@ h1, h2, h3, h4, h5,
 #footer_text,
 .footer_content {
     background-color: @surface-secondary !important;
-    border-top: 1px solid @border-default !important;
+    border-top: @border-width solid @border-default !important;
     color: @text-secondary !important;
 }
