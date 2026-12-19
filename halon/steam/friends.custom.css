@@ -577,7 +577,7 @@ div.ModalPosition_TopBar,
 
 :is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI):hover,
 :is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI):is(._3fVa8M_7D9Vjz28uYnahhd, ._3GBeBR4aLa-OiGBjWIGQRz, ._3enyx9xVrxt-dv1UENf-XP, ._1Rmvuh4adSSWxOVlDHISQO) {
-    background: var(--halon-surface-secondary) !important;
+    background: var(--halon-surface-navigation-hover) !important;
     color: var(--halon-text-heading) !important;
 }
 
