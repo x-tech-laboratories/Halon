@@ -7,7 +7,7 @@
  */
 
 
-* { padding: 0; -GtkToolButton-icon-spacing: 4;  -GtkScrolledWindow-scrollbar-spacing: 0; -GtkToolItemGroup-expander-size: 11; -GtkWidget-text-handle-width: 20; -GtkWidget-text-handle-height: 24; -GtkDialog-button-spacing: 4; -GtkDialog-action-area-border: 0;  outline-style: dashed; outline-offset: -3px; outline-width: 1px; -gtk-outline-radius: 3px;  }
+* { padding: 0; -GtkToolButton-icon-spacing: 4;  -GtkScrolledWindow-scrollbar-spacing: 0; -GtkToolItemGroup-expander-size: 11; -GtkWidget-text-handle-width: 20; -GtkWidget-text-handle-height: 24; -GtkDialog-button-spacing: 4; -GtkDialog-action-area-border: 0;  outline-style: dashed;   -gtk-outline-radius: 3px;  }
 
 
 .background {   }
@@ -43,7 +43,7 @@ textview border {  }
 
 flowbox flowboxchild { padding: 3px; }
 
-flowbox flowboxchild:selected { outline-offset: -2px; }
+flowbox flowboxchild:selected {  }
 
 .content-view .tile { margin: 2px;  border-radius: 0; padding: 0; }
 
@@ -356,7 +356,7 @@ button.destructive-action:disabled:active, button.destructive-action:disabled:ch
 
 .osd button.destructive-action:backdrop {     background-clip: padding-box;    }
 
-.stack-switcher > button { outline-offset: -3px; }
+.stack-switcher > button {  }
 
 .stack-switcher > button > label { padding-left: 6px; padding-right: 6px; }
 
@@ -425,7 +425,7 @@ stacksidebar row.needs-attention > label:dir(rtl), .stack-switcher > button.need
 .scale-popup button:backdrop:hover, .scale-popup button:backdrop:disabled, .scale-popup button:backdrop, .scale-popup button:hover, calendar.button, button:link:hover, button:link:active, button:link:checked, button:visited:hover, button:visited:active, button:visited:checked, button:link, button:visited, list row button.image-button:not(.flat), modelbutton.flat:backdrop, modelbutton.flat:backdrop:hover, modelbutton.flat, .menuitem.button.flat {  background-image: none;     }
 
 
-modelbutton.flat, .menuitem.button.flat { min-height: 26px; padding-left: 5px; padding-right: 5px; border-radius: 5px; outline-offset: -2px; }
+modelbutton.flat, .menuitem.button.flat { min-height: 26px; padding-left: 5px; padding-right: 5px; border-radius: 5px;  }
 
 modelbutton.flat:hover, .menuitem.button.flat:hover {  }
 
@@ -915,7 +915,7 @@ notebook > header > tabs > arrow:hover:not(:active):not(:backdrop) { background-
 
 notebook > header > tabs > arrow:disabled {   background-image: none;    }
 
-notebook > header tab { min-height: 30px; min-width: 30px; padding: 3px 12px; outline-offset: -5px;  font-weight: normal; border-width: 1px;  }
+notebook > header tab { min-height: 30px; min-width: 30px; padding: 3px 12px;   font-weight: normal; border-width: 1px;  }
 
 notebook > header tab:hover {   }
 
@@ -1051,7 +1051,7 @@ scrollbar.horizontal button.up { -gtk-icon-source: -gtk-icontheme("pan-start-sym
 treeview ~ scrollbar.vertical { border-top: 1px solid transparent; margin-top: -1px; }
 
 
-switch { outline-offset: -4px; border: 1px solid transparent; border-radius: 14px;     }
+switch {  border: 1px solid transparent; border-radius: 14px;     }
 
 switch:checked {     }
 
@@ -1096,7 +1096,7 @@ switch:backdrop:disabled slider {       }
 
 .view.content-view.check:backdrop:checked:not(list), iconview.content-view.check:backdrop:checked:not(list), .content-view:not(list) check:backdrop:checked { margin: 4px; min-width: 32px; min-height: 32px;   border-radius: 5px; background-image: none; transition: 200ms;  border-width: 0; -gtk-icon-source: -gtk-icontheme('object-select-symbolic');  }
 
-checkbutton.text-button, radiobutton.text-button { padding: 2px 0; outline-offset: 0; }
+checkbutton.text-button, radiobutton.text-button { padding: 2px 0;  }
 
 checkbutton.text-button label:not(:only-child):first-child, radiobutton.text-button label:not(:only-child):first-child { margin-left: 4px; }
 
@@ -1229,7 +1229,7 @@ scale.fine-tune slider { margin: -6px; }
 
 scale.fine-tune fill, scale.fine-tune highlight, scale.fine-tune trough { border-radius: 5px; -gtk-outline-radius: 7px; }
 
-scale trough { outline-offset: 2px; -gtk-outline-radius: 5px; }
+scale trough {  -gtk-outline-radius: 5px; }
 
 scale fill:backdrop, scale fill {  }
 
@@ -1937,7 +1937,7 @@ popover.emoji-picker { padding-left: 0; padding-right: 0; }
 
 popover.emoji-picker entry.search { margin: 3px 5px 5px 5px; }
 
-button.emoji-section {  border-width: 3px; border-style: none none solid; border-radius: 0; margin: 2px 4px 2px 4px; padding: 3px 0 0; min-width: 32px; min-height: 28px;     outline-offset: -5px; }
+button.emoji-section {  border-width: 3px; border-style: none none solid; border-radius: 0; margin: 2px 4px 2px 4px; padding: 3px 0 0; min-width: 32px; min-height: 28px;      }
 
 button.emoji-section:first-child { margin-left: 7px; }
 

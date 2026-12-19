@@ -69,6 +69,10 @@ function neutralize(css) {
        missing file is a warning on every launch. */
     css = css.replace(/(?<![-\w.#&])[-a-z]+\s*:\s*[^;}]*url\("?assets\/[^;}]*;?/g, "");
 
+    /* The focus ring's width and offset are Halon's (_gtk3-metrics.css,
+       _gtk4-focus.css), so the base's longhands for them go. */
+    css = css.replace(/(?<![-\w.#&])outline-(?:width|offset)\s*:\s*[^;}]*;?/g, "");
+
     /* Outline shorthands keep width and style; the colour comes from Halon. */
     css = css.replace(/(?<![-\w.#&])outline\s*:\s*([^;}]+)/g,
         (m, val) => "outline: " + val.replace(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g, "").replace(/\s+/g, " ").trim());

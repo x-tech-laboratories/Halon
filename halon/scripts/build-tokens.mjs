@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadTokens, SECTIONS } from "./sheet.mjs";
+import { loadTokens, SECTIONS, ROW_SELECTED } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -49,6 +49,8 @@ const gtkTokenFile = (scheme) => {
         lines.push("", `/* ${section} */`);
         for (const [name] of rows) lines.push(`@define-color ${name.padEnd(24)} ${raw[name]};`);
     }
+    lines.push("", "/* Derived: the web sheet's tint for a selected row of data */");
+    lines.push(`@define-color ${"row-selected".padEnd(24)} @${ROW_SELECTED[scheme]};`);
     return lines.join("\n") + "\n";
 };
 

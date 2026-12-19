@@ -14,12 +14,13 @@ Halon/
     _tokens-dark.css      Layer 1 — generated, same names
     _components.css       Layer 2 — widget rules, tokens only
     _adwaita-map.css      libadwaita named colours, assigned to tokens
+    _gtk4-focus.css       the focus ring's width, GTK 4 only
   gtk-3.0/
     gtk.css               tokens-light + components
     gtk-dark.css          tokens-dark  + components
   gtk-4.0/
-    gtk.css               tokens-light + adwaita map + components
-    gtk-dark.css          tokens-dark  + adwaita map + components
+    gtk.css               tokens-light + adwaita map + components + focus
+    gtk-dark.css          tokens-dark  + adwaita map + components + focus
 ```
 
 The guide's two-layer rule survives the port intact: a scheme is one import line, and

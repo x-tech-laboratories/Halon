@@ -222,9 +222,13 @@ popover.background {
    Base
    ========================================================================== */
 
+/* The focus ring, §6.2: a 3px ring in the focus-ring colour, drawn around the
+   control. The width is set per toolkit: GTK 3 in _gtk3-metrics.css, GTK 4 in
+   _gtk4-focus.css. */
 * {
     outline-color: @focus-ring;
-    outline-offset: -2px;
+    outline-style: solid;
+    outline-offset: 0;
 }
 
 window,
@@ -243,6 +247,14 @@ window:backdrop,
 
 label:disabled {
     color: @text-tertiary;
+}
+
+/* A disabled control fades as a whole (§6.1), so its own label keeps the
+   control's colour rather than fading twice. */
+button:disabled label,
+checkbutton:disabled label,
+radiobutton:disabled label {
+    color: inherit;
 }
 
 .dim-label {
@@ -265,13 +277,18 @@ link,
     color: @accent;
 }
 
-/* A selected item is a solid accent fill, per §6.5. Text selection is a different
-   thing and stays translucent, so it reads as the same system as focus. */
-selection,
-*:selected:focus,
-*:selected {
+selection {
     background-color: @accent;
     color: @text-on-fill;
+}
+
+/* A selected row of data is tinted, per §6.5: the row-selected tint with heading
+   text, never the accent fill. Text selection is a different thing and stays
+   translucent, so it reads as the same system as focus. */
+*:selected:focus,
+*:selected {
+    background-color: @row-selected;
+    color: @text-heading;
 }
 
 textview text selection,
@@ -363,36 +380,19 @@ button:checked {
     opacity: 1;
 }
 
-/* Disabled is explicit colours, not opacity — a hairline at half alpha is
-   invisible, which read as text floating with no button. Matches disabled
-   entries: recessed fill, tertiary text. */
+/* A disabled control is the whole control at half opacity, §6.1: text, icon,
+   border and fill fade together. */
 button:disabled {
-    background-color: @surface-secondary;
-    border-color: @border-default;
-    color: @text-tertiary;
-    opacity: 1;
+    opacity: 0.5;
 }
 
-/* A control that is on but locked: the accent fill, so the state survives. */
+/* A control that is on but locked keeps the accent fill, faded, so the state survives. */
 button:checked:disabled,
 button:active:disabled {
     background-color: @accent;
     border-color: @accent;
     color: @text-on-fill;
-    opacity: 1;
-}
-
-button.suggested-action:disabled,
-button.destructive-action:disabled {
-    background-color: @accent;
-    border-color: @accent;
-    color: @text-on-fill;
-}
-
-button.destructive-action:disabled {
-    background-color: @surface-secondary;
-    border-color: @border-default;
-    color: @text-tertiary;
+    opacity: 0.5;
 }
 
 /* Flat is the quietest weight: text only, gaining a border on hover. */
@@ -420,8 +420,8 @@ button.flat:checked {
 button.flat:disabled {
     background-color: transparent;
     border-color: transparent;
-    color: @text-tertiary;
-    opacity: 1;
+    color: @text-secondary;
+    opacity: 0.5;
 }
 
 button.suggested-action {
@@ -497,8 +497,8 @@ headerbar button:disabled,
 toolbar button:disabled {
     background-color: transparent;
     border-color: transparent;
-    color: @text-tertiary;
-    opacity: 0.6;
+    color: @text-secondary;
+    opacity: 0.5;
 }
 
 /* An icon button in the frame is square and sized to its glyph. */
@@ -670,6 +670,8 @@ button.flat.image-button {
 entry,
 spinbutton,
 entry.search {
+    /* The entry draws its own ring below, on focus as the web sheet does. */
+    outline-style: none;
     background-color: @surface-default;
     background-image: none;
     color: @text-body;
@@ -699,9 +701,7 @@ spinbutton:focus-within {
 
 entry:disabled,
 spinbutton:disabled {
-    color: @text-tertiary;
-    border-color: @border-default;
-    background-color: @surface-secondary;
+    opacity: 0.5;
 }
 
 entry placeholder,
@@ -802,8 +802,16 @@ radiobutton radio:checked {
 }
 
 check:disabled,
-radio:disabled {
+radio:disabled,
+checkbutton:disabled,
+radiobutton:disabled {
     opacity: 0.5;
+}
+
+/* The indicator fades with its button, not a second time inside it. */
+checkbutton:disabled check,
+radiobutton:disabled radio {
+    opacity: 1;
 }
 
 /* Switches match the demo exactly: bordered pill, knob riding inside it, the
@@ -854,7 +862,8 @@ switch:checked:hover slider {
     background-color: @text-on-fill;
 }
 
-switch:disabled {
+switch:disabled,
+scale:disabled {
     opacity: 0.5;
 }
 
@@ -1033,31 +1042,33 @@ list row {
 }
 
 list row:hover {
-    background-color: @border-default;
+    background-color: @surface-navigation-hover;
     color: @text-heading;
 }
 
-/* A selected row is a raised light card, not an accent bar. */
+/* A row of data is tinted when selected, §6.5. */
+list row:selected {
+    background-color: @row-selected;
+    color: @text-heading;
+}
+
+/* A row you navigate with is raised when selected: a light card, not a tint. */
 .sidebar list row:selected,
-placessidebar list row:selected {
+placessidebar list row:selected,
+stacksidebar list row:selected,
+.navigation-sidebar > row:selected {
     background-color: @surface-default;
     color: @text-heading;
     box-shadow: 0 1px 2px @shadow-item;
     font-weight: 500;
 }
 
-list row:selected {
-    background-color: @accent;
-    color: @text-on-fill;
-}
-
 list row image {
     color: @text-secondary;
 }
 
-/* The icon cannot stay accent-coloured on an accent fill — it would vanish. */
 list row:selected image {
-    color: @text-on-fill;
+    color: @text-heading;
 }
 
 /* ==========================================================================
@@ -1072,12 +1083,19 @@ treeview.view {
 }
 
 treeview.view:hover {
-    background-color: @surface-secondary;
+    background-color: @surface-navigation-hover;
 }
 
 treeview.view:selected {
-    background-color: @accent;
-    color: @text-on-fill;
+    background-color: @row-selected;
+    color: @text-heading;
+}
+
+/* A tree in a sidebar is navigation, so its selected row is raised. */
+.sidebar treeview.view:selected {
+    background-color: @surface-default;
+    color: @text-heading;
+    box-shadow: 0 1px 2px @shadow-item;
 }
 
 treeview.view header button {
@@ -1119,12 +1137,12 @@ popover > arrow {
 
 /* The Adwaita base bakes its blue in as literals, so selection inside menus
    must be overridden explicitly or the stock colour shows through. Selection
-   here follows the demo: secondary fill, heading text — never a blue bar. */
+   here follows the web sheet: the navigation hover fill, heading text — never a blue bar. */
 menu menuitem:hover,
 menu menuitem:selected,
 .menu menuitem:hover,
 .context-menu menuitem:hover {
-    background-color: @surface-secondary;
+    background-color: @surface-navigation-hover;
     color: @text-heading;
 }
 
@@ -1144,7 +1162,7 @@ popover modelbutton {
 
 menuitem:hover,
 popover modelbutton:hover {
-    background-color: @surface-secondary;
+    background-color: @surface-navigation-hover;
     color: @text-heading;
 }
 
@@ -1345,7 +1363,7 @@ menubar > menuitem:hover,
 .menubar > menuitem:hover,
 menubar > menuitem:selected,
 .menubar > menuitem:selected {
-    background-color: @border-default;
+    background-color: @surface-navigation-hover;
     box-shadow: none;
     color: @text-heading;
 }
