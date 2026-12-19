@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { glyphSvg } from "./assets.mjs";
+import { loadTokens as sheetTokens } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const baseDir = join(root, "gtk/Halon/shared/base");
@@ -98,13 +99,7 @@ const HEADER = (name) => `/* GENERATED FILE — do not edit.
 
 /* GTK 4 has no builtin indicator glyphs, so check/radio/switch marks are
  * generated per scheme from the tokens, like the Cinnamon assets. */
-const tokensFor = (scheme) => {
-    const raw = {};
-    const css = readFileSync(join(root, `gtk/Halon/shared/_tokens-${scheme}.css`), "utf8");
-    for (const m of css.matchAll(/@define-color\s+([\w-]+)\s+([^;]+);/g)) raw[m[1]] = m[2].trim();
-    const resolve = (n) => raw[n]?.startsWith("@") ? resolve(raw[n].slice(1)) : raw[n];
-    return resolve;
-};
+const tokensFor = (scheme) => sheetTokens(scheme, root).resolve;
 
 function writeGtk4Icons(checkOnly) {
     const iconDir = join(root, "gtk/Halon/shared/icons");

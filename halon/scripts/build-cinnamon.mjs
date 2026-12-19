@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { boxedSvg, svg as svgTag } from "./assets.mjs";
+import { loadTokens as sheetTokens } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const dark = process.argv.includes("--dark");
@@ -36,23 +37,11 @@ const BASE_CANDIDATES = [
 const scheme = dark ? "dark" : "light";
 const themeDir = join(root, dark ? "gtk/Halon-Dark" : "gtk/Halon");
 const template = join(root, "cinnamon/_template.css");
-const tokensPath = join(root, `gtk/Halon/shared/_tokens-${scheme}.css`);
 const outPath = join(themeDir, "cinnamon/cinnamon.css");
 
 /* ---------- tokens ---------- */
 
-const raw = {};
-for (const m of readFileSync(tokensPath, "utf8").matchAll(/@define-color\s+([\w-]+)\s+([^;]+);/g)) {
-    raw[m[1]] = m[2].trim();
-}
-
-const resolve = (name, seen = new Set()) => {
-    if (seen.has(name)) throw new Error(`circular token: ${name}`);
-    seen.add(name);
-    const v = raw[name];
-    if (v === undefined) throw new Error(`undefined token: @${name}`);
-    return v.startsWith("@") ? resolve(v.slice(1), seen) : v;
-};
+const { raw, resolve } = sheetTokens(scheme, root);
 
 /* ---------- substitute ---------- */
 

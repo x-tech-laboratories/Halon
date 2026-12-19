@@ -20,7 +20,7 @@ node scripts/build-lightdm.mjs --check   # fail if it is stale, or if a colour l
 nix run .#preview-lightdm                # open the greeter in a browser against the mock
 ```
 
-The layer split is the point: `build-lightdm.mjs` reads `gtk/Halon/shared/_tokens-*.css` — the same
+The layer split is the point: `build-lightdm.mjs` reads `halon.otheme.json` — the same
 Layer 1 the GTK, Cinnamon, Qt, VS Code and Firefox ports read — and refuses to build if `style.css`,
 `index.html` or `greeter.js` contains a colour literal. Edit the tokens or the mapping in the
 script, never `tokens.css`.
