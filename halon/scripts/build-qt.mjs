@@ -113,9 +113,9 @@ function palette(scheme) {
         WindowText: half("text-body", "surface-secondary"),
         Text: half("text-body", "surface-default"),
         ButtonText: half("text-body", "surface-secondary"),
-        BrightText: half("text-on-fill", "accent"),
+        BrightText: half("text-on-fill", "surface-default"),
         Highlight: half("accent", "surface-default"),
-        HighlightedText: half("text-on-fill", "accent"),
+        HighlightedText: half("text-on-fill", "surface-default"),
         PlaceholderText: half("text-tertiary", "surface-default"),
     };
 
