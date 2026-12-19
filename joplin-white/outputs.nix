@@ -38,7 +38,7 @@
         };
       };
     }) // {
-    # home-manager: `imports = [ x-themes.homeManagerModules.joplin-white ];  themes.joplin-white.enable = true;`
+    # home-manager: `imports = [ halon.homeManagerModules.joplin-white ];  themes.joplin-white.enable = true;`
     homeManagerModules.joplin-white = { config, lib, pkgs, ... }:
       let
         cfg = config.themes.joplin-white;

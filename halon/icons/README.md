@@ -49,10 +49,10 @@ automatic, since `halon-icon-theme` propagates it.
 
 ```nix
 {
-  inputs.x-themes.url = "github:x-tech-laboratories/X-Themes";
+  inputs.halon.url = "github:x-tech-laboratories/Halon";
 
   # then, with halon in scope — Colloid comes along with it:
-  home.packages = [ x-themes.packages.${pkgs.system}.halon-icon-theme ];
+  home.packages = [ halon.packages.${pkgs.system}.halon-icon-theme ];
 }
 ```
 

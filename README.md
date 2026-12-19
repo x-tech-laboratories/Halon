@@ -1,4 +1,4 @@
-# X-Themes
+# Halon
 
 <a href="https://liberapay.com/BeatLink/donate"><img alt="Donate using Liberapay" src="https://liberapay.com/assets/widgets/donate.svg"></a> <a href="https://ko-fi.com/I4V52ANK6N"><img alt="Support me on Ko-fi" src="https://ko-fi.com/img/githubbutton_sm.svg"></a>
 
@@ -41,20 +41,20 @@ nix flake show                   # the full list
 Add the flake as an input:
 
 ```nix
-inputs.x-themes.url = "github:x-tech-laboratories/X-Themes";
+inputs.halon.url = "github:x-tech-laboratories/Halon";
 ```
 
 On NixOS, install the Halon GTK and icon themes system-wide:
 
 ```nix
-imports = [ x-themes.nixosModules.halon ];
+imports = [ halon.nixosModules.halon ];
 themes.halon.enable = true;
 ```
 
 With home-manager, `homeManagerModules.default` brings every theme's options, each off until enabled:
 
 ```nix
-imports = [ x-themes.homeManagerModules.default ];
+imports = [ halon.homeManagerModules.default ];
 
 themes.halon.enable = true;          # GTK, Cinnamon shell and icons, selected as the defaults
 themes.halon.qt = true;              # Qt through qt5ct/qt6ct; also set qt.platformTheme
@@ -67,7 +67,7 @@ themes.joplin-white.enable = true;   # the Joplin plugin, in ~/.config/joplin-de
 To install a single package without a configuration:
 
 ```sh
-nix profile install github:x-tech-laboratories/X-Themes#halon-vscode-theme
+nix profile install github:x-tech-laboratories/Halon#halon-vscode-theme
 ```
 
 Without Nix, each port is plain files; follow the install section in that port's README.

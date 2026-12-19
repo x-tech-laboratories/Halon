@@ -63,10 +63,10 @@ Halon is packaged as a Nix flake. For NixOS:
 
 ```nix
 {
-  inputs.x-themes.url = "github:x-tech-laboratories/X-Themes";
+  inputs.halon.url = "github:x-tech-laboratories/Halon";
 
   # in your configuration
-  imports = [ x-themes.nixosModules.halon ];
+  imports = [ halon.nixosModules.halon ];
   themes.halon.enable = true;
 }
 ```
@@ -74,7 +74,7 @@ Halon is packaged as a Nix flake. For NixOS:
 For home-manager, which also selects Halon for GTK, the Cinnamon shell and icons:
 
 ```nix
-imports = [ x-themes.homeManagerModules.halon ];
+imports = [ halon.homeManagerModules.halon ];
 themes.halon.enable = true;
 themes.halon.qt = true;          # optional; also needs qt.platformTheme set to qt5ct/qt6ct
 ```
@@ -85,11 +85,11 @@ Individual ports are separate packages — `halon-theme`, `halon-icon-theme`, `h
 single target can be installed on its own:
 
 ```sh
-nix profile install github:x-tech-laboratories/X-Themes#halon-vscode-theme
+nix profile install github:x-tech-laboratories/Halon#halon-vscode-theme
 ```
 
 `halon-tokens` installs [tokens.json](tokens.json): both schemes' colours, resolved to hex. The
-flake also exposes it as `x-themes.tokens`, so a consumer theming something Halon has no stylesheet
+flake also exposes it as `halon.tokens`, so a consumer theming something Halon has no stylesheet
 for can read the palette instead of transcribing it.
 
 Without Nix, the ports are plain files; follow the install section in the port's README.
@@ -97,7 +97,7 @@ Without Nix, the ports are plain files; follow the install section in the port's
 ## Working on it
 
 ```sh
-nix develop          # at the X-Themes root, or `direnv allow`, which does the same
+nix develop          # at the repository root, or `direnv allow`, which does the same
 ```
 
 The commands find `halon/` from the repository root or from inside it.
