@@ -22,12 +22,16 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadTokens as sheetTokens } from "./sheet.mjs";
+import { loadMetrics, loadTokens as sheetTokens } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
 
 /* ---------- tokens ---------- */
+
+/* Metrics do not change with the scheme; m("radius-small") is the sheet's value, such as 4px. */
+const METRICS = loadMetrics("light", root);
+const m = (name) => METRICS.resolve(name);
 
 const loadTokens = (scheme) => {
     const { raw, resolve } = sheetTokens(scheme, root);
@@ -118,8 +122,8 @@ QTreeView {
 
 QTreeWidget::item {
 	padding: 5px 8px;
-	border: 1px solid transparent;
-	border-radius: 4px;
+	border: ${m("border-width")} solid transparent;
+	border-radius: ${m("radius-small")};
 }
 
 QTreeWidget::item:hover,
@@ -159,8 +163,8 @@ lmms--gui--FileBrowser QCheckBox {
 
 /* §6.2 — a hairline and the content surface at rest, the border asserting itself on focus. */
 QLineEdit {
-	border: 1px solid ${t("border-default")};
-	border-radius: 4px;
+	border: ${m("border-width")} solid ${t("border-default")};
+	border-radius: ${m("radius-small")};
 	padding: 4px 11px;
 	background: ${canvas};
 	color: ${t("text-body")};
@@ -169,7 +173,7 @@ QLineEdit {
 }
 
 QLineEdit:hover {
-	border: 1px solid ${t("border-focus")};
+	border: ${m("border-width")} solid ${t("border-focus")};
 }
 
 /* A style sheet cannot draw a ring outside the widget, so focus is a 2px accent
@@ -180,7 +184,7 @@ QLineEdit:focus {
 }
 
 QLineEdit:read-only {
-	border: 1px solid transparent;
+	border: ${m("border-width")} solid transparent;
 	padding: 4px 11px;
 	background: transparent;
 }
@@ -195,8 +199,8 @@ QTextEdit, QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focu
 
 /* §6.6 — transient overlays belong to the frame rather than the page. */
 QToolTip {
-	border: 1px solid ${t("border-default")};
-	border-radius: 8px;
+	border: ${m("border-width")} solid ${t("border-default")};
+	border-radius: ${m("radius-default")};
 	padding: 4px 8px;
 	background: ${frame};
 	color: ${t("text-heading")};
@@ -212,7 +216,7 @@ QSplashScreen QLabel {
 }
 
 QMenu {
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 	background-color: ${canvas};
 	padding: 5px;
 }
@@ -227,7 +231,7 @@ QMenu::item {
 	color: ${t("text-body")};
 	padding: 6px 32px 6px 22px;
 	margin: 1px 0px;
-	border-radius: 4px;
+	border-radius: ${m("radius-small")};
 }
 
 QMenu::item:selected {
@@ -248,8 +252,8 @@ QMenu::indicator {
 	width: 16;
 	height: 16;
 	opacity: 0;
-	border: 1px solid ${t("border-control")};
-	border-radius: 4px;
+	border: ${m("border-width")} solid ${t("border-control")};
+	border-radius: ${m("radius-small")};
 	background-color: ${canvas};
 }
 
@@ -259,7 +263,7 @@ QMenu::indicator:checked {
 
 QMenu::indicator:selected {
 	image: url("resources:apply-selected.png");
-	border: 1px solid ${t("border-focus")};
+	border: ${m("border-width")} solid ${t("border-focus")};
 	background-color: ${canvas};
 }
 
@@ -279,7 +283,7 @@ QMenuBar::item {
 	background: transparent;
 	color: ${t("text-on-navigation")};
 	padding: 5px 9px;
-	border-radius: 4px;
+	border-radius: ${m("radius-small")};
 }
 
 QMenuBar::item:selected {
@@ -290,21 +294,21 @@ QMenuBar::item:selected {
 QPushButton {
 	color: ${t("text-body")};
 	background: transparent;
-	border: 1px solid ${t("border-default")};
-	border-radius: 4px;
-	padding: 5px 14px;
+	border: ${m("border-width")} solid ${t("border-default")};
+	border-radius: ${m("radius-small")};
+	padding: 5px ${m("control-padding-x")};
 	font-weight: 500;
 }
 
 QPushButton:hover {
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 	color: ${t("text-heading")};
 }
 
 QPushButton:pressed, QPushButton:default {
 	color: ${t("text-on-fill")};
 	background: ${t("accent")};
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 }
 
 /* Only the dialogs' buttons: LMMS's own buttons are styled by name further down. */
@@ -316,21 +320,21 @@ QDialog QPushButton:focus, QMessageBox QPushButton:focus {
 QPushButton:disabled {
 	color: ${t("text-tertiary")};
 	background: transparent;
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 }
 
 /* §6.3 — a closed select is an action affordance, so it is ghosted and its text takes the accent. */
 QComboBox {
 	background-color: transparent;
-	border: 1px solid ${t("border-default")};
-	border-radius: 4px;
+	border: ${m("border-width")} solid ${t("border-default")};
+	border-radius: ${m("radius-small")};
 	padding: 4px 8px;
 	color: ${t("accent")};
 	font-weight: 500;
 }
 
 QComboBox:hover {
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 }
 
 QComboBox:focus {
@@ -345,7 +349,7 @@ QComboBox::drop-down {
 
 QComboBox QAbstractItemView {
 	background: ${canvas};
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 	color: ${t("text-body")};
 	selection-background-color: ${t("accent")};
 	selection-color: ${t("text-on-fill")};
@@ -354,14 +358,14 @@ QComboBox QAbstractItemView {
 
 QSpinBox, QDoubleSpinBox {
 	background: ${canvas};
-	border: 1px solid ${t("border-default")};
-	border-radius: 4px;
+	border: ${m("border-width")} solid ${t("border-default")};
+	border-radius: ${m("radius-small")};
 	padding: 4px 6px;
 	color: ${t("text-body")};
 }
 
 QSpinBox:hover, QDoubleSpinBox:hover {
-	border: 1px solid ${t("border-focus")};
+	border: ${m("border-width")} solid ${t("border-focus")};
 }
 
 QSpinBox:focus, QDoubleSpinBox:focus {
@@ -373,12 +377,12 @@ QSpinBox:focus, QDoubleSpinBox:focus {
 QCheckBox::indicator, QRadioButton::indicator, QGroupBox::indicator {
 	width: 14px;
 	height: 14px;
-	border: 1px solid ${t("border-control")};
+	border: ${m("border-width")} solid ${t("border-control")};
 	background: ${canvas};
 }
 
 QCheckBox::indicator, QGroupBox::indicator {
-	border-radius: 4px;
+	border-radius: ${m("radius-small")};
 }
 
 QRadioButton::indicator {
@@ -386,12 +390,12 @@ QRadioButton::indicator {
 }
 
 QCheckBox::indicator:hover, QRadioButton::indicator:hover, QGroupBox::indicator:hover {
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 }
 
 QCheckBox::indicator:checked, QRadioButton::indicator:checked, QGroupBox::indicator:checked {
 	background: ${t("accent")};
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 }
 
 QCheckBox:disabled, QRadioButton:disabled {
@@ -400,15 +404,15 @@ QCheckBox:disabled, QRadioButton:disabled {
 
 QTabWidget::pane {
 	background: ${canvas};
-	border: 1px solid ${t("border-default")};
-	border-radius: 8px;
+	border: ${m("border-width")} solid ${t("border-default")};
+	border-radius: ${m("radius-default")};
 }
 
 QTabBar::tab {
 	background: transparent;
 	color: ${t("text-on-navigation")};
-	border: 1px solid transparent;
-	border-radius: 8px;
+	border: ${m("border-width")} solid transparent;
+	border-radius: ${m("radius-default")};
 	padding: 5px 10px;
 	margin: 1px;
 }
@@ -421,7 +425,7 @@ QTabBar::tab:hover {
 /* §6.4 — a selected tab is a raised card: fill, heading text and an accent edge together. */
 QTabBar::tab:selected {
 	background: ${canvas};
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 	border-bottom: 2px solid ${t("accent")};
 	color: ${t("text-heading")};
 }
@@ -430,7 +434,7 @@ QHeaderView::section {
 	background: ${frame};
 	color: ${t("text-secondary")};
 	border: none;
-	border-bottom: 1px solid ${t("border-default")};
+	border-bottom: ${m("border-width")} solid ${t("border-default")};
 	padding: 5px 12px;
 }
 
@@ -467,14 +471,14 @@ QAbstractScrollArea > QWidget > QWidget {
 
 QAbstractItemView {
 	alternate-background-color: ${frame};
-	border: 1px solid ${t("border-default")};
-	border-radius: 8px;
+	border: ${m("border-width")} solid ${t("border-default")};
+	border-radius: ${m("radius-default")};
 	outline: none;
 }
 
 QFrame[frameShape="1"], QFrame[frameShape="2"],
 QFrame[frameShape="3"], QFrame[frameShape="6"] {
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 }
 
 QFrame[frameShape="4"] {
@@ -655,7 +659,7 @@ lmms--gui--ClipView {
 	qproperty-textShadowColor: rgba(0, 0, 0, 0);
 	qproperty-gradient: false;
 	qproperty-markerColor: ${fade("text-on-fill", 0.5)};
-	font-size: 11px;
+	font-size: ${m("text-label")};
 }
 
 lmms--gui--MidiClipView {
@@ -786,28 +790,28 @@ lmms--gui--EffectRackView QScrollBar::down-arrow:vertical:disabled { background-
 /* §6.1 — the default weight: transparent with a neutral hairline, accent border on hover. */
 QPushButton#btn {
 	color: ${t("text-body")};
-	padding: 4px 14px;
-	border: 1px solid ${t("border-default")};
-	border-radius: 4px;
+	padding: 4px ${m("control-padding-x")};
+	border: ${m("border-width")} solid ${t("border-default")};
+	border-radius: ${m("radius-small")};
 	background: transparent;
 	font-weight: 500;
 }
 
 QPushButton#btn:hover {
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 	color: ${t("text-heading")};
 }
 
 QPushButton#btn:pressed,
 QPushButton#btn:checked {
 	color: ${t("text-on-fill")};
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 	background: ${t("accent")};
 }
 
 QPushButton#btn:disabled {
 	color: ${t("text-tertiary")};
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 }
 
 /* 20px = 1px border + 2px padding + 14px icon + 2px padding + 1px border */
@@ -842,8 +846,8 @@ QPushButton#btn-mute,
 QPushButton#btn-mute-inv:checked,
 QPushButton#btn-solo,
 lmms--gui--TrackOperationsWidget QPushButton {
-	border: 1px solid transparent;
-	border-radius: 4px;
+	border: ${m("border-width")} solid transparent;
+	border-radius: ${m("radius-small")};
 	background: transparent;
 }
 
@@ -885,7 +889,7 @@ QPushButton#btn-stepper-right:hover,
 QPushButton#btn-mute:hover,
 QPushButton#btn-solo:hover,
 lmms--gui--TrackOperationsWidget QPushButton:hover {
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 	background: transparent;
 }
 
@@ -893,7 +897,7 @@ QPushButton#btn-stepper-down:pressed,
 QPushButton#btn-stepper-left:pressed,
 QPushButton#btn-stepper-right:pressed,
 lmms--gui--TrackOperationsWidget QPushButton:pressed {
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 	background: transparent;
 }
 
@@ -901,12 +905,12 @@ lmms--gui--TrackOperationsWidget QPushButton:pressed {
 QPushButton#btn-mute-inv,
 QPushButton#btn-mute:checked {
 	image: url("resources:speaker_slash.svg");
-	border: 1px solid ${t("status-danger")};
+	border: ${m("border-width")} solid ${t("status-danger")};
 	background: ${t("status-danger")};
 }
 
 QPushButton#btn-solo:checked {
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 	background: ${t("accent")};
 }
 
@@ -915,13 +919,13 @@ QPushButton#btn-solo:checked {
 /* §6.4 — every frame member is one surface; a strip of another colour between them is the tell. */
 QWidget#mainToolbar {
 	background: ${frame};
-	border-bottom: 1px solid ${t("border-default")};
+	border-bottom: ${m("border-width")} solid ${t("border-default")};
 }
 
 QToolBar {
 	background: ${frame};
 	border: none;
-	border-bottom: 1px solid ${t("border-default")};
+	border-bottom: ${m("border-width")} solid ${t("border-default")};
 	padding: 2px 8px;
 	spacing: 0;
 }
@@ -934,32 +938,32 @@ QToolBar::separator {
 QToolButton, QToolButton::menu-button {
 	margin: 1px;
 	padding: 3px;
-	border: 1px solid transparent;
-	border-radius: 4px;
+	border: ${m("border-width")} solid transparent;
+	border-radius: ${m("radius-small")};
 	background: transparent;
 	font-size: 10px;
 	color: ${t("text-on-navigation")};
 }
 
 QToolButton:hover, QToolButton::menu-button:hover {
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 	background: ${frameHover};
 	color: ${t("text-heading")};
 }
 
 QToolButton:pressed {
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 	background: ${frameHover};
 }
 
 QToolButton:checked {
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 	background: ${fade("accent", 0.2)};
 	color: ${t("text-heading")};
 }
 
 QToolButton:checked:hover {
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 	background: ${fade("accent", 0.3)};
 }
 
@@ -1000,7 +1004,7 @@ lmms--gui--CPULoadWidget {
 /* Master volume and pitch, on the main toolbar. */
 lmms--gui--AutomatableSlider::groove:vertical {
 	background: ${desk};
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 	border-radius: 2px;
 	width: 2px;
 	margin: 2px 2px;
@@ -1017,7 +1021,7 @@ lmms--gui--AutomatableSlider::handle:vertical {
 
 lmms--gui--AutomatableSlider::groove:horizontal {
 	background: ${desk};
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 	border-radius: 2px;
 	height: 2px;
 	margin: 2px;
@@ -1036,33 +1040,33 @@ lmms--gui--AutomatableSlider::handle:horizontal {
 
 lmms--gui--TrackLabelButton {
 	background-color: transparent;
-	border: 1px solid transparent;
+	border: ${m("border-width")} solid transparent;
 	color: ${t("text-body")};
-	font-size: 11px;
+	font-size: ${m("text-label")};
 	font-weight: normal;
 	padding: 2px 4px;
 }
 
 lmms--gui--TrackLabelButton:hover {
 	background: ${frameHover};
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 	color: ${t("text-heading")};
 }
 
 lmms--gui--TrackLabelButton:pressed {
 	background: ${frameHover};
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 }
 
 /* §6.5 — the track you are on is a raised card, not a tinted row. */
 lmms--gui--TrackLabelButton:checked {
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 	background: ${canvas};
 	color: ${t("text-heading")};
 }
 
 lmms--gui--TrackLabelButton:checked:pressed {
-	border: 1px solid ${t("accent")};
+	border: ${m("border-width")} solid ${t("accent")};
 	background: ${canvas};
 }
 
@@ -1075,41 +1079,41 @@ lmms--gui--SideBarWidget {
 lmms--gui--SideBar {
 	subcontrol-position: center;
 	background: ${frame};
-	border-right: 1px solid ${t("border-default")};
+	border-right: ${m("border-width")} solid ${t("border-default")};
 }
 
 lmms--gui--SideBar QToolButton {
 	background: none;
-	border: 1px solid transparent;
+	border: ${m("border-width")} solid transparent;
 	color: ${t("text-on-navigation")};
-	font-size: 12px;
+	font-size: ${m("text-caption")};
 }
 
 lmms--gui--SideBar QToolButton:hover {
 	background: ${frameHover};
-	border: 1px solid transparent;
+	border: ${m("border-width")} solid transparent;
 	color: ${t("text-heading")};
-	font-size: 12px;
+	font-size: ${m("text-caption")};
 }
 
 lmms--gui--SideBar QToolButton:pressed {
 	background: ${frameHover};
-	border: 1px solid ${t("accent")};
-	font-size: 12px;
+	border: ${m("border-width")} solid ${t("accent")};
+	font-size: ${m("text-caption")};
 }
 
 /* The open sidebar page is the tab-selection case: a raised fill plus an accent edge. */
 lmms--gui--SideBar QToolButton:checked {
 	background: ${canvas};
-	border: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 	border-left: 2px solid ${t("accent")};
 	color: ${t("text-heading")};
-	font-size: 12px;
+	font-size: ${m("text-caption")};
 }
 
 lmms--gui--PluginDescWidget {
-	border: 1px solid transparent;
-	border-bottom: 1px solid ${t("border-default")};
+	border: ${m("border-width")} solid transparent;
+	border-bottom: ${m("border-width")} solid ${t("border-default")};
 	border-radius: 0px;
 	background-color: transparent;
 	color: ${t("text-body")};
@@ -1134,20 +1138,20 @@ lmms--gui--SubWindow {
 
 lmms--gui--SubWindow > QLabel {
 	color: ${t("text-on-navigation")};
-	font-size: 12px;
+	font-size: ${m("text-caption")};
 	font-style: normal;
 }
 
 lmms--gui--SubWindow > QPushButton {
 	background-color: transparent;
-	border: 1px solid transparent;
-	border-radius: 4px;
+	border: ${m("border-width")} solid transparent;
+	border-radius: ${m("radius-small")};
 }
 
 lmms--gui--SubWindow > QPushButton:hover {
 	background-color: ${fade("text-heading", 0.12)};
-	border: 1px solid ${t("border-default")};
-	border-radius: 4px;
+	border: ${m("border-width")} solid ${t("border-default")};
+	border-radius: ${m("radius-small")};
 }
 
 lmms--gui--TabWidget {
@@ -1176,8 +1180,8 @@ lmms--gui--EffectControlDialog QGroupBox {
 	background: ${canvas};
 	margin-top: 1ex;
 	padding: 10px 2px 1px;
-	border-radius: 8px;
-	border: 1px solid ${t("border-default")};
+	border-radius: ${m("radius-default")};
+	border: ${m("border-width")} solid ${t("border-default")};
 }
 
 lmms--gui--EffectControlDialog QGroupBox::title {
@@ -1185,7 +1189,7 @@ lmms--gui--EffectControlDialog QGroupBox::title {
 	subcontrol-position: top center;
 	background: ${canvas};
 	color: ${t("text-secondary")};
-	border-radius: 4px;
+	border-radius: ${m("radius-small")};
 	border: none;
 	padding: 2px 6px;
 }
