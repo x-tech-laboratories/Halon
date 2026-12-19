@@ -195,8 +195,8 @@ decoration:backdrop {
 /* The frame has to follow the window, or its corners overhang the rounding. */
 window.csd headerbar:first-child,
 window.csd .titlebar:first-child {
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
 }
 
 window.csd.maximized headerbar:first-child,

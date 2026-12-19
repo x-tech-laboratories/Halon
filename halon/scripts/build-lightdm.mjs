@@ -87,7 +87,7 @@ const METRICS = `    --font-family-interface:
 
     --control-height: 32px;
     --control-padding-x: 14px;
-    --icon-button-size: 30px;
+    --icon-button-size: 32px;
     --row-height: 28px;
     --border-width: 1px;
     --focus-ring-width: 3px;
@@ -103,7 +103,7 @@ const METRICS = `    --font-family-interface:
     --text-h2: 19px;
     --text-h1: 26px;
 
-    --line-height-ui: 1.2;`;
+    --line-height-ui: 16px;`;
 
 const tokensCss = () => `/* GENERATED FILE — do not edit. Layer 1 for the LightDM greeter, written by
  * scripts/build-lightdm.mjs from gtk/Halon/shared/_tokens-*.css. Every colour

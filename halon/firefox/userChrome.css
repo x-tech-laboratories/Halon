@@ -16,7 +16,7 @@
 :root {
     /* §4.1 metric tokens, the subset the chrome can use */
     --halon-control-height: 32px;
-    --halon-icon-button-size: 30px;
+    --halon-icon-button-size: 32px;
     --halon-row-height: 28px;
     --halon-frame-height: 34px;
     --halon-space-2: 4px;
@@ -83,16 +83,16 @@
 
 #urlbar-background,
 #searchbar {
-    border-radius: var(--halon-radius-default) !important;
+    border-radius: var(--halon-radius-small) !important;
 }
 
 /* The expanded ("megabar") results panel keeps the control's radius rather than
    growing its own, so the field and its list read as one object. */
 #urlbar[breakout][breakout-extend] > #urlbar-background {
-    border-radius: var(--halon-radius-default) !important;
+    border-radius: var(--halon-radius-small) !important;
 }
 
-/* Toolbar buttons — §4.3: 30px square, row radius, glyph not shrunk with the target. */
+/* Toolbar buttons — §4.3: 32px square, row radius, glyph not shrunk with the target. */
 #nav-bar toolbarbutton:not(.titlebar-button) > .toolbarbutton-icon,
 #nav-bar toolbarbutton:not(.titlebar-button) > .toolbarbutton-badge-stack {
     min-width: var(--halon-icon-button-size) !important;
@@ -111,14 +111,14 @@
     padding-block: var(--halon-space-2) !important;
 }
 
-/* Menus and popups — §4.3: 30px items at 5px, a 5px sheet padding. */
+/* Menus and popups — §4.3: 28px items at 5px, a 5px sheet padding. */
 menupopup {
     --panel-border-radius: var(--halon-radius-default);
 }
 
 menupopup > menuitem,
 menupopup > menu {
-    min-height: var(--halon-icon-button-size) !important;
+    min-height: var(--halon-row-height) !important;
     border-radius: var(--halon-radius-small) !important;
     font-size: var(--halon-text-control) !important;
 }

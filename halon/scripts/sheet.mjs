@@ -90,22 +90,17 @@ function flatten(node, prefix, out) {
     return out;
 }
 
-/* Alpha is written with two decimals, as the token files always had it, except where
- * the old files spelled it shorter. The spelling reaches generated outputs as text, so
- * it is kept exactly until a later change normalises it. Keyed by scheme and role. */
-const ALPHA_SPELLING = { "dark surface.overlay": "0.6" };
-
 const byte = (n) => Math.round(n * 255).toString(16).padStart(2, "0");
 
 /* A sheet colour as the string the token files use. */
-function colourString(value, role, scheme) {
+function colourString(value, role) {
     if (value === null || typeof value !== "object" || value.colorSpace !== "srgb") {
         throw new Error(`${role}: not an srgb colour`);
     }
     const [r, g, b] = value.components;
     if (value.alpha === undefined) return "#" + byte(r) + byte(g) + byte(b);
     const channel = (n) => Math.round(n * 255);
-    return `rgba(${channel(r)}, ${channel(g)}, ${channel(b)}, ${ALPHA_SPELLING[`${scheme} ${role}`] ?? Number(value.alpha).toFixed(2)})`;
+    return `rgba(${channel(r)}, ${channel(g)}, ${channel(b)}, ${Number(value.alpha).toFixed(2)})`;
 }
 
 export function loadSheet(root = defaultRoot) {
@@ -160,7 +155,7 @@ export function loadTokens(scheme, root = defaultRoot) {
             if (!(target[1] in flat)) throw new Error(`${path}: alias to ${target[1]}, which has no token name`);
             raw[name] = "@" + flat[target[1]];
         } else {
-            raw[name] = colourString(value, path, scheme);
+            raw[name] = colourString(value, path);
         }
     }
     /* Also checks every alias for cycles and dangling targets. */

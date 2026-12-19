@@ -49,14 +49,14 @@
     --text-h1: 26px;
 
     --line-height-body: 1.55;
-    --line-height-ui: 1.2;
+    --line-height-ui: 16px;
 
     --surface-root: #f1f5f9;
     --surface-default: #ffffff;
     --surface-secondary: #f1f5f9;
     --surface-navigation: #f1f5f9;
     --surface-navigation-hover: #e2e8f0;
-    --surface-overlay: rgba(15, 23, 42, 0.45);
+    --surface-overlay: rgba(15, 23, 42, 0.40);
     --surface-shell: #f1f5f9;
     --surface-shell-hover: #e2e8f0;
     --surface-shell-card: #ffffff;
@@ -100,7 +100,7 @@
         --surface-secondary: #060b14;
         --surface-navigation: #060b14;
         --surface-navigation-hover: #101b2d;
-        --surface-overlay: rgba(0, 0, 0, 0.6);
+        --surface-overlay: rgba(15, 23, 42, 0.40);
         --surface-shell: #16213a;
         --surface-shell-hover: #1f2c4a;
         --surface-shell-card: #2a3a5e;
@@ -531,7 +531,7 @@ button.btn.btn-sm:not(.select-button),
 button.btn.btn-success {
     min-width: unset !important;
     padding: var(--space-4) var(--control-padding-x) !important;
-    border-radius: var(--radius-default) !important;
+    border-radius: var(--radius-small) !important;
     border: var(--border-width) solid var(--border-default) !important;
     font-size: var(--text-control) !important;
     font-weight: 500 !important;
@@ -601,7 +601,7 @@ select.form-select,
 select.form-control,
 .select-button.dropdown-toggle.btn {
     border: var(--border-width) solid var(--border-default) !important;
-    border-radius: var(--radius-default) !important;
+    border-radius: var(--radius-small) !important;
 }
 
 input:not([type]):hover,

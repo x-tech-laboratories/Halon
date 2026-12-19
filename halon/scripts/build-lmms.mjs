@@ -153,7 +153,7 @@ lmms--gui--FileBrowser QCheckBox {
 /* §6.2 — a hairline and the content surface at rest, the border asserting itself on focus. */
 QLineEdit {
 	border: 1px solid ${t("border-default")};
-	border-radius: 8px;
+	border-radius: 4px;
 	padding: 4px 11px;
 	background: ${canvas};
 	color: ${t("text-body")};
@@ -280,7 +280,7 @@ QPushButton {
 	color: ${t("text-body")};
 	background: transparent;
 	border: 1px solid ${t("border-default")};
-	border-radius: 8px;
+	border-radius: 4px;
 	padding: 5px 14px;
 	font-weight: 500;
 }
@@ -306,7 +306,7 @@ QPushButton:disabled {
 QComboBox {
 	background-color: transparent;
 	border: 1px solid ${t("border-default")};
-	border-radius: 8px;
+	border-radius: 4px;
 	padding: 4px 8px;
 	color: ${t("accent")};
 	font-weight: 500;
@@ -333,7 +333,7 @@ QComboBox QAbstractItemView {
 QSpinBox, QDoubleSpinBox {
 	background: ${canvas};
 	border: 1px solid ${t("border-default")};
-	border-radius: 8px;
+	border-radius: 4px;
 	padding: 4px 6px;
 	color: ${t("text-body")};
 }
@@ -762,7 +762,7 @@ QPushButton#btn {
 	color: ${t("text-body")};
 	padding: 4px 14px;
 	border: 1px solid ${t("border-default")};
-	border-radius: 8px;
+	border-radius: 4px;
 	background: transparent;
 	font-weight: 500;
 }

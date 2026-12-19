@@ -10,7 +10,7 @@
     --halon-surface-secondary: light-dark(#f1f5f9, #060b14);
     --halon-surface-navigation: light-dark(#f1f5f9, #060b14);
     --halon-surface-navigation-hover: light-dark(#e2e8f0, #101b2d);
-    --halon-surface-overlay: light-dark(rgba(15, 23, 42, 0.45), rgba(0, 0, 0, 0.6));
+    --halon-surface-overlay: rgba(15, 23, 42, 0.40);
     --halon-surface-shell: light-dark(#f1f5f9, #16213a);
     --halon-surface-shell-hover: light-dark(#e2e8f0, #1f2c4a);
     --halon-surface-shell-card: light-dark(#ffffff, #2a3a5e);
@@ -92,13 +92,13 @@ button.DialogButton {
     min-height: 32px !important;            /* --control-height */
     padding: 8px 14px !important;
     border: 1px solid var(--halon-border-default) !important;
-    border-radius: 8px !important;          /* --radius-default */
+    border-radius: 4px !important;          /* --radius-small */
     background: transparent !important;
     color: var(--halon-text-body) !important;
     font-family: inherit !important;
     font-size: 13px !important;
     font-weight: 500 !important;
-    line-height: 14px !important;
+    line-height: 16px !important;
     text-transform: none !important;
     letter-spacing: normal !important;
     box-shadow: none !important;
@@ -223,7 +223,7 @@ button.TextButton:hover {
     box-sizing: border-box !important;
     background: var(--halon-surface-default) !important;
     border: 1px solid var(--halon-border-default) !important;
-    border-radius: 8px !important;
+    border-radius: 4px !important;
     color: var(--halon-text-body) !important;
     font-family: inherit !important;
     font-size: 13px !important;
@@ -234,7 +234,7 @@ button.TextButton:hover {
 ._DialogInputContainer {
     min-height: 32px !important;
     padding: 8px 11px !important;
-    line-height: 14px !important;
+    line-height: 16px !important;
 }
 
 .DialogTextInputBase:hover,
@@ -569,7 +569,7 @@ div.ModalPosition_TopBar,
 :is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI) {
     min-width: 0 !important;
     padding: 6px 9px !important;
-    border-radius: 5px !important;
+    border-radius: 4px !important;
     background: transparent !important;
     color: var(--halon-text-body) !important;
     font-size: 13px !important;
