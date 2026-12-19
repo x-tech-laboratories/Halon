@@ -19,7 +19,7 @@
 %GameListBar% {
     background: @surface-secondary !important;
     background-image: none !important;
-    border-right: 1px solid @border-default !important;
+    border-right: @border-width solid @border-default !important;
     color: @text-body !important;
 }
 
@@ -27,7 +27,7 @@
 %GameListSearchBar% {
     background: @surface-secondary !important;
     box-shadow: none !important;
-    border-bottom: 1px solid @border-default !important;
+    border-bottom: @border-width solid @border-default !important;
     padding: 4px 8px !important;             /* --space-2 --space-4 */
 }
 
@@ -42,10 +42,10 @@
 %GameListEntry% {
     box-sizing: border-box !important;
     border: none !important;
-    border-radius: 4px !important;           /* --radius-small */
+    border-radius: @radius-small !important;           /* --radius-small */
     background-color: transparent !important;
     color: @text-body !important;
-    font-size: 13px !important;
+    font-size: @text-control !important;
     font-weight: 400 !important;
     box-shadow: none !important;
 }

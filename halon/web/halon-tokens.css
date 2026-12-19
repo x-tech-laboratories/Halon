@@ -129,13 +129,8 @@
 
 
 :root {
-    --font-family-interface:
-        "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        Cantarell, "Helvetica Neue", Arial, sans-serif,
-        "Apple Color Emoji", "Segoe UI Emoji";
-    --font-family-monospace:
-        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-        "DejaVu Sans Mono", monospace;
+    --font-family-interface: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Cantarell, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    --font-family-monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 
     /* Spacing — a 4px scale. Nothing may use a value that is not on it. */
     --space-1: 2px;
@@ -187,8 +182,8 @@
     --layer-toast: 400;
     --layer-tooltip: 500;
 
-    --duration-fast: .12s;
-    --duration-slow: .3s;
+    --duration-fast: 120ms;
+    --duration-slow: 300ms;
 
     /* Surfaces */
     --surface-root: #f1f5f9;

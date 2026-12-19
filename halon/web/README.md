@@ -5,7 +5,7 @@ dashboards with. Published as `@x-tech-laboratories/halon`.
 
 ```
 web/
-  _tokens.css        Layer 1 — SOURCE. The token sheet, naming GTK's colours as @name.
+  _tokens.css        Layer 1 — SOURCE. The token sheet, naming the sheet's colours and metrics as @name.
   halon-tokens.css   GENERATED. _tokens.css with every @name filled in, light and dark.
   halon.css          Layer 2 — SOURCE. Every component rule. No colours.
   site.css           SOURCE. The insides of a page built with X-Libs' `x-libs-site`: article, outline, hero, code. No colours.
@@ -22,6 +22,8 @@ node scripts/build-web.mjs --check   # fail if the output is stale
 ```
 
 The colours only the web uses, the chart series, the info status and the solid fills, are literal in `_tokens.css`.
+The web app's own layout values (top bar height, sidebar width, table header and cell padding, layers) are in the
+sheet's `vendor.x-app` group; the measure and the letter spacings are literal in `_tokens.css`.
 
 ## Noto Sans
 

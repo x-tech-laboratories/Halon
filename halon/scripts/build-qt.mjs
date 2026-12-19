@@ -29,12 +29,16 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GLYPH, svg, boxedSvg, chevronSvg } from "./assets.mjs";
-import { loadTokens as sheetTokens, ROW_SELECTED, blend } from "./sheet.mjs";
+import { loadMetrics, loadTokens as sheetTokens, ROW_SELECTED, blend } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
 
 /* ---------- tokens ---------- */
+
+/* Metrics do not change with the scheme; m("radius-small") is the sheet's value, such as 4px. */
+const METRICS = loadMetrics("light", root);
+const m = (name) => METRICS.resolve(name);
 
 const loadTokens = (scheme) => {
     const { raw, resolve } = sheetTokens(scheme, root);
@@ -209,7 +213,7 @@ function stylesheet(scheme) {
 
 QWidget {
     color: ${t("text-body")};
-    font-size: 13px;
+    font-size: ${m("text-control")};
     selection-background-color: ${t("accent")};
     selection-color: ${t("text-on-fill")};
 }
@@ -231,8 +235,8 @@ QTextEdit,
 QPlainTextEdit,
 QTextBrowser {
     background-color: ${t("surface-default")};
-    border: 1px solid ${t("border-default")};
-    border-radius: 8px;
+    border: ${m("border-width")} solid ${t("border-default")};
+    border-radius: ${m("radius-default")};
 }
 
 /* ---------- the frame — §6.4 ---------- */
@@ -247,7 +251,7 @@ QStatusBar {
 
 QMenuBar,
 QToolBar {
-    min-height: 34px;
+    min-height: ${m("title-bar-height")};
     padding: 2px 8px;
     spacing: 4px;
 }
@@ -265,7 +269,7 @@ QMenuBar::item {
     background-color: transparent;
     color: ${t("text-on-navigation")};
     padding: 6px 9px;
-    border-radius: 4px;
+    border-radius: ${m("radius-small")};
 }
 
 QMenuBar::item:selected,
@@ -284,12 +288,12 @@ QToolBar::separator {
 
 QPushButton {
     background-color: transparent;
-    border: 1px solid ${t("border-default")};
-    border-radius: 4px;
+    border: ${m("border-width")} solid ${t("border-default")};
+    border-radius: ${m("radius-small")};
     color: ${t("text-body")};
     font-weight: 500;
     min-height: 16px;
-    padding: 7px 14px;
+    padding: 7px ${m("control-padding-x")};
 }
 
 QPushButton:hover {
@@ -331,8 +335,8 @@ QPushButton:default:disabled {
    because a fill swap can paint out an independently-coloured icon (§6.1). */
 QToolButton {
     background-color: transparent;
-    border: 1px solid transparent;
-    border-radius: 4px;
+    border: ${m("border-width")} solid transparent;
+    border-radius: ${m("radius-small")};
     color: ${t("text-secondary")};
     min-width: 22px;
     min-height: 22px;
@@ -395,8 +399,8 @@ QLineEdit > QToolButton {
 
 ${held("QLineEdit", "QSpinBox", "QDoubleSpinBox", "QDateEdit", "QTimeEdit", "QDateTimeEdit")} {
     background-color: ${t("surface-default")};
-    border: 1px solid ${t("border-default")};
-    border-radius: 4px;
+    border: ${m("border-width")} solid ${t("border-default")};
+    border-radius: ${m("radius-small")};
     color: ${t("text-body")};
     min-height: 16px;
     padding: 7px 11px;
@@ -514,8 +518,8 @@ QDateTimeEdit::down-arrow {
    arrow is left to the base style: overriding it here is how ports lose it. */
 QComboBox {
     background-color: transparent;
-    border: 1px solid ${t("border-default")};
-    border-radius: 4px;
+    border: ${m("border-width")} solid ${t("border-default")};
+    border-radius: ${m("radius-small")};
     color: ${t("accent")};
     font-weight: 500;
     min-height: 16px;
@@ -540,8 +544,8 @@ QComboBox:disabled {
 /* The open list is a normal readable surface, whatever the closed control does. */
 QComboBox QAbstractItemView {
     background-color: ${t("surface-default")};
-    border: 1px solid ${t("border-default")};
-    border-radius: 8px;
+    border: ${m("border-width")} solid ${t("border-default")};
+    border-radius: ${m("radius-default")};
     color: ${t("text-body")};
     padding: 5px;
     selection-background-color: ${t("surface-navigation-hover")};
@@ -610,7 +614,7 @@ QAbstractItemView::item:selected {
    hairline instead; every row carries a clear one so selecting moves nothing. */
 QSidebar::item,
 KFilePlacesView::item {
-    border: 1px solid transparent;
+    border: ${m("border-width")} solid transparent;
 }
 
 QSidebar::item:hover,
@@ -642,7 +646,7 @@ QListView {
 }
 
 QListView::item {
-    border-radius: 4px;
+    border-radius: ${m("radius-small")};
 }
 
 QTreeView::item,
@@ -712,10 +716,10 @@ QHeaderView {
 QHeaderView::section {
     background-color: ${t("surface-secondary")};
     border: none;
-    border-bottom: 1px solid ${t("border-default")};
-    border-right: 1px solid ${t("border-default")};
+    border-bottom: ${m("border-width")} solid ${t("border-default")};
+    border-right: ${m("border-width")} solid ${t("border-default")};
     color: ${t("text-secondary")};
-    font-size: 12px;
+    font-size: ${m("text-caption")};
     font-weight: 600;
     padding: 6px 12px;
 }
@@ -725,20 +729,20 @@ QHeaderView::section {
    tree's first section is its own top-left corner; a table's is the corner
    button below, because the row header owns that column. */
 QTreeView QHeaderView::section:first {
-    border-top-left-radius: 8px;
+    border-top-left-radius: ${m("radius-default")};
 }
 
 QHeaderView::section:horizontal:last {
-    border-top-right-radius: 8px;
+    border-top-right-radius: ${m("radius-default")};
 }
 
 /* The square between the two headers, and the one between the two scroll bars. */
 QTableCornerButton::section {
     background-color: ${t("surface-secondary")};
     border: none;
-    border-bottom: 1px solid ${t("border-default")};
-    border-right: 1px solid ${t("border-default")};
-    border-top-left-radius: 8px;
+    border-bottom: ${m("border-width")} solid ${t("border-default")};
+    border-right: ${m("border-width")} solid ${t("border-default")};
+    border-top-left-radius: ${m("radius-default")};
 }
 
 QAbstractScrollArea::corner {
@@ -754,14 +758,14 @@ QTableView {
 
 QMenu {
     background-color: ${t("surface-default")};
-    border: 1px solid ${t("border-default")};
-    border-radius: 8px;
+    border: ${m("border-width")} solid ${t("border-default")};
+    border-radius: ${m("radius-default")};
     color: ${t("text-body")};
     padding: 5px;
 }
 
 QMenu::item {
-    border-radius: 4px;
+    border-radius: ${m("radius-small")};
     min-height: 20px;
     padding: 6px 24px 6px 9px;
 }
@@ -787,8 +791,8 @@ QMenu::icon {
 
 ${held("QToolTip")} {
     background-color: ${t("surface-navigation")};
-    border: 1px solid ${t("border-default")};
-    border-radius: 4px;
+    border: ${m("border-width")} solid ${t("border-default")};
+    border-radius: ${m("radius-small")};
     color: ${t("text-heading")};
     padding: 5px 9px;
 }
@@ -797,8 +801,8 @@ ${held("QToolTip")} {
 
 QTabWidget::pane {
     background-color: ${t("surface-default")};
-    border: 1px solid ${t("border-default")};
-    border-radius: 8px;
+    border: ${m("border-width")} solid ${t("border-default")};
+    border-radius: ${m("radius-default")};
     top: -1px;
 }
 
@@ -811,9 +815,9 @@ QTabBar {
    border-bottom, and a radius on that edge bends the underline up into a U. */
 QTabBar::tab {
     background-color: transparent;
-    border: 1px solid transparent;
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
+    border: ${m("border-width")} solid transparent;
+    border-top-left-radius: ${m("radius-default")};
+    border-top-right-radius: ${m("radius-default")};
     color: ${t("text-on-navigation")};
     margin: 3px 1px;
     min-height: 20px;
@@ -833,7 +837,7 @@ QTabBar::tab:selected {
 
 QTabBar::close-button:hover {
     background-color: ${t("status-danger")};
-    border-radius: 4px;
+    border-radius: ${m("radius-small")};
 }
 
 /* ---------- scrollbars — §6.8 ---------- */
@@ -920,7 +924,7 @@ QProgressBar::chunk:disabled {
 
 QSlider::handle:horizontal {
     background-color: ${t("surface-default")};
-    border: 1px solid ${t("border-control")};
+    border: ${m("border-width")} solid ${t("border-control")};
     border-radius: 8px;
     height: 16px;
     margin: -6px 0px;
@@ -945,8 +949,8 @@ QSplitter::handle:pressed {
 
 QGroupBox {
     background-color: transparent;
-    border: 1px solid ${t("border-default")};
-    border-radius: 8px;
+    border: ${m("border-width")} solid ${t("border-default")};
+    border-radius: ${m("radius-default")};
     color: ${t("text-heading")};
     font-weight: 600;
     margin-top: 12px;
@@ -955,7 +959,7 @@ QGroupBox {
 
 QGroupBox::title {
     color: ${t("text-secondary")};
-    font-size: 12px;
+    font-size: ${m("text-caption")};
     left: 12px;
     padding: 0px 4px;
     subcontrol-origin: margin;
@@ -970,7 +974,7 @@ QDockWidget {
 
 QDockWidget::title {
     background-color: ${t("surface-secondary")};
-    border-bottom: 1px solid ${t("border-default")};
+    border-bottom: ${m("border-width")} solid ${t("border-default")};
     padding: 7px 12px;
     text-align: left;
 }

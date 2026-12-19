@@ -121,7 +121,7 @@ preview-lmms            LMMS against the working tree's stylesheet
 
 Each is also a flake app, so `nix run .#audit` works without entering the shell.
 
-A change to a colour means editing `halon.otheme.json` (the token sheet; `gtk/Halon/shared/_tokens-*.css` are generated from it), then
+A change to a colour or a metric means editing `halon.otheme.json` (the token sheet; `gtk/Halon/shared/_tokens-*.css` are generated from it), then
 running `halon-build` to regenerate everything derived from them and `halon-audit` to confirm the
 contrast guarantees still hold. `halon-build --check` and `halon-audit` both fail loudly on stale
 output.

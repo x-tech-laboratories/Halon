@@ -60,20 +60,20 @@ body {
 
 button.DialogButton {
     box-sizing: border-box !important;
-    min-height: 32px !important;            /* --control-height */
-    padding: 8px 14px !important;
-    border: 1px solid @border-default !important;
-    border-radius: 4px !important;          /* --radius-small */
+    min-height: @control-height !important;            /* --control-height */
+    padding: 8px @control-padding-x !important;
+    border: @border-width solid @border-default !important;
+    border-radius: @radius-small !important;          /* --radius-small */
     background: transparent !important;
     color: @text-body !important;
     font-family: inherit !important;
-    font-size: 13px !important;
+    font-size: @text-control !important;
     font-weight: 500 !important;
-    line-height: 16px !important;
+    line-height: @line-height-ui !important;
     text-transform: none !important;
     letter-spacing: normal !important;
     box-shadow: none !important;
-    transition: border-color 120ms ease-out, opacity 120ms ease-out;
+    transition: border-color @duration-fast ease-out, opacity @duration-fast ease-out;
 }
 
 /* Steam draws its hover as a shadow on a ::before; §6.1 hovers on the border. */
@@ -96,7 +96,7 @@ button.DialogButton:enabled:active.gpfocus {
 }
 
 button.DialogButton:focus-visible {
-    outline: 3px solid @focus-ring !important;  /* --focus-ring-width */
+    outline: @focus-ring-width solid @focus-ring !important;  /* --focus-ring-width */
     outline-offset: 1px !important;
 }
 
@@ -193,19 +193,19 @@ button.TextButton:hover {
 ._DialogInputContainer {
     box-sizing: border-box !important;
     background: @surface-default !important;
-    border: 1px solid @border-default !important;
-    border-radius: 4px !important;
+    border: @border-width solid @border-default !important;
+    border-radius: @radius-small !important;
     color: @text-body !important;
     font-family: inherit !important;
-    font-size: 13px !important;
+    font-size: @text-control !important;
     font-weight: 400 !important;
     box-shadow: none !important;
 }
 
 ._DialogInputContainer {
-    min-height: 32px !important;
+    min-height: @control-height !important;
     padding: 8px 11px !important;
-    line-height: 16px !important;
+    line-height: @line-height-ui !important;
 }
 
 .DialogTextInputBase:hover,
@@ -219,7 +219,7 @@ button.TextButton:hover {
 ._DialogInputContainer:focus-within,
 .DialogInput_Wrapper > input.DialogInput:focus {
     border-color: @accent !important;
-    outline: 3px solid @focus-ring !important;
+    outline: @focus-ring-width solid @focus-ring !important;
     outline-offset: -1px !important;
 }
 
@@ -253,7 +253,7 @@ textarea.DialogInput {
    ========================================================================== */
 
 .DialogDropDown._DialogInputContainer {
-    min-height: 32px !important;
+    min-height: @control-height !important;
     padding: 8px 30px 8px 12px !important;
     font-weight: 500 !important;
     box-shadow: none !important;
@@ -288,8 +288,8 @@ textarea.DialogInput {
 .DialogCheckbox {
     box-sizing: border-box !important;
     background-color: @surface-default !important;
-    border: 1px solid @border-control !important;
-    border-radius: 4px !important;          /* --radius-small */
+    border: @border-width solid @border-control !important;
+    border-radius: @radius-small !important;          /* --radius-small */
     box-shadow: none !important;
 }
 
@@ -315,10 +315,10 @@ textarea.DialogInput {
 /* Steam's switch is a two-cell segmented control rather than a slider. */
 .DialogToggleField_Control {
     background: @surface-secondary !important;
-    border: 1px solid @border-control !important;
-    border-radius: 4px !important;          /* --radius-small */
+    border: @border-width solid @border-control !important;
+    border-radius: @radius-small !important;          /* --radius-small */
     color: @text-secondary !important;
-    font-size: 11px !important;
+    font-size: @text-label !important;
     overflow: hidden !important;
 }
 
@@ -393,7 +393,7 @@ textarea.DialogInput {
 .DialogLabel,
 .DialogLabelStrong {
     color: @text-secondary !important;
-    font-size: 11px !important;             /* --text-label */
+    font-size: @text-label !important;             /* --text-label */
     font-weight: 600 !important;
     letter-spacing: .04em !important;
 }
@@ -401,7 +401,7 @@ textarea.DialogInput {
 .DialogLabelStrong .DialogLabel,
 .DialogLabel.DialogLabelStrong {
     color: @text-body !important;
-    font-size: 13px !important;
+    font-size: @text-control !important;
     font-weight: 500 !important;
     letter-spacing: normal !important;
     text-transform: none !important;
@@ -420,14 +420,14 @@ textarea.DialogInput {
 
 .DialogHeader {
     color: @text-heading !important;
-    font-size: 19px !important;             /* --text-h2 */
+    font-size: @text-h2 !important;             /* --text-h2 */
     font-weight: 600 !important;
 }
 
 .DialogSubHeader,
 .SettingsDialogSubHeader {
     color: @text-heading !important;
-    font-size: 15px !important;             /* --text-h3 */
+    font-size: @text-h3 !important;             /* --text-h3 */
     font-weight: 600 !important;
     letter-spacing: normal !important;
     text-transform: none !important;
@@ -468,7 +468,7 @@ textarea.DialogInput {
 }
 
 .ModalPosition_Content {
-    border-radius: 8px !important;          /* --radius-default */
+    border-radius: @radius-default !important;          /* --radius-default */
     box-shadow: 0 16px 48px @shadow-modal !important;
     color: @text-body !important;
 }
@@ -496,12 +496,12 @@ div.ModalPosition_TopBar,
 }
 
 .DialogFooter {
-    border-top: 1px solid @border-default !important;
+    border-top: @border-width solid @border-default !important;
 }
 
 .ModalPosition_Dismiss .closeButton {
     background: @surface-secondary !important;
-    border-radius: 4px !important;          /* --radius-small */
+    border-radius: @radius-small !important;          /* --radius-small */
 }
 
 .ModalPosition_Dismiss .closeButton .SVGIcon_X_Line line {
@@ -521,7 +521,7 @@ div.ModalPosition_TopBar,
 .DialogBodyNotificationBar {
     background: color-mix(in srgb, @status-warning 15%, transparent) !important;
     color: @text-body !important;
-    border-radius: 8px !important;
+    border-radius: @radius-default !important;
 }
 
 /* ==========================================================================
@@ -531,8 +531,8 @@ div.ModalPosition_TopBar,
 
 %ContextMenu% {
     background: @surface-default !important;
-    border: 1px solid @border-default !important;
-    border-radius: 8px !important;
+    border: @border-width solid @border-default !important;
+    border-radius: @radius-default !important;
     padding: 5px !important;
     box-shadow: 0 8px 24px @shadow-floating !important;
 }
@@ -540,10 +540,10 @@ div.ModalPosition_TopBar,
 %ContextMenuItem% {
     min-width: 0 !important;
     padding: 6px 9px !important;
-    border-radius: 4px !important;
+    border-radius: @radius-small !important;
     background: transparent !important;
     color: @text-body !important;
-    font-size: 13px !important;
+    font-size: @text-control !important;
 }
 
 %ContextMenuItem%:hover,
@@ -568,7 +568,7 @@ div.ModalPosition_TopBar,
 
 .Focusable:focus-visible,
 .gpfocus {
-    outline: 3px solid @focus-ring !important;   /* --focus-ring-width */
+    outline: @focus-ring-width solid @focus-ring !important;   /* --focus-ring-width */
     outline-offset: 1px !important;
 }
 
