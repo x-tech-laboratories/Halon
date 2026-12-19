@@ -507,6 +507,8 @@ select.form-select:focus,
 select.form-control:focus,
 .select-button.dropdown-toggle.btn:focus {
     border-color: var(--border-focus) !important;
+    outline: var(--focus-ring-width) solid var(--focus-ring) !important;
+    outline-offset: 0 !important;
 }
 
 /* Selects — §6.3. forms.css drives both selects and text inputs from
