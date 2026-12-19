@@ -40,9 +40,9 @@ textview > border {  }
 
 iconview { transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-iconview { outline: 0 solid transparent; outline-offset: 4px; }
+iconview { outline: 0 solid transparent;  }
 
-iconview:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+iconview:focus:focus-visible {    }
 
 iconview:drop(active) {  }
 
@@ -52,17 +52,17 @@ rubberband, .content-view > rubberband, columnview.view > rubberband, treeview.v
 
 flowbox > flowboxchild { padding: 3px; transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-flowbox > flowboxchild { outline: 0 solid transparent; outline-offset: 4px; }
+flowbox > flowboxchild { outline: 0 solid transparent;  }
 
-flowbox > flowboxchild:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+flowbox > flowboxchild:focus:focus-visible {    }
 
 flowbox > flowboxchild:selected {  }
 
 gridview > child { padding: 3px; transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-gridview > child { outline: 0 solid transparent; outline-offset: 4px; }
+gridview > child { outline: 0 solid transparent;  }
 
-gridview > child:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+gridview > child:focus:focus-visible {    }
 
 gridview > child:selected {  }
 
@@ -72,9 +72,9 @@ coverflow cover {   border: 1px solid transparent; }
 
 label { transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-label { outline: 0 solid transparent; outline-offset: 4px; }
+label { outline: 0 solid transparent;  }
 
-label:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+label:focus:focus-visible {    }
 
 label > selection {   }
 
@@ -133,9 +133,9 @@ spinner:checked:disabled { opacity: 0.5; }
 
 spinbutton.vertical > text, spinbutton:not(.vertical), entry { min-height: 32px; padding-left: 8px; padding-right: 8px; border: 1px solid transparent; border-radius: 5px; border-spacing: 6px; transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);    transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-spinbutton.vertical > text, spinbutton:not(.vertical), entry { outline: 0 solid transparent; outline-offset: 4px; }
+spinbutton.vertical > text, spinbutton:not(.vertical), entry { outline: 0 solid transparent;  }
 
-spinbutton.vertical > text:focus-within, spinbutton:focus-within:not(.vertical), entry:focus-within {  outline-width: 2px; outline-offset: -2px; }
+spinbutton.vertical > text:focus-within, spinbutton:focus-within:not(.vertical), entry:focus-within {    }
 
 spinbutton.vertical > text > image.left, spinbutton:not(.vertical) > image.left, entry > image.left { margin-right: 6px; }
 
@@ -155,17 +155,17 @@ spinbutton.vertical > text > text > selection:focus-within, spinbutton:not(.vert
 
 spinbutton.vertical > text.error, spinbutton.error:not(.vertical), entry.error {  transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-spinbutton.vertical > text.error, spinbutton.error:not(.vertical), entry.error { outline: 0 solid transparent; outline-offset: 4px; }
+spinbutton.vertical > text.error, spinbutton.error:not(.vertical), entry.error { outline: 0 solid transparent;  }
 
-spinbutton.vertical > text.error:focus-within, spinbutton.error:focus-within:not(.vertical), entry.error:focus-within {  outline-width: 2px; outline-offset: -2px; }
+spinbutton.vertical > text.error:focus-within, spinbutton.error:focus-within:not(.vertical), entry.error:focus-within {    }
 
 spinbutton.vertical > text.error > selection, spinbutton.error:not(.vertical) > selection, entry.error > selection {  }
 
 spinbutton.vertical > text.warning, spinbutton.warning:not(.vertical), entry.warning {  transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-spinbutton.vertical > text.warning, spinbutton.warning:not(.vertical), entry.warning { outline: 0 solid transparent; outline-offset: 4px; }
+spinbutton.vertical > text.warning, spinbutton.warning:not(.vertical), entry.warning { outline: 0 solid transparent;  }
 
-spinbutton.vertical > text.warning:focus-within, spinbutton.warning:focus-within:not(.vertical), entry.warning:focus-within {  outline-width: 2px; outline-offset: -2px; }
+spinbutton.vertical > text.warning:focus-within, spinbutton.warning:focus-within:not(.vertical), entry.warning:focus-within {    }
 
 spinbutton.vertical > text.warning > selection, spinbutton.warning:not(.vertical) > selection, entry.warning > selection {  }
 
@@ -222,9 +222,9 @@ editablelabel > stack > text > selection:focus-within {   }
 
 notebook > header > tabs > arrow, button { min-height: 24px; min-width: 16px; padding: 4px 9px; border: 1px solid transparent; border-radius: 5px; transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);      transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-notebook > header > tabs > arrow, button { outline: 0 solid transparent; outline-offset: 4px; }
+notebook > header > tabs > arrow, button { outline: 0 solid transparent;  }
 
-notebook > header > tabs > arrow:focus:focus-visible, button:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+notebook > header > tabs > arrow:focus:focus-visible, button:focus:focus-visible {    }
 
 notebook > header > tabs > arrow:hover, button:hover {     -gtk-icon-filter: brightness(1.2); }
 
@@ -304,9 +304,9 @@ button.osd:active, button.osd:checked {     background-clip: padding-box;  borde
 
 button.suggested-action {      transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-button.suggested-action { outline: 0 solid transparent; outline-offset: 4px; }
+button.suggested-action { outline: 0 solid transparent;  }
 
-button.suggested-action:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+button.suggested-action:focus:focus-visible {    }
 
 button.suggested-action.flat {   background-image: none;   }
 
@@ -330,9 +330,9 @@ button.suggested-action:disabled:active, button.suggested-action:disabled:checke
 
 button.destructive-action {      transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-button.destructive-action { outline: 0 solid transparent; outline-offset: 4px; }
+button.destructive-action { outline: 0 solid transparent;  }
 
-button.destructive-action:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+button.destructive-action:focus:focus-visible {    }
 
 button.destructive-action.flat {   background-image: none;   }
 
@@ -426,15 +426,15 @@ popover.menu box.circular-buttons button.circular.image-button.model:active, pop
 
 popover.menu box.circular-buttons button.suggested-action.circular.image-button.model, list > row button.image-button:not(.flat).suggested-action {      transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-popover.menu box.circular-buttons button.suggested-action.circular.image-button.model, list > row button.image-button:not(.flat).suggested-action { outline: 0 solid transparent; outline-offset: 4px; }
+popover.menu box.circular-buttons button.suggested-action.circular.image-button.model, list > row button.image-button:not(.flat).suggested-action { outline: 0 solid transparent;  }
 
-popover.menu box.circular-buttons button.suggested-action.circular.image-button.model:focus:focus-visible, list > row button.image-button:not(.flat).suggested-action:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+popover.menu box.circular-buttons button.suggested-action.circular.image-button.model:focus:focus-visible, list > row button.image-button:not(.flat).suggested-action:focus:focus-visible {    }
 
 popover.menu box.circular-buttons button.destructive-action.circular.image-button.model, list > row button.image-button:not(.flat).destructive-action {      transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-popover.menu box.circular-buttons button.destructive-action.circular.image-button.model, list > row button.image-button:not(.flat).destructive-action { outline: 0 solid transparent; outline-offset: 4px; }
+popover.menu box.circular-buttons button.destructive-action.circular.image-button.model, list > row button.image-button:not(.flat).destructive-action { outline: 0 solid transparent;  }
 
-popover.menu box.circular-buttons button.destructive-action.circular.image-button.model:focus:focus-visible, list > row button.image-button:not(.flat).destructive-action:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+popover.menu box.circular-buttons button.destructive-action.circular.image-button.model:focus:focus-visible, list > row button.image-button:not(.flat).destructive-action:focus:focus-visible {    }
 
 
 button.link, link {  text-decoration: underline; }
@@ -457,9 +457,9 @@ button.link:selected, *:selected button.link, link:selected, *:selected link {  
 
 link { transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-link { outline: 0 solid transparent; outline-offset: 4px; }
+link { outline: 0 solid transparent;  }
 
-link:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+link:focus:focus-visible {    }
 
 button.link, button.link:hover, button.link:active, button.link:checked {  }
 
@@ -669,9 +669,9 @@ pathbar button.slider-button { padding-left: 0; padding-right: 0; }
 
 columnview.view, treeview.view {   transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-columnview.view, treeview.view { outline: 0 solid transparent; outline-offset: 4px; }
+columnview.view, treeview.view { outline: 0 solid transparent;  }
 
-columnview.view:focus:focus-visible, treeview.view:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+columnview.view:focus:focus-visible, treeview.view:focus:focus-visible {    }
 
 columnview.view:selected:focus, columnview.view:selected, treeview.view:selected:focus, treeview.view:selected { border-radius: 0;  }
 
@@ -822,9 +822,9 @@ menubar > item popover.menu.background popover.menu.background > contents { marg
 
 notebook { transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-notebook > header > tabs > tab:checked { outline: 0 solid transparent; outline-offset: 4px; }
+notebook > header > tabs > tab:checked { outline: 0 solid transparent;  }
 
-notebook:focus:focus-visible > header > tabs > tab:checked {  outline-width: 2px; outline-offset: -2px; }
+notebook:focus:focus-visible > header > tabs > tab:checked {    }
 
 notebook > header { padding: 1px;  border-width: 1px;  }
 
@@ -984,9 +984,9 @@ treeview ~ scrollbar.vertical { border-top: 1px solid transparent; margin-top: -
 
 switch { font-weight: bold; font-size: smaller; border: 1px solid transparent; border-radius: 14px;   transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-switch { outline: 0 solid transparent; outline-offset: 4px; }
+switch { outline: 0 solid transparent;  }
 
-switch:focus:focus-visible {  outline-width: 2px; outline-offset: 0; }
+switch:focus:focus-visible {    }
 
 headerbar switch {  }
 
@@ -1025,9 +1025,9 @@ row:selected switch > slider:checked, row:selected switch > slider {  }
 
 checkbutton { border-spacing: 4px; border-radius: 5px; transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-checkbutton { outline: 0 solid transparent; outline-offset: 4px; }
+checkbutton { outline: 0 solid transparent;  }
 
-checkbutton:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+checkbutton:focus:focus-visible {    }
 
 checkbutton.text-button { padding: 4px; }
 
@@ -1106,9 +1106,9 @@ row:selected progressbar > trough > progress, row:selected scale > trough > high
 
 scale { min-height: 10px; min-width: 10px; padding: 12px; transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-scale > trough { outline: 0 solid transparent; outline-offset: 16px; }
+scale > trough { outline: 0 solid transparent;  }
 
-scale:focus:focus-visible > trough {  outline-width: 2px; outline-offset: 10px; }
+scale:focus:focus-visible > trough {    }
 
 scale > trough { transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 
@@ -1258,7 +1258,7 @@ scale.vertical.marks-after:not(.marks-before).fine-tune > trough > slider { marg
 
 scale.color { padding: 0; }
 
-scale.color > trough { border: none;  border-radius: 10px; outline-offset: 1px; }
+scale.color > trough { border: none;  border-radius: 10px;  }
 
 scale.color > trough > slider { margin: 0; opacity: .8; }
 
@@ -1387,9 +1387,9 @@ listview:not(.horizontal) row.separator, listview.separators:not(.horizontal) > 
 
 row { transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-row { outline: 0 solid transparent; outline-offset: 4px; }
+row { outline: 0 solid transparent;  }
 
-row:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+row:focus:focus-visible {    }
 
 row.activatable.has-open-popup, row.activatable:hover {  }
 
@@ -1449,9 +1449,9 @@ columnview.complex.data-table > listview > row > cell > * { padding-top: 2px; pa
 
 .boxed-list > row { transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; border-bottom: 1px solid transparent; }
 
-.boxed-list > row { outline: 0 solid transparent; outline-offset: 5px; }
+.boxed-list > row { outline: 0 solid transparent;  }
 
-.boxed-list > row:focus:focus-visible {  outline-width: 2px; outline-offset: -1px; }
+.boxed-list > row:focus:focus-visible {    }
 
 .boxed-list > row:backdrop {  }
 
@@ -1475,9 +1475,9 @@ expander:checked { -gtk-icon-source: -gtk-icontheme("pan-down-symbolic"); }
 
 expander-widget { transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-expander-widget > box > title { outline: 0 solid transparent; outline-offset: 4px; }
+expander-widget > box > title { outline: 0 solid transparent;  }
 
-expander-widget:focus:focus-visible > box > title {  outline-width: 2px; outline-offset: -2px; }
+expander-widget:focus:focus-visible > box > title {    }
 
 expander-widget > box > title { transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); border-radius: 5px; }
 
@@ -1498,7 +1498,7 @@ calendar > grid > label.today {  }
 
 calendar > grid > label.today:selected {  }
 
-calendar > grid > label:focus {  outline-offset: -2px; outline-width: 2px; outline-style: solid; }
+calendar > grid > label:focus {    outline-style: solid; }
 
 calendar > grid > label.day-number { padding: 4px; }
 
@@ -1560,9 +1560,9 @@ stacksidebar list.separators:not(.horizontal) > row:not(.separator) { border-bot
 
 stacksidebar row { padding: 10px 4px; transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-stacksidebar row { outline: 0 solid transparent; outline-offset: 4px; }
+stacksidebar row { outline: 0 solid transparent;  }
 
-stacksidebar row:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+stacksidebar row:focus:focus-visible {    }
 
 stacksidebar row > label { padding-left: 6px; padding-right: 6px; }
 
@@ -1583,9 +1583,9 @@ separator.sidebar {  }
 
 .navigation-sidebar > row { min-height: 36px; padding: 0 8px; border-radius: 5px; margin: 0 5px 2px; transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-.navigation-sidebar > row { outline: 0 solid transparent; outline-offset: 4px; }
+.navigation-sidebar > row { outline: 0 solid transparent;  }
 
-.navigation-sidebar > row:focus-visible:focus-within {  outline-width: 2px; outline-offset: -2px; }
+.navigation-sidebar > row:focus-visible:focus-within {    }
 
 .navigation-sidebar > row:hover {  }
 
@@ -1661,9 +1661,9 @@ tooltip > box { border-spacing: 6px; }
 
 colorswatch { transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-colorswatch { outline: 0 solid transparent; outline-offset: 6px; }
+colorswatch { outline: 0 solid transparent;  }
 
-colorswatch:focus:focus-visible {  outline-width: 4px; outline-offset: -2px; }
+colorswatch:focus:focus-visible {    }
 
 colorswatch:drop(active), colorswatch { border-style: none; }
 
@@ -1721,9 +1721,9 @@ colorswatch#editor-color-sample > overlay { border-radius: 4.5px; }
 
 plane { transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-plane { outline: 0 solid transparent; outline-offset: 6px; }
+plane { outline: 0 solid transparent;  }
 
-plane:focus:focus-visible {  outline-width: 2px; outline-offset: 2px; }
+plane:focus:focus-visible {    }
 
 colorchooser .popover.osd { border-radius: 5px; }
 
@@ -1804,9 +1804,9 @@ shortcuts-section { margin: 20px; }
 
 shortcut { border-spacing: 6px; border-radius: 5px; transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-shortcut { outline: 0 solid transparent; outline-offset: 4px; }
+shortcut { outline: 0 solid transparent;  }
 
-shortcut:focus:focus-visible {  outline-width: 2px; outline-offset: -2px; }
+shortcut:focus:focus-visible {    }
 
 shortcut > .keycap { min-width: 20px; min-height: 25px; margin-top: 2px; padding-bottom: 3px; padding-left: 6px; padding-right: 6px;   border: 1px solid transparent;  border-radius: 5px;  font-size: smaller; }
 

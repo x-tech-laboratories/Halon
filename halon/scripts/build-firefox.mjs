@@ -106,15 +106,16 @@ function variant(scheme) {
             "popup": t("surface-default"),
             "popup_text": t("text-body"),
             "popup_border": t("border-default"),
-            "popup_highlight": t("surface-secondary"),
+            "popup_highlight": t("surface-navigation-hover"),
             "popup_highlight_text": t("text-heading"),
 
-            /* Sidebar — §6.5: the frame surface, with a solid accent selection. */
+            /* Sidebar, §6.5: the frame surface. Its rows are navigation, so the selected
+               one is raised onto the content surface with heading text. */
             "sidebar": t("surface-secondary"),
             "sidebar_text": t("text-body"),
             "sidebar_border": t("border-default"),
-            "sidebar_highlight": t("accent"),
-            "sidebar_highlight_text": t("text-on-fill"),
+            "sidebar_highlight": t("surface-default"),
+            "sidebar_highlight_text": t("text-heading"),
 
             /* New tab page — the root surface with cards on the default one. */
             "ntp_background": t("surface-root"),

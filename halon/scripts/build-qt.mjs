@@ -29,7 +29,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GLYPH, svg, boxedSvg, chevronSvg } from "./assets.mjs";
-import { loadTokens as sheetTokens } from "./sheet.mjs";
+import { loadTokens as sheetTokens, ROW_SELECTED, blend } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -103,17 +103,20 @@ function palette(scheme) {
         PlaceholderText: t("text-tertiary"),
     };
 
-    /* Disabled is §6.1's .5 opacity expressed in a palette: text drops to the
-       muted ramp, surfaces stay put so nothing shifts when a control greys out. */
+    /* Disabled is §6.1's .5 opacity expressed in a palette, which has no opacity:
+       each text colour is the enabled one at half opacity over the surface it sits
+       on, the frame for window text and the content surface for view text.
+       Surfaces stay put so nothing shifts when a control greys out. */
+    const half = (name, under) => blend(t(name), 0.5, t(under));
     const disabled = {
         ...active,
-        WindowText: t("text-tertiary"),
-        Text: t("text-tertiary"),
-        ButtonText: t("text-tertiary"),
-        BrightText: t("text-tertiary"),
-        Highlight: t("border-default"),
-        HighlightedText: t("text-secondary"),
-        PlaceholderText: t("text-tertiary"),
+        WindowText: half("text-body", "surface-secondary"),
+        Text: half("text-body", "surface-default"),
+        ButtonText: half("text-body", "surface-secondary"),
+        BrightText: half("text-on-fill", "surface-default"),
+        Highlight: half("accent", "surface-default"),
+        HighlightedText: half("text-on-fill", "surface-default"),
+        PlaceholderText: half("text-tertiary", "surface-default"),
     };
 
     /* Inactive is the same selection at low alpha, per §6.5 — not another colour.
@@ -150,25 +153,26 @@ function indicators(scheme) {
 
     /* A disabled toggle is an image, so the palette's disabled ramp cannot reach
        it — without a second set, a locked checkbox stays at full accent and reads
-       as live. The glyph survives at the muted ramp so the state is still told. */
+       as live. The second set is the first at half opacity over the frame (§6.1). */
+    const half = (name) => blend(t(name), 0.5, t("surface-secondary"));
     return {
         "check-on.svg": boxedSvg.check(t("accent"), t("text-on-fill")),
         "check-off.svg": boxedSvg.checkOff(t("surface-default"), t("border-control")),
         "check-mixed.svg": dash(t("accent"), t("text-on-fill")),
         "radio-on.svg": boxedSvg.radio(t("accent"), t("text-on-fill")),
         "radio-off.svg": boxedSvg.radioOff(t("surface-default"), t("border-control")),
-        "check-on-disabled.svg": boxedSvg.check(t("border-default"), t("text-tertiary")),
-        "check-off-disabled.svg": boxedSvg.checkOff(t("surface-secondary"), t("border-default")),
-        "check-mixed-disabled.svg": dash(t("border-default"), t("text-tertiary")),
-        "radio-on-disabled.svg": boxedSvg.radio(t("border-default"), t("text-tertiary")),
-        "radio-off-disabled.svg": boxedSvg.radioOff(t("surface-secondary"), t("border-default")),
+        "check-on-disabled.svg": boxedSvg.check(half("accent"), half("text-on-fill")),
+        "check-off-disabled.svg": boxedSvg.checkOff(half("surface-default"), half("border-control")),
+        "check-mixed-disabled.svg": dash(half("accent"), half("text-on-fill")),
+        "radio-on-disabled.svg": boxedSvg.radio(half("accent"), half("text-on-fill")),
+        "radio-off-disabled.svg": boxedSvg.radioOff(half("surface-default"), half("border-control")),
         "chevron-up.svg": chevronSvg.up(t("text-secondary")),
         "chevron-down.svg": chevronSvg.down(t("text-secondary")),
         "chevron-right.svg": chevronSvg.right(t("text-secondary")),
         "branch-open.svg": chevronSvg.down(t("text-tertiary")),
         "branch-closed.svg": chevronSvg.right(t("text-tertiary")),
-        "branch-open-selected.svg": chevronSvg.down(t("text-on-fill")),
-        "branch-closed-selected.svg": chevronSvg.right(t("text-on-fill")),
+        "branch-open-selected.svg": chevronSvg.down(t("text-heading")),
+        "branch-closed-selected.svg": chevronSvg.right(t("text-heading")),
     };
 }
 
@@ -176,6 +180,14 @@ function stylesheet(scheme) {
     const t = loadTokens(scheme);
     const a = (name, alpha) => qssRgba(t(name), alpha);
     const assets = `assets/${scheme}`;
+
+    /* §6.1 fades a disabled control to half opacity; a style sheet has no opacity,
+       so each colour is the enabled one at half opacity over the frame surface,
+       which is what a control with no fill of its own sits on. */
+    const half = (name, under = "surface-secondary") => blend(t(name), 0.5, t(under));
+
+    /* The web sheet's tint for a selected row of data. */
+    const rowSelected = t(ROW_SELECTED[scheme]);
 
     /* qt6ct prepends this sheet to the application's own, so an application rule
        naming the same widget wins every tie. Listing a selector twice, the second
@@ -203,7 +215,7 @@ QWidget {
 }
 
 QWidget:disabled {
-    color: ${t("text-tertiary")};
+    color: ${half("text-body")};
 }
 
 QMainWindow,
@@ -284,9 +296,12 @@ QPushButton:hover {
     border-color: ${t("accent")};
 }
 
+/* A style sheet cannot draw a ring outside the widget, so focus is a 2px accent
+   border (§6.2), the padding giving back the extra pixel so nothing moves. */
 QPushButton:focus {
-    border-color: ${t("accent")};
+    border: 2px solid ${t("accent")};
     outline: none;
+    padding: 6px 13px;
 }
 
 /* The one primary action on a view. Qt marks it for us; nothing else is filled. */
@@ -302,13 +317,14 @@ QPushButton:default:hover {
 }
 
 QPushButton:disabled {
-    border-color: ${t("border-default")};
-    color: ${t("text-tertiary")};
+    border-color: ${half("border-default")};
+    color: ${half("text-body")};
 }
 
 QPushButton:default:disabled {
-    background-color: ${t("border-default")};
-    border-color: ${t("border-default")};
+    background-color: ${half("accent")};
+    border-color: ${half("accent")};
+    color: ${half("text-on-fill")};
 }
 
 /* Tool buttons are the flat weight: no border until hover, never a fill swap,
@@ -393,22 +409,37 @@ ${held("QLineEdit", "QSpinBox", "QDoubleSpinBox", "QDateEdit", "QTimeEdit", "QDa
 QLineEdit:hover,
 QSpinBox:hover,
 QDoubleSpinBox:hover,
-QDateTimeEdit:hover,
+QDateTimeEdit:hover {
+    border-color: ${t("accent")};
+}
+
+/* Focus is a 2px accent border, the padding giving back the extra pixel. */
 QLineEdit:focus,
 QSpinBox:focus,
 QDoubleSpinBox:focus,
 QDateTimeEdit:focus,
 QTextEdit:focus,
 QPlainTextEdit:focus {
-    border-color: ${t("accent")};
+    border: 2px solid ${t("accent")};
+}
+
+QLineEdit:focus {
+    padding: 6px 10px;
+}
+
+QSpinBox:focus,
+QDoubleSpinBox:focus,
+QDateTimeEdit:focus {
+    padding: 6px 25px 6px 10px;
 }
 
 QLineEdit:disabled,
 QSpinBox:disabled,
 QDoubleSpinBox:disabled,
 QDateTimeEdit:disabled {
-    background-color: ${t("surface-secondary")};
-    color: ${t("text-tertiary")};
+    background-color: ${half("surface-default")};
+    border-color: ${half("border-default")};
+    color: ${half("text-body")};
 }
 
 /* §6.3's hazard reaches the stepper too, not just the combo box: restyling the
@@ -492,13 +523,18 @@ QComboBox {
 }
 
 QComboBox:hover,
-QComboBox:focus,
 QComboBox:on {
     border-color: ${t("accent")};
 }
 
+QComboBox:focus {
+    border: 2px solid ${t("accent")};
+    padding: 6px 10px;
+}
+
 QComboBox:disabled {
-    color: ${t("text-tertiary")};
+    border-color: ${half("border-default")};
+    color: ${half("accent")};
 }
 
 /* The open list is a normal readable surface, whatever the closed control does. */
@@ -508,8 +544,8 @@ QComboBox QAbstractItemView {
     border-radius: 8px;
     color: ${t("text-body")};
     padding: 5px;
-    selection-background-color: ${t("accent")};
-    selection-color: ${t("text-on-fill")};
+    selection-background-color: ${t("surface-navigation-hover")};
+    selection-color: ${t("text-heading")};
 }
 
 /* ---------- toggles — §6.2: the boundary is the control, so it clears 3:1 ---------- */
@@ -540,7 +576,7 @@ QRadioButton::indicator:checked:disabled    { image: url(${assets}/radio-on-disa
 
 QCheckBox:disabled,
 QRadioButton:disabled {
-    color: ${t("text-tertiary")};
+    color: ${half("text-body")};
 }
 
 /* ---------- lists, trees, tables — §6.5 ---------- */
@@ -548,8 +584,8 @@ QRadioButton:disabled {
 QAbstractItemView {
     alternate-background-color: ${t("surface-secondary")};
     outline: none;
-    selection-background-color: ${t("accent")};
-    selection-color: ${t("text-on-fill")};
+    selection-background-color: ${rowSelected};
+    selection-color: ${t("text-heading")};
 }
 
 QAbstractItemView::item {
@@ -557,15 +593,36 @@ QAbstractItemView::item {
     padding: 3px 8px;
 }
 
+/* A row of data hovers with the secondary surface, §6.5. */
 QAbstractItemView::item:hover {
-    background-color: ${t("border-default")};
+    background-color: ${t("surface-secondary")};
     color: ${t("text-heading")};
 }
 
-/* A selected row is a solid accent fill; its icon must not stay accent-coloured. */
+/* A selected row of data is tinted, §6.5, never the accent fill. */
 QAbstractItemView::item:selected {
-    background-color: ${t("accent")};
-    color: ${t("text-on-fill")};
+    background-color: ${rowSelected};
+    color: ${t("text-heading")};
+}
+
+/* A selected row you navigate with, such as a file dialog's places, is raised.
+   A style sheet cannot draw a shadow on a row, so the card is drawn with a
+   hairline instead; every row carries a clear one so selecting moves nothing. */
+QSidebar::item,
+KFilePlacesView::item {
+    border: 1px solid transparent;
+}
+
+QSidebar::item:hover,
+KFilePlacesView::item:hover {
+    background-color: ${t("surface-navigation-hover")};
+}
+
+QSidebar::item:selected,
+KFilePlacesView::item:selected {
+    background-color: ${t("surface-default")};
+    border-color: ${t("border-default")};
+    color: ${t("text-heading")};
 }
 
 /* Inactive selection is left to the palette, which already carries it at 30%
@@ -614,8 +671,7 @@ QTreeView::branch:open:has-children:has-siblings {
     image: url(${assets}/branch-open.svg);
 }
 
-/* On a selected row the indent takes the accent fill, so the arrow has to
-   invert with it — the muted glyph is 1.7:1 on that blue and disappears. */
+/* On a selected row the arrow takes the row's heading text colour. */
 QTreeView::branch:has-children:!has-siblings:closed:selected,
 QTreeView::branch:closed:has-children:has-siblings:selected {
     image: url(${assets}/branch-closed-selected.svg);
@@ -645,7 +701,7 @@ QTreeView::branch:open:has-children:!has-siblings:selected,
 QTreeView::branch:closed:has-children:selected,
 QTreeView::branch:closed:has-children:has-siblings:selected,
 QTreeView::branch:has-children:!has-siblings:closed:selected {
-    background-color: ${t("accent")};
+    background-color: ${rowSelected};
 }
 
 QHeaderView {
@@ -711,12 +767,12 @@ QMenu::item {
 }
 
 QMenu::item:selected {
-    background-color: ${t("accent")};
-    color: ${t("text-on-fill")};
+    background-color: ${t("surface-navigation-hover")};
+    color: ${t("text-heading")};
 }
 
 QMenu::item:disabled {
-    color: ${t("text-tertiary")};
+    color: ${half("text-body", "surface-default")};
 }
 
 QMenu::separator {
@@ -850,16 +906,16 @@ QSlider::sub-page:horizontal {
 /* Sub-controls are drawn by the style sheet, so the palette's disabled ramp
    never reaches them and a locked slider is otherwise identical to a live one. */
 QSlider::sub-page:horizontal:disabled {
-    background-color: ${t("border-hover")};
+    background-color: ${half("accent")};
 }
 
 QSlider::handle:horizontal:disabled {
-    background-color: ${t("surface-secondary")};
-    border-color: ${t("border-hover")};
+    background-color: ${half("surface-default")};
+    border-color: ${half("border-control")};
 }
 
 QProgressBar::chunk:disabled {
-    background-color: ${t("border-hover")};
+    background-color: ${half("accent")};
 }
 
 QSlider::handle:horizontal {

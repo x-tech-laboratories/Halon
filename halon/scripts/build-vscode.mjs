@@ -19,7 +19,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadTokens as sheetTokens } from "./sheet.mjs";
+import { loadTokens as sheetTokens, ROW_SELECTED, blend } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -55,6 +55,14 @@ function theme(scheme) {
     const a = (name, fraction) => withAlpha(t(name), fraction);
     const tr = (light, darkValue) => (dark ? darkValue : light);
 
+    /* The web sheet's tint for a selected row of data. */
+    const rowSelected = t(ROW_SELECTED[scheme]);
+
+    /* §6.1 fades a disabled control to half opacity. A theme file sets colours
+       only, so the disabled colour is the enabled one at half opacity over the
+       content surface. */
+    const half = (name) => blend(t(name), 0.5, t("surface-default"));
+
     /* The ANSI ramp lives in the Tilix schemes; reading it keeps one terminal palette across both. */
     const tilix = JSON.parse(readFileSync(join(root, dark ? "tilix/Halon-Dark.json" : "tilix/Halon.json"), "utf8"));
     const ansi = tilix.palette.map((c) => c.toLowerCase());
@@ -63,7 +71,7 @@ function theme(scheme) {
         /* Base */
         "focusBorder": t("accent"),
         "foreground": t("text-body"),
-        "disabledForeground": t("text-tertiary"),
+        "disabledForeground": half("text-body"),
         "descriptionForeground": t("text-secondary"),
         "errorForeground": t("status-danger"),
         "icon.foreground": t("text-secondary"),
@@ -120,16 +128,19 @@ function theme(scheme) {
         "dropdown.foreground": t("text-body"),
         "dropdown.border": t("border-default"),
 
-        /* Lists and trees — §6.5: a selected row is a solid accent fill carrying text-on-fill,
-           hover fill is border-default (the one hover that works on either surface) */
-        "list.activeSelectionBackground": t("accent"),
-        "list.activeSelectionForeground": t("text-on-fill"),
-        "list.activeSelectionIconForeground": t("text-on-fill"),
-        "list.focusBackground": t("accent"),
-        "list.focusForeground": t("text-on-fill"),
-        "list.focusHighlightForeground": t("text-on-fill"),
-        "list.inactiveSelectionBackground": a("accent", tr(0.25, 0.30)),
-        "list.hoverBackground": t("border-default"),
+        /* Lists and trees, §6.5. One list colour covers the sidebar and the panels, and a
+           raised card would vanish on the panels' content surface, so a selected row takes
+           the web sheet's row-selected tint with heading text. Hover is the navigation hover,
+           the one hover colour that shows on both surfaces. */
+        "list.activeSelectionBackground": rowSelected,
+        "list.activeSelectionForeground": t("text-heading"),
+        "list.activeSelectionIconForeground": t("text-heading"),
+        "list.focusBackground": rowSelected,
+        "list.focusForeground": t("text-heading"),
+        "list.focusHighlightForeground": t("accent"),
+        "list.inactiveSelectionBackground": rowSelected,
+        "list.inactiveSelectionForeground": t("text-heading"),
+        "list.hoverBackground": t("surface-navigation-hover"),
         "list.hoverForeground": t("text-heading"),
         "list.highlightForeground": t("accent"),
         "list.dropBackground": t("focus-ring"),
@@ -280,10 +291,10 @@ function theme(scheme) {
         "editorSuggestWidget.background": t("surface-default"),
         "editorSuggestWidget.border": t("border-default"),
         "editorSuggestWidget.foreground": t("text-body"),
-        "editorSuggestWidget.selectedBackground": t("accent"),
-        "editorSuggestWidget.selectedForeground": t("text-on-fill"),
-        "editorSuggestWidget.selectedIconForeground": t("text-on-fill"),
-        "editorSuggestWidget.focusHighlightForeground": t("text-on-fill"),
+        "editorSuggestWidget.selectedBackground": rowSelected,
+        "editorSuggestWidget.selectedForeground": t("text-heading"),
+        "editorSuggestWidget.selectedIconForeground": t("text-heading"),
+        "editorSuggestWidget.focusHighlightForeground": t("accent"),
         "editorSuggestWidget.highlightForeground": t("accent"),
         "editorHoverWidget.background": t("surface-default"),
         "editorHoverWidget.foreground": t("text-body"),
@@ -301,8 +312,8 @@ function theme(scheme) {
         "peekViewResult.fileForeground": t("text-heading"),
         "peekViewResult.lineForeground": t("text-secondary"),
         "peekViewResult.matchHighlightBackground": tr(a("accent", 0.30), a("accent", 0.30)),
-        "peekViewResult.selectionBackground": t("accent"),
-        "peekViewResult.selectionForeground": t("text-on-fill"),
+        "peekViewResult.selectionBackground": rowSelected,
+        "peekViewResult.selectionForeground": t("text-heading"),
         "peekViewTitle.background": t("surface-secondary"),
         "peekViewTitleLabel.foreground": t("text-heading"),
         "peekViewTitleDescription.foreground": t("text-secondary"),
@@ -350,7 +361,7 @@ function theme(scheme) {
         /* Menus — §6.6 */
         "menu.background": t("surface-default"),
         "menu.foreground": t("text-body"),
-        "menu.selectionBackground": t("surface-secondary"),
+        "menu.selectionBackground": t("surface-navigation-hover"),
         "menu.selectionForeground": t("text-heading"),
         "menu.selectionBorder": TRANSPARENT,
         "menu.separatorBackground": t("border-default"),
@@ -360,9 +371,9 @@ function theme(scheme) {
         "quickInput.background": t("surface-default"),
         "quickInput.foreground": t("text-body"),
         "quickInputTitle.background": t("surface-secondary"),
-        "quickInputList.focusBackground": t("accent"),
-        "quickInputList.focusForeground": t("text-on-fill"),
-        "quickInputList.focusIconForeground": t("text-on-fill"),
+        "quickInputList.focusBackground": rowSelected,
+        "quickInputList.focusForeground": t("text-heading"),
+        "quickInputList.focusIconForeground": t("text-heading"),
         "pickerGroup.foreground": t("text-secondary"),
         "pickerGroup.border": t("border-default"),
         "keybindingLabel.background": t("surface-secondary"),

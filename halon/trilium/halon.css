@@ -645,6 +645,13 @@ select.form-select:focus,
 select.form-control:focus,
 .select-button.dropdown-toggle.btn:focus {
     border-color: var(--border-focus) !important;
+    outline: var(--focus-ring-width) solid var(--focus-ring) !important;
+    outline-offset: 0 !important;
+}
+
+/* A field inside an input group leaves the ring to the group, so one ring is drawn. */
+:root .input-group :is(input, textarea, select, .tn-input-field):focus {
+    outline: none !important;
 }
 
 /* Selects — §6.3. forms.css drives both selects and text inputs from

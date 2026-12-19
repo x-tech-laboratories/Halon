@@ -32,3 +32,9 @@ toolbar,
 * {
     -gtk-outline-radius: 8px;
 }
+
+/* The focus ring's width, §6.2. GTK 3 draws the outline only while the widget
+   shows keyboard focus, so every widget can carry it. */
+* {
+    outline-width: 3px;
+}

@@ -173,12 +173,13 @@ stage {
 .popup-menu-item:hover,
 .popup-menu-item:active,
 .popup-menu-item.selected {
-    background-color: @surface-secondary;
+    background-color: @surface-navigation-hover;
     color: @text-heading;
 }
 
+/* A disabled item or control is the whole thing at half opacity, §6.1. */
 .popup-menu-item:insensitive {
-    color: @text-tertiary;
+    opacity: 0.5;
 }
 
 .popup-inactive-menu-item {
@@ -186,7 +187,7 @@ stage {
 }
 
 .popup-inactive-menu-item:insensitive {
-    color: @text-tertiary;
+    opacity: 0.5;
 }
 
 .popup-menu-icon {
@@ -278,7 +279,7 @@ stage {
 .menu-category-button-selected,
 .menu-application-button:hover,
 .menu-category-button:hover {
-    background-color: @surface-secondary;
+    background-color: @surface-navigation-hover;
     color: @text-heading;
 }
 
@@ -337,8 +338,7 @@ stage {
 #menu-search-entry:insensitive,
 #appmenu-search-entry:insensitive,
 .run-dialog-entry:insensitive {
-    background-color: @surface-secondary;
-    color: @text-tertiary;
+    opacity: 0.5;
 }
 
 #menu-search-entry StLabel.hint-text,
@@ -494,10 +494,13 @@ stage {
     color: @accent;
 }
 
+/* Focus is the 3px focus-ring ring around the accent border, §6.2, drawn as a
+   spread shadow since St has no outline. */
 .modal-dialog-button:focus,
 .dialog-button:focus {
     border: 1px solid @accent;
-    background-color: @focus-ring;
+    background-color: transparent;
+    box-shadow: 0 0 0 3px @focus-ring;
 }
 
 .modal-dialog-button:active {
@@ -983,8 +986,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 
 .button:insensitive,
 .icon-button:insensitive {
-    color: @text-tertiary;
-    border: 1px solid @border-default;
+    opacity: 0.5;
 }
 
 /* St dialogs beyond .modal-dialog: session end, polkit, autorun, prompts. */

@@ -170,3 +170,30 @@ export function loadTokens(scheme, root = defaultRoot) {
     const names = Object.keys(raw);
     return { names, raw, resolve, resolved: Object.fromEntries(names.map((n) => [n, resolve(n)])) };
 }
+
+/* The web sheet's --row-selected (web/_tokens.css): the tint of a selected row of
+ * data, named per scheme by the token it reuses. Ports that tint a selected row
+ * read it here, so they match the web sheet. */
+export const ROW_SELECTED = { light: "surface-navigation-hover", dark: "border-default" };
+
+const channels = (value) => {
+    const v = value.trim();
+    if (v === "transparent") return [0, 0, 0, 0];
+    if (v.startsWith("#")) {
+        const h = v.length === 4 ? "#" + [...v.slice(1)].map((c) => c + c).join("") : v;
+        const a = h.length === 9 ? parseInt(h.slice(7, 9), 16) / 255 : 1;
+        return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).concat(a);
+    }
+    const nums = v.match(/[\d.]+/g);
+    if (!nums) throw new Error(`unparseable colour: ${value}`);
+    return [+nums[0], +nums[1], +nums[2], nums.length > 3 ? +nums[3] : 1];
+};
+
+/* A colour drawn at an opacity over an opaque background, as #rrggbb: what the
+ * web sheet's `opacity` shows, for a port that can only take a colour. */
+export function blend(colour, opacity, background) {
+    const [r, g, b, a] = channels(colour);
+    const under = channels(background);
+    const k = a * opacity;
+    return "#" + [r, g, b].map((c, i) => Math.round(c * k + under[i] * (1 - k)).toString(16).padStart(2, "0")).join("");
+}

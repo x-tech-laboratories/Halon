@@ -54,3 +54,6 @@
 @define-color shadow-tab               rgba(15, 23, 42, 0.50);
 @define-color shadow-floating          rgba(15, 23, 42, 0.60);
 @define-color shadow-modal             rgba(15, 23, 42, 0.70);
+
+/* Derived: the web sheet's tint for a selected row of data */
+@define-color row-selected             @border-default;

@@ -17,7 +17,7 @@ QWidget {
 }
 
 QWidget:disabled {
-    color: #94a3b8;
+    color: #747a82;
 }
 
 QMainWindow,
@@ -98,9 +98,12 @@ QPushButton:hover {
     border-color: #60a5fa;
 }
 
+/* A style sheet cannot draw a ring outside the widget, so focus is a 2px accent
+   border (§6.2), the padding giving back the extra pixel so nothing moves. */
 QPushButton:focus {
-    border-color: #60a5fa;
+    border: 2px solid #60a5fa;
     outline: none;
+    padding: 6px 13px;
 }
 
 /* The one primary action on a view. Qt marks it for us; nothing else is filled. */
@@ -116,13 +119,14 @@ QPushButton:default:hover {
 }
 
 QPushButton:disabled {
-    border-color: #334155;
-    color: #94a3b8;
+    border-color: #1d2635;
+    color: #747a82;
 }
 
 QPushButton:default:disabled {
-    background-color: #334155;
-    border-color: #334155;
+    background-color: #335887;
+    border-color: #335887;
+    color: #090f1a;
 }
 
 /* Tool buttons are the flat weight: no border until hover, never a fill swap,
@@ -218,22 +222,37 @@ QWidget QDateTimeEdit {
 QLineEdit:hover,
 QSpinBox:hover,
 QDoubleSpinBox:hover,
-QDateTimeEdit:hover,
+QDateTimeEdit:hover {
+    border-color: #60a5fa;
+}
+
+/* Focus is a 2px accent border, the padding giving back the extra pixel. */
 QLineEdit:focus,
 QSpinBox:focus,
 QDoubleSpinBox:focus,
 QDateTimeEdit:focus,
 QTextEdit:focus,
 QPlainTextEdit:focus {
-    border-color: #60a5fa;
+    border: 2px solid #60a5fa;
+}
+
+QLineEdit:focus {
+    padding: 6px 10px;
+}
+
+QSpinBox:focus,
+QDoubleSpinBox:focus,
+QDateTimeEdit:focus {
+    padding: 6px 25px 6px 10px;
 }
 
 QLineEdit:disabled,
 QSpinBox:disabled,
 QDoubleSpinBox:disabled,
 QDateTimeEdit:disabled {
-    background-color: #060b14;
-    color: #94a3b8;
+    background-color: #0e1627;
+    border-color: #1d2635;
+    color: #747a82;
 }
 
 /* §6.3's hazard reaches the stepper too, not just the combo box: restyling the
@@ -317,13 +336,18 @@ QComboBox {
 }
 
 QComboBox:hover,
-QComboBox:focus,
 QComboBox:on {
     border-color: #60a5fa;
 }
 
+QComboBox:focus {
+    border: 2px solid #60a5fa;
+    padding: 6px 10px;
+}
+
 QComboBox:disabled {
-    color: #94a3b8;
+    border-color: #1d2635;
+    color: #335887;
 }
 
 /* The open list is a normal readable surface, whatever the closed control does. */
@@ -333,8 +357,8 @@ QComboBox QAbstractItemView {
     border-radius: 8px;
     color: #e2e8f0;
     padding: 5px;
-    selection-background-color: #60a5fa;
-    selection-color: #0b1220;
+    selection-background-color: #101b2d;
+    selection-color: #f8fafc;
 }
 
 /* ---------- toggles — §6.2: the boundary is the control, so it clears 3:1 ---------- */
@@ -365,7 +389,7 @@ QRadioButton::indicator:checked:disabled    { image: url(assets/dark/radio-on-di
 
 QCheckBox:disabled,
 QRadioButton:disabled {
-    color: #94a3b8;
+    color: #747a82;
 }
 
 /* ---------- lists, trees, tables — §6.5 ---------- */
@@ -373,8 +397,8 @@ QRadioButton:disabled {
 QAbstractItemView {
     alternate-background-color: #060b14;
     outline: none;
-    selection-background-color: #60a5fa;
-    selection-color: #0b1220;
+    selection-background-color: #334155;
+    selection-color: #f8fafc;
 }
 
 QAbstractItemView::item {
@@ -382,15 +406,36 @@ QAbstractItemView::item {
     padding: 3px 8px;
 }
 
+/* A row of data hovers with the secondary surface, §6.5. */
 QAbstractItemView::item:hover {
+    background-color: #060b14;
+    color: #f8fafc;
+}
+
+/* A selected row of data is tinted, §6.5, never the accent fill. */
+QAbstractItemView::item:selected {
     background-color: #334155;
     color: #f8fafc;
 }
 
-/* A selected row is a solid accent fill; its icon must not stay accent-coloured. */
-QAbstractItemView::item:selected {
-    background-color: #60a5fa;
-    color: #0b1220;
+/* A selected row you navigate with, such as a file dialog's places, is raised.
+   A style sheet cannot draw a shadow on a row, so the card is drawn with a
+   hairline instead; every row carries a clear one so selecting moves nothing. */
+QSidebar::item,
+KFilePlacesView::item {
+    border: 1px solid transparent;
+}
+
+QSidebar::item:hover,
+KFilePlacesView::item:hover {
+    background-color: #101b2d;
+}
+
+QSidebar::item:selected,
+KFilePlacesView::item:selected {
+    background-color: #16213a;
+    border-color: #334155;
+    color: #f8fafc;
 }
 
 /* Inactive selection is left to the palette, which already carries it at 30%
@@ -439,8 +484,7 @@ QTreeView::branch:open:has-children:has-siblings {
     image: url(assets/dark/branch-open.svg);
 }
 
-/* On a selected row the indent takes the accent fill, so the arrow has to
-   invert with it — the muted glyph is 1.7:1 on that blue and disappears. */
+/* On a selected row the arrow takes the row's heading text colour. */
 QTreeView::branch:has-children:!has-siblings:closed:selected,
 QTreeView::branch:closed:has-children:has-siblings:selected {
     image: url(assets/dark/branch-closed-selected.svg);
@@ -470,7 +514,7 @@ QTreeView::branch:open:has-children:!has-siblings:selected,
 QTreeView::branch:closed:has-children:selected,
 QTreeView::branch:closed:has-children:has-siblings:selected,
 QTreeView::branch:has-children:!has-siblings:closed:selected {
-    background-color: #60a5fa;
+    background-color: #334155;
 }
 
 QHeaderView {
@@ -536,12 +580,12 @@ QMenu::item {
 }
 
 QMenu::item:selected {
-    background-color: #60a5fa;
-    color: #0b1220;
+    background-color: #101b2d;
+    color: #f8fafc;
 }
 
 QMenu::item:disabled {
-    color: #94a3b8;
+    color: #7c8595;
 }
 
 QMenu::separator {
@@ -676,16 +720,16 @@ QSlider::sub-page:horizontal {
 /* Sub-controls are drawn by the style sheet, so the palette's disabled ramp
    never reaches them and a locked slider is otherwise identical to a live one. */
 QSlider::sub-page:horizontal:disabled {
-    background-color: #475569;
+    background-color: #335887;
 }
 
 QSlider::handle:horizontal:disabled {
-    background-color: #060b14;
-    border-color: #475569;
+    background-color: #0e1627;
+    border-color: #354050;
 }
 
 QProgressBar::chunk:disabled {
-    background-color: #475569;
+    background-color: #335887;
 }
 
 QSlider::handle:horizontal {

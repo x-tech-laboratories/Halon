@@ -548,7 +548,7 @@ div.ModalPosition_TopBar,
 
 %ContextMenuItem%:hover,
 %ContextMenuItem%%ContextMenuItemSelected% {
-    background: @surface-secondary !important;
+    background: @surface-navigation-hover !important;
     color: @text-heading !important;
 }
 
