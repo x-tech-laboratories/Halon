@@ -109,7 +109,7 @@ function variant(scheme) {
             "popup_highlight": t("surface-navigation-hover"),
             "popup_highlight_text": t("text-heading"),
 
-            /* Sidebar — §6.5: the frame surface. Its rows are navigation, so the selected
+            /* Sidebar, §6.5: the frame surface. Its rows are navigation, so the selected
                one is raised onto the content surface with heading text. */
             "sidebar": t("surface-secondary"),
             "sidebar_text": t("text-body"),

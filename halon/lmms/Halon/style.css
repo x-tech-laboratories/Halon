@@ -45,7 +45,7 @@ QTreeWidget::branch:hover {
 	padding-left: 0px;
 }
 
-/* §6.5 — the browser is navigation, so a selected row is raised. A style sheet
+/* §6.5: the browser is navigation, so a selected row is raised. A style sheet
    cannot draw a shadow on a row, so the card is drawn with a hairline instead. */
 QTreeWidget::item:selected {
 	background-color: #16213a;

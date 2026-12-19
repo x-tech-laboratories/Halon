@@ -1137,7 +1137,7 @@ popover > arrow {
 
 /* The Adwaita base bakes its blue in as literals, so selection inside menus
    must be overridden explicitly or the stock colour shows through. Selection
-   here follows the web sheet: the navigation hover fill, heading text — never a blue bar. */
+   here follows the web sheet: the navigation hover fill and heading text, never a blue bar. */
 menu menuitem:hover,
 menu menuitem:selected,
 .menu menuitem:hover,

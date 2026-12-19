@@ -128,7 +128,7 @@ function theme(scheme) {
         "dropdown.foreground": t("text-body"),
         "dropdown.border": t("border-default"),
 
-        /* Lists and trees — §6.5. One list colour covers the sidebar and the panels, and a
+        /* Lists and trees, §6.5. One list colour covers the sidebar and the panels, and a
            raised card would vanish on the panels' content surface, so a selected row takes
            the web sheet's row-selected tint with heading text. Hover is the navigation hover. */
         "list.activeSelectionBackground": rowSelected,
