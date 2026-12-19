@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes web/halon-tokens.css from web/_tokens.css, filling each @name with that colour from the GTK token files, and
+// Writes web/halon-tokens.css from web/_tokens.css, filling each @name with that colour or metric from halon.otheme.json, and
 // opens it with the @font-face rules for the Noto Sans files in web/fonts/.
 //
 // Usage:
@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadTokens as sheetTokens } from "./sheet.mjs";
+import { loadTokens as sheetTokens, loadMetrics } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -19,9 +19,15 @@ const check = process.argv.includes("--check");
 // Tokens
 // ============================================================================
 
+// A metric that aliases another, such as --cell-padding-y, stays a var() so the web sheet keeps the link.
 function load_tokens(scheme) {
   const { raw, resolve: resolveToken } = sheetTokens(scheme, root);
+  const metrics = loadMetrics(scheme, root);
   const resolve = (name) => {
+    if (metrics.raw[name] !== undefined) {
+      const value = metrics.raw[name];
+      return value.startsWith("@") ? `var(--${value.slice(1)})` : value;
+    }
     if (raw[name] === undefined) throw new Error(`web/_tokens.css names @${name}, which the ${scheme} Halon tokens do not hold`);
     return resolveToken(name);
   };

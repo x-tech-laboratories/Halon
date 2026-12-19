@@ -1,68 +1,64 @@
 /* Halon for the web: the token layer's SOURCE. scripts/build-web.mjs writes halon-tokens.css from it.
- * Each @name is a colour from gtk/Halon/shared/_tokens-*.css, the light one above the media query and the dark one in
- * and after it; a literal colour here is one the web alone uses, such as a chart series or the info status. */
+ * Each @name is a value from halon.otheme.json. A colour is the light one above the media query and the dark one in
+ * and after it; a metric, a font or a layer is the same in both. A literal colour here is one the web alone uses, such
+ * as a chart series or the info status. */
 
 :root {
-    --font-family-interface:
-        "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        Cantarell, "Helvetica Neue", Arial, sans-serif,
-        "Apple Color Emoji", "Segoe UI Emoji";
-    --font-family-monospace:
-        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-        "DejaVu Sans Mono", monospace;
+    --font-family-interface: @font-family-interface;
+    --font-family-monospace: @font-family-monospace;
 
     /* Spacing — a 4px scale. Nothing may use a value that is not on it. */
-    --space-1: 2px;
-    --space-2: 4px;
-    --space-3: 6px;
-    --space-4: 8px;
-    --space-5: 12px;
-    --space-6: 16px;
-    --space-7: 24px;
-    --space-8: 32px;
+    --space-1: @space-1;
+    --space-2: @space-2;
+    --space-3: @space-3;
+    --space-4: @space-4;
+    --space-5: @space-5;
+    --space-6: @space-6;
+    --space-7: @space-7;
+    --space-8: @space-8;
 
     /* Geometry — one control height, so everything on a row aligns */
-    --control-height: 32px;
-    --control-padding-x: 14px;
-    --icon-button-size: 32px;
-    --row-height: 28px;
-    --cell-padding-y: var(--space-3);
-    --top-bar-height: 49px;
+    --control-height: @control-height;
+    --control-padding-x: @control-padding-x;
+    --icon-button-size: @icon-button-size;
+    --row-height: @row-height;
+    --cell-padding-y: @cell-padding-y;
+    --top-bar-height: @top-bar-height;
     --frame-height: var(--top-bar-height);
-    --table-header-height: 34px;
-    --icon-size-small: 16px;
-    --icon-size-large: 20px;
-    --sidebar-width: 248px;
-    --border-width: 1px;
-    --focus-ring-width: 3px;
+    --table-header-height: @table-header-height;
+    --icon-size-small: @icon-size-small;
+    --icon-size-large: @icon-size-large;
+    --sidebar-width: @sidebar-width;
+    --border-width: @border-width;
+    --focus-ring-width: @focus-ring-width;
 
     /* Two radii: small for anything you act on, default for any surface that holds them */
-    --radius-small: 4px;
-    --radius-default: 8px;
+    --radius-small: @radius-small;
+    --radius-default: @radius-default;
 
-    --text-label: 11px;
-    --text-caption: 12px;
-    --text-control: 13px;
-    --text-prose: 14px;
-    --text-h3: 15px;
-    --text-h2: 19px;
-    --text-h1: 26px;
+    --text-label: @text-label;
+    --text-caption: @text-caption;
+    --text-control: @text-control;
+    --text-prose: @text-prose;
+    --text-h3: @text-h3;
+    --text-h2: @text-h2;
+    --text-h1: @text-h1;
 
     --letter-spacing-caps: .04em;
     --letter-spacing-display: -.01em;
 
-    --line-height-ui: 16px;
-    --line-height-body: 1.55;
+    --line-height-ui: @line-height-ui;
+    --line-height-body: @line-height-body;
     --measure: 68ch;
 
-    --layer-sticky: 100;
-    --layer-menu: 200;
-    --layer-modal: 300;
-    --layer-toast: 400;
-    --layer-tooltip: 500;
+    --layer-sticky: @layer-sticky;
+    --layer-menu: @layer-menu;
+    --layer-modal: @layer-modal;
+    --layer-toast: @layer-toast;
+    --layer-tooltip: @layer-tooltip;
 
-    --duration-fast: .12s;
-    --duration-slow: .3s;
+    --duration-fast: @duration-fast;
+    --duration-slow: @duration-slow;
 
     /* Surfaces */
     --surface-root: @surface-root;
