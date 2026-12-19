@@ -926,6 +926,10 @@ hierarchy; the accent is spent only at the top of it.
 .button:disabled { opacity: .5; }
 ```
 
+**A disabled control is the whole control at `opacity: .5` in every port,** so text, icon, border
+and fill fade together. A port that cannot set opacity, such as a Qt style sheet or a VS Code theme
+file, uses each colour at half opacity over the control's background.
+
 **Why the default button is not accent-bordered.** An earlier version of this theme gave every
 non-primary button an accent border and accent text. In a toolbar with eight buttons that produces
 eight blue rectangles, and the accent stops meaning "this is the action" — it just means "this is a
@@ -964,6 +968,11 @@ rather than a grid of grey boxes. The boundary asserts itself exactly when the u
 | Rest  | `1px solid var(--border-default)` | `var(--surface-default)` |
 | Hover | `var(--border-focus)` | `var(--surface-default)` |
 | Focus | `var(--border-focus)` plus a `var(--focus-ring)` outline | `var(--surface-default)` |
+
+**A focused control shows a 3px ring in the `--focus-ring` colour with its border in the accent
+colour, in every port that can draw one.** Qt and LMMS style sheets, which cannot draw a ring outside
+a widget, use a 2px accent border instead; VS Code takes a colour only and keeps its accent
+`focusBorder`.
 
 Text `--text-body`, placeholder `--text-tertiary`, selection `--accent` behind `--text-on-fill`.
 Inline action buttons inside a field are `--text-secondary`, going `--accent` on hover.
@@ -1064,16 +1073,17 @@ The sidebar sits on `--surface-secondary` — the same surface as the frame (§6
 the same job — one step off the content surface:
 
 - Item text `--text-body`; hover text `--text-heading`; hover fill `--surface-navigation-hover`,
-  the same hover the frame uses. Where one list spans both surfaces and the framework offers a
-  single hover color — VS Code's `list.hoverBackground`, for instance — `--border-default` is the
-  value that works on either.
+  the same hover the frame uses.
+- **The colour under the pointer on a menu item or a row is `--surface-navigation-hover` in every
+  port.**
 - **A selected item in a navigation sidebar is a raised light card:** `--surface-default` fill,
   `--text-heading` text, `--shadow-item`. Selection there reads as *elevation*,
   because a sidebar item is a place you are, not a row you picked.
-- **A selected row in a list, tree or table is a solid `--accent` fill with `--text-on-fill`
-  text**, and any icon in that row takes `--text-on-fill` too — an accent-colored glyph on an
-  accent fill is the icon-vanishing hazard of §6.1 in its most literal form. There is one accent
-  and no softened variant of it, so a selected row and a link are the same blue by construction.
+- **A selected row is drawn in one of two ways by what the row is.** A row you navigate with
+  (sidebar, tree, tab) is raised: `--surface-default` with `--shadow-item`. A row of data (table,
+  list) is tinted: `--row-selected`, with `--text-heading` text. No row takes the solid accent
+  fill. Where a toolkit cannot draw a shadow on a row (Qt, LMMS), raised is `--surface-default`
+  with a `--border-default` border.
 - Inactive or unfocused selection is the same fill at 25–30% alpha, not a different color.
 - Row action buttons: `--surface-default` fill with a `--text-secondary` glyph, going `--accent` on
   hover, shadowless. They wait for the pointer or keyboard focus on their row; one that would push
