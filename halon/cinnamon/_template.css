@@ -313,7 +313,7 @@ stage {
     background-color: @surface-default;
     color: @text-body;
     border: 1px solid @border-default;
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 7px 11px;
     caret-color: @accent;
     selection-background-color: @accent;
@@ -482,7 +482,7 @@ stage {
 .dialog-button {
     background-color: transparent;
     border: 1px solid @accent;
-    border-radius: 8px;
+    border-radius: 4px;
     color: @accent;
     padding: 7px 14px;
     font-weight: 500;
@@ -692,7 +692,7 @@ stage {
 .run-dialog-entry {
     background-color: @surface-default;
     border: 1px solid @border-default;
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 7px 11px;
     color: @text-body;
     caret-color: @accent;
@@ -849,7 +849,7 @@ StScrollView StScrollBar StButton#hhandle:active {
 .appmenu-search-box StEntry {
     background-color: @surface-default;
     border: 1px solid @border-default;
-    border-radius: 8px;
+    border-radius: 4px;
     color: @text-body;
     padding: 7px 11px;
 }
@@ -952,7 +952,7 @@ StScrollView StScrollBar StButton#hhandle:active {
     background-color: transparent;
     background-gradient-direction: none;
     border: 1px solid @border-default;
-    border-radius: 8px;
+    border-radius: 4px;
     color: @text-body;
     padding: 6px 14px;
     font-weight: 500;

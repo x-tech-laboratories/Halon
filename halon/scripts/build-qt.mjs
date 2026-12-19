@@ -273,7 +273,7 @@ QToolBar::separator {
 QPushButton {
     background-color: transparent;
     border: 1px solid ${t("border-default")};
-    border-radius: 8px;
+    border-radius: 4px;
     color: ${t("text-body")};
     font-weight: 500;
     min-height: 16px;
@@ -380,7 +380,7 @@ QLineEdit > QToolButton {
 ${held("QLineEdit", "QSpinBox", "QDoubleSpinBox", "QDateEdit", "QTimeEdit", "QDateTimeEdit")} {
     background-color: ${t("surface-default")};
     border: 1px solid ${t("border-default")};
-    border-radius: 8px;
+    border-radius: 4px;
     color: ${t("text-body")};
     min-height: 16px;
     padding: 7px 11px;
@@ -484,7 +484,7 @@ QDateTimeEdit::down-arrow {
 QComboBox {
     background-color: transparent;
     border: 1px solid ${t("border-default")};
-    border-radius: 8px;
+    border-radius: 4px;
     color: ${t("accent")};
     font-weight: 500;
     min-height: 16px;

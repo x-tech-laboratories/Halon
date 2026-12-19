@@ -216,7 +216,7 @@ body {
     background: var(--surface-default);
     color: var(--text-body);
     border: var(--border-width) solid var(--border-default);
-    border-radius: var(--radius-default);
+    border-radius: var(--radius-small);
     transition: border-color var(--duration-fast);
 }
 
@@ -275,7 +275,7 @@ body {
     background-repeat: no-repeat;
     background-position: right 11px center;
     border: var(--border-width) solid var(--border-default);
-    border-radius: var(--radius-default);
+    border-radius: var(--radius-small);
     appearance: none;
     cursor: pointer;
     transition: border-color var(--duration-fast);

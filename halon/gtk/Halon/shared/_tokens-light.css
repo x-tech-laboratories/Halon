@@ -7,7 +7,7 @@
 @define-color surface-secondary        #f1f5f9;
 @define-color surface-navigation       @surface-secondary;
 @define-color surface-navigation-hover #e2e8f0;
-@define-color surface-overlay          rgba(15, 23, 42, 0.45);
+@define-color surface-overlay          rgba(15, 23, 42, 0.40);
 
 /* Shell chrome */
 @define-color surface-shell            @surface-secondary;

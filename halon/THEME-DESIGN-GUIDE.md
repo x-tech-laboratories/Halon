@@ -94,7 +94,7 @@ That mapping is a translation table, not a third layer. It contains no colors an
   --surface-secondary:         #f1f5f9;  /* sidebars, the frame, footers, fills */
   --surface-navigation:        var(--surface-secondary);  /* rails, tab bars, toolbars */
   --surface-navigation-hover:  #e2e8f0;  /* hover on the frame and in sidebars */
-  --surface-overlay:           rgba(15, 23, 42, 0.45);
+  --surface-overlay:           rgba(15, 23, 42, 0.4);
 
   /* Shell chrome — a desktop panel and its overlays, see §6.4 */
   --surface-shell:             var(--surface-secondary);
@@ -149,7 +149,6 @@ That mapping is a translation table, not a third layer. It contains no colors an
     --surface-default:           #16213a;
     --surface-secondary:         #060b14;
     --surface-navigation-hover:  #101b2d;
-    --surface-overlay:           rgba(0, 0, 0, 0.6);
 
     --surface-shell:             #16213a;  /* navy, not the frame's near-black — it floats on wallpaper */
     --surface-shell-hover:       #1f2c4a;
@@ -211,7 +210,7 @@ cannot express — `--shadow-code`; §5 covers both shapes and why they differ.
 | `--surface-shell`            | = secondary           | `#16213a`              | Desktop panel and its overlays           |
 | `--surface-shell-hover`      | `#e2e8f0`             | `#1f2c4a`              | Hover on the shell panel                 |
 | `--surface-shell-card`       | = default             | `#2a3a5e`              | The raised item on the shell panel       |
-| `--surface-overlay`          | `rgba(15,23,42,.45)`  | `rgba(0,0,0,.6)`       | Modal backdrop                           |
+| `--surface-overlay`          | `rgba(15,23,42,.4)`   | = light                | Modal backdrop                           |
 | `--text-heading`             | `#0f172a`             | `#f8fafc`              | Headings, active and selected labels     |
 | `--text-body`                | `#1a1a2e`             | `#e2e8f0`              | Body text                                |
 | `--text-secondary`           | `#475569`             | `#cbd5e1`              | Secondary text, icons, section labels    |
@@ -499,8 +498,8 @@ wearing its colors.
     "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Cantarell, "Helvetica Neue", Arial, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji";
-  --font-family-code: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
+  --font-family-monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "DejaVu Sans Mono", monospace;
 
   /* Spacing — a 4px scale. Nothing may use a value that is not on it. */
   --space-1:  2px;   /* badge padding, hairline gaps */
@@ -517,7 +516,8 @@ wearing its colors.
   --control-padding-x:    14px;
   --icon-button-size:     32px;   /* a control that happens to be square */
   --row-height:           28px;   /* list and tree rows, menu items, the status bar */
-  --frame-height:         34px;   /* headerbars, tab bars, toolbars */
+  --title-bar-height:     34px;   /* the bar the desktop draws on a window: headerbars, tab bars, toolbars */
+  --top-bar-height:       49px;   /* the bar at the top of an app's page, on the web; --frame-height is its old name */
   --rail-width:           52px;
   --rail-button-size:     36px;   /* the one square that is not a control, see §4.2 */
   --icon-size-small:      16px;   /* menus, rows, toolbars — the dense default */
@@ -583,9 +583,13 @@ take the height itself from `--control-height` rather than trusting the padding 
 **There are four heights, and each is a different job.** `--control-height` for anything a pointer
 aims at to act — button, entry, select, icon button; `--row-height` for anything that repeats down a
 list — tree rows, tabs, menu items, and the status bar, which is a single row with a border on top;
-`--frame-height` for the strip a row sits in; and `--rail-button-size` for the primary navigation
+`--title-bar-height` for the strip a row sits in; and `--rail-button-size` for the primary navigation
 target, the one square that is deliberately larger than a control because it is the only thing on its
 row and it is aimed at without looking.
+
+The bar at the top of an app's page on the web is not a window title bar. It has its own metric,
+`--top-bar-height` (49px). `--frame-height` is the old name for it, and the web sheet keeps it as an alias of
+`--top-bar-height` so apps that still use it do not break.
 
 Resist adding a fifth. An earlier draft of this table had seven heights inside a 9px band — a 30px
 menu item, a 30px icon button, a 27px status bar — none of which had a token, a reason, or a
@@ -651,7 +655,7 @@ padded slightly differently and no two agree.
 **Element sizes come off the same grid.** A gap between things takes a `--space-*` token; a *size* —
 the box of an icon, a dot, a thumb, a close button, a grid column's minimum — is not a gap and needs
 no token of its own, but it is still a multiple of 4. A size that resolves through a token is
-already governed — `--frame-height` is 34px because §4.3 says a frame is a row plus its surround, and
+already governed — `--title-bar-height` is 34px because §4.3 says a frame is a row plus its surround, and
 that is a decision with a paper trail. Only two kinds of bare number are allowed off the grid,
 and both are produced by a rule rather than chosen by a person: a bar is 6px thick and its track
 10px, per §4.3, and an inset falls out of the box it centres in — a 16px knob in a 24px track leaves
@@ -701,7 +705,7 @@ specification. Enough to port without guessing:
 | Card header | — | `10px --space-6` | 0 | 12px / 600 caps |
 | Table cell | — | `9px --space-5` | 0 | 13px |
 | Badge | — | `--space-1 --space-4` | small | 11px / 600 |
-| Toolbar, headerbar, tab bar | `--frame-height` = 34px | `0 --space-2` | 0 | — |
+| Toolbar, headerbar, tab bar | `--title-bar-height` = 34px | `0 --space-2` | 0 | — |
 | Navigation rail | `--rail-width` = 52px wide | `--space-4 0` | 0 | — |
 | Rail button | `--rail-button-size` = 36px square | — | small | — |
 | Sidebar | `--sidebar-width` = 248px wide | `0 --space-4` | 0 | — |
@@ -716,7 +720,7 @@ for a control, 16 + 6 + 6 = 28 for a row, and 16 + 5 + 6 + 1 = 28 for the status
 is a pixel deeper below because its top border has already taken one from above. A frame is 34px whatever it holds, and the padding follows from its contents rather
 than the other way round: a tab bar holding 28px tabs surrounds them with `--space-3` split above and
 below, while a headerbar holding full-height 32px controls has only 1px left to give — which is why
-the table's padding cell describes the tab bar and `--frame-height` is the part a port must match. The paddings that are not
+the table's padding cell describes the tab bar and `--title-bar-height` is the part a port must match. The paddings that are not
 on the 4px scale — 7px on a control, 11px on an entry, 80px of scroll slack under the content — are
 the ones §4.2 sanctions: they are what centers a 16px box inside a 32px one, what optically centers
 the text beside it, and what lets the last section scroll to the top of the viewport.
@@ -1146,7 +1150,7 @@ change what is legible on it.
 
 ## 7. Dark mode
 
-One `@media (prefers-color-scheme: dark)` block re-declaring only the tokens. Six rules govern the
+One `@media (prefers-color-scheme: dark)` block re-declaring only the tokens. Five rules govern the
 flip:
 
 1. **Accents get lighter, not darker.** blue-600 → blue-400. Saturated mid-blues lose contrast fast
@@ -1164,7 +1168,6 @@ flip:
    pure white, because on near-black a slate label reads as disabled.
 5. **Translucent values gain a lot of alpha.** Focus ring `.15 → .28`; every shadow roughly triples,
    tuned per role rather than by one multiplier (§5).
-6. **The overlay switches from tinted to neutral.** `rgba(15,23,42,.45)` → `rgba(0,0,0,.6)`.
 
 If your application has a manual theme toggle rather than following the operating system, apply the
 same block to a `[data-theme="dark"]` selector alongside the media query, and make sure the attribute

@@ -119,7 +119,7 @@ const METRICS = `    --font-family-interface:
     --text-h1: 26px;
 
     --line-height-body: 1.55;
-    --line-height-ui: 1.2;`;
+    --line-height-ui: 16px;`;
 
 const indent = (block) =>
     block

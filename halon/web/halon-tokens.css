@@ -153,7 +153,8 @@
     --icon-button-size: 32px;
     --row-height: 28px;
     --cell-padding-y: var(--space-3);
-    --frame-height: 49px;
+    --top-bar-height: 49px;
+    --frame-height: var(--top-bar-height);
     --table-header-height: 34px;
     --icon-size-small: 16px;
     --icon-size-large: 20px;
@@ -195,7 +196,7 @@
     --surface-secondary: #f1f5f9;
     --surface-navigation: var(--surface-secondary);
     --surface-navigation-hover: #e2e8f0;
-    --surface-overlay: rgba(15, 23, 42, 0.4);
+    --surface-overlay: rgba(15, 23, 42, 0.40);
 
     /* Text on surfaces */
     --text-heading: #0f172a;
@@ -257,7 +258,7 @@
         --surface-default: #16213a;
         --surface-secondary: #060b14;
         --surface-navigation-hover: #101b2d;
-        --surface-overlay: rgba(15, 23, 42, 0.4);
+        --surface-overlay: rgba(15, 23, 42, 0.40);
 
         --text-heading: #f8fafc;
         --text-body: #e2e8f0;
@@ -303,7 +304,7 @@
     --surface-default: #16213a;
     --surface-secondary: #060b14;
     --surface-navigation-hover: #101b2d;
-    --surface-overlay: rgba(15, 23, 42, 0.4);
+    --surface-overlay: rgba(15, 23, 42, 0.40);
 
     --text-heading: #f8fafc;
     --text-body: #e2e8f0;

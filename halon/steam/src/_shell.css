@@ -121,7 +121,7 @@
     box-sizing: border-box !important;
     height: 28px !important;                /* --tab height */
     padding: 6px 10px !important;
-    border-radius: 8px !important;          /* --radius-default */
+    border-radius: 4px !important;          /* --radius-small */
     color: @text-on-navigation !important;
     text-shadow: none !important;
     transition: background-color 120ms ease-out, color 120ms ease-out;

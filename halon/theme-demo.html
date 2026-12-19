@@ -21,7 +21,7 @@
     --surface-secondary:        light-dark(#f1f5f9, #060b14);
     --surface-navigation:       var(--surface-secondary);
     --surface-navigation-hover: light-dark(#e2e8f0, #101b2d);
-    --surface-overlay:          light-dark(rgba(15, 23, 42, 0.45), rgba(0, 0, 0, 0.6));
+    --surface-overlay:          rgba(15, 23, 42, 0.4);
 
     /* Shell chrome — a desktop panel and its overlays, absent from this demo but part of the set */
     --surface-shell:            light-dark(var(--surface-secondary), #16213a);
@@ -78,8 +78,8 @@
         "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
         Cantarell, "Helvetica Neue", Arial, sans-serif,
         "Apple Color Emoji", "Segoe UI Emoji";
-    --font-family-code: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-        "Liberation Mono", monospace;
+    --font-family-monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "DejaVu Sans Mono", monospace;
 
     /* Spacing — a 4px scale. Nothing may use a value that is not on it. */
     --space-1:  2px;   /* badge padding, hairline gaps */
@@ -96,7 +96,8 @@
     --control-padding-x:    14px;
     --icon-button-size:     32px;   /* a control that happens to be square */
     --row-height:           28px;   /* list and tree rows, menu items, the status bar */
-    --frame-height:         34px;   /* headerbars, tab bars, toolbars */
+    --title-bar-height:     34px;   /* the bar the desktop draws on a window: headerbars, tab bars, toolbars */
+    --top-bar-height:       49px;   /* the bar at the top of an app's page, on the web; --frame-height is its old name */
     --rail-width:           52px;
     --rail-button-size:     36px;   /* the one square that is not a control, see §4.2 */
     --icon-size-small:      16px;   /* menus, rows, toolbars — the dense default */
@@ -299,7 +300,7 @@ thead th, tbody td {
 .tab-bar {
     display: flex;
     align-items: center;
-    height: var(--frame-height);
+    height: var(--title-bar-height);
     flex-shrink: 0;
     gap: var(--space-1);
     padding: 0 var(--space-2);
@@ -604,7 +605,7 @@ thead th, tbody td {
 .icon-button:hover { border-color: var(--accent); color: var(--text-heading); }
 
 .keyboard-shortcut {
-    font-family: var(--font-family-code);
+    font-family: var(--font-family-monospace);
     font-size: var(--text-label);
     padding: var(--space-1) var(--space-2);
     border: var(--border-width) solid var(--border-default);
@@ -829,12 +830,12 @@ tbody tr:last-child td { border-bottom: none; }
 tbody tr:hover td { background: var(--surface-secondary); }
 tbody tr[aria-selected="true"] td { background: var(--accent); color: var(--text-on-fill); }
 
-.numeric { font-family: var(--font-family-code); font-variant-numeric: tabular-nums; }
+.numeric { font-family: var(--font-family-monospace); font-variant-numeric: tabular-nums; }
 
 /* ---------- Code — §5 ---------- */
 
 .code-block {
-    font-family: var(--font-family-code);
+    font-family: var(--font-family-monospace);
     font-size: var(--text-caption);
     line-height: 1.65;
     background: var(--surface-secondary);
@@ -848,7 +849,7 @@ tbody tr[aria-selected="true"] td { background: var(--accent); color: var(--text
 }
 
 code.inline {
-    font-family: var(--font-family-code);
+    font-family: var(--font-family-monospace);
     font-size: .92em;
     padding: var(--border-width) var(--space-2);
     border-radius: var(--radius-small);
@@ -890,14 +891,14 @@ blockquote {
 }
 
 .swatch-name {
-    font-family: var(--font-family-code);
+    font-family: var(--font-family-monospace);
     font-size: var(--text-label);
     color: var(--text-body);
     display: block;
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.swatch-value { font-family: var(--font-family-code); font-size: var(--text-label); color: var(--text-tertiary); }
+.swatch-value { font-family: var(--font-family-monospace); font-size: var(--text-label); color: var(--text-tertiary); }
 
 /* ---------- Menu — §6.6 ---------- */
 
@@ -942,7 +943,7 @@ blockquote {
 .menu-item-icon { color: var(--text-secondary); }
 .menu-item-danger { color: var(--status-danger); }
 .menu-item-danger .menu-item-icon { color: var(--status-danger); }
-.menu-item-shortcut { margin-left: auto; font-size: var(--text-label); color: var(--text-tertiary); font-family: var(--font-family-code); }
+.menu-item-shortcut { margin-left: auto; font-size: var(--text-label); color: var(--text-tertiary); font-family: var(--font-family-monospace); }
 .menu-item-arrow { margin-left: auto; color: var(--text-secondary); display: grid; }
 .menu-separator { height: var(--border-width); margin: var(--space-2) var(--space-1); background: var(--border-default); }
 
@@ -1068,7 +1069,7 @@ blockquote {
     border: 2px solid var(--surface-default);
 }
 .timeline-item:hover::before { background: var(--accent); }
-.timeline-time { font-size: var(--text-label); color: var(--text-tertiary); font-family: var(--font-family-code); }
+.timeline-time { font-size: var(--text-label); color: var(--text-tertiary); font-family: var(--font-family-monospace); }
 .timeline-title { font-size: var(--text-control); color: var(--text-heading); font-weight: 500; }
 
 /* ---------- Progress ---------- */
@@ -1087,7 +1088,7 @@ blockquote {
 .progress-fill-warning { background: var(--status-warning); }
 
 .progress-label { display: flex; justify-content: space-between; align-items: baseline; }
-.progress-value { font-family: var(--font-family-code); font-size: var(--text-label); color: var(--text-secondary); }
+.progress-value { font-family: var(--font-family-monospace); font-size: var(--text-label); color: var(--text-secondary); }
 
 /* ---------- Modal — §6.6 ---------- */
 
@@ -1231,7 +1232,7 @@ blockquote {
     grid-template-columns: 1fr 32px;
     align-items: center;
     gap: var(--space-4);
-    font-family: var(--font-family-code);
+    font-family: var(--font-family-monospace);
     font-size: var(--text-label);
     color: var(--text-body);
 }

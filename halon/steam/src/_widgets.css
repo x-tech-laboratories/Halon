@@ -63,13 +63,13 @@ button.DialogButton {
     min-height: 32px !important;            /* --control-height */
     padding: 8px 14px !important;
     border: 1px solid @border-default !important;
-    border-radius: 8px !important;          /* --radius-default */
+    border-radius: 4px !important;          /* --radius-small */
     background: transparent !important;
     color: @text-body !important;
     font-family: inherit !important;
     font-size: 13px !important;
     font-weight: 500 !important;
-    line-height: 14px !important;
+    line-height: 16px !important;
     text-transform: none !important;
     letter-spacing: normal !important;
     box-shadow: none !important;
@@ -194,7 +194,7 @@ button.TextButton:hover {
     box-sizing: border-box !important;
     background: @surface-default !important;
     border: 1px solid @border-default !important;
-    border-radius: 8px !important;
+    border-radius: 4px !important;
     color: @text-body !important;
     font-family: inherit !important;
     font-size: 13px !important;
@@ -205,7 +205,7 @@ button.TextButton:hover {
 ._DialogInputContainer {
     min-height: 32px !important;
     padding: 8px 11px !important;
-    line-height: 14px !important;
+    line-height: 16px !important;
 }
 
 .DialogTextInputBase:hover,
@@ -540,7 +540,7 @@ div.ModalPosition_TopBar,
 %ContextMenuItem% {
     min-width: 0 !important;
     padding: 6px 9px !important;
-    border-radius: 5px !important;
+    border-radius: 4px !important;
     background: transparent !important;
     color: @text-body !important;
     font-size: 13px !important;

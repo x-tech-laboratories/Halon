@@ -10,7 +10,7 @@
     --halon-surface-secondary: light-dark(#f1f5f9, #060b14);
     --halon-surface-navigation: light-dark(#f1f5f9, #060b14);
     --halon-surface-navigation-hover: light-dark(#e2e8f0, #101b2d);
-    --halon-surface-overlay: light-dark(rgba(15, 23, 42, 0.45), rgba(0, 0, 0, 0.6));
+    --halon-surface-overlay: rgba(15, 23, 42, 0.40);
     --halon-surface-shell: light-dark(#f1f5f9, #16213a);
     --halon-surface-shell-hover: light-dark(#e2e8f0, #1f2c4a);
     --halon-surface-shell-card: light-dark(#ffffff, #2a3a5e);
@@ -151,7 +151,7 @@ h1, h2, h3, h4, h5,
     background: transparent !important;
     background-image: none !important;
     border: 1px solid var(--halon-border-default) !important;
-    border-radius: 8px !important;
+    border-radius: 4px !important;
     color: var(--halon-text-body) !important;
     box-shadow: none !important;
 }

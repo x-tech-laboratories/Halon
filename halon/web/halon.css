@@ -266,7 +266,7 @@ input[type="checkbox"][role="switch"]:disabled { opacity: 0.5; cursor: not-allow
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  height: var(--frame-height);
+  height: var(--top-bar-height);
   padding: var(--space-4) var(--space-6);
   border-bottom: var(--border-width) solid var(--border-default);
   background-color: var(--surface-navigation);
@@ -299,15 +299,15 @@ input[type="checkbox"][role="switch"]:disabled { opacity: 0.5; cursor: not-allow
 #theme { margin-left: auto; }
 
 
-.layout { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: calc(100vh - var(--frame-height)); }
+.layout { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: calc(100vh - var(--top-bar-height)); }
 .sidebar {
   position: sticky;
-  top: var(--frame-height);
+  top: var(--top-bar-height);
   align-self: start;
   display: flex;
   flex-direction: column;
   gap: var(--border-width);
-  height: calc(100vh - var(--frame-height));
+  height: calc(100vh - var(--top-bar-height));
   padding: var(--space-6) var(--space-4) 0;
   border-right: var(--border-width) solid var(--border-default);
   background-color: var(--surface-navigation);
@@ -362,7 +362,7 @@ button.tree-row:hover:not(:disabled) { border-color: transparent; }
 /* The content pane: the one raised surface, flush against the frame. */
 main {
   min-width: 0;
-  min-height: calc(100vh - var(--frame-height));
+  min-height: calc(100vh - var(--top-bar-height));
   margin: 0;
   padding: 28px var(--space-8) 80px;
   background-color: var(--surface-default);
@@ -375,13 +375,13 @@ main.with-side-pane { position: relative; display: grid; grid-template-columns: 
 main.with-side-pane > .main-pane { min-width: 0; padding: 28px var(--space-8) 80px; }
 .side-pane {
   position: sticky;
-  top: var(--frame-height);
+  top: var(--top-bar-height);
   align-self: start;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   min-width: 0;
-  height: calc(100vh - var(--frame-height));
+  height: calc(100vh - var(--top-bar-height));
   padding: var(--space-6);
   overflow-y: auto;
   border-left: var(--border-width) solid var(--border-hover);
@@ -398,7 +398,7 @@ main.with-side-pane > .main-pane { min-width: 0; padding: 28px var(--space-8) 80
 
 /* A contained page keeps the window still: only main, or its panes beside a side pane, scroll. */
 body.contained { height: 100vh; overflow: hidden; }
-body.contained .layout { grid-template-rows: minmax(0, 1fr); height: calc(100vh - var(--frame-height)); min-height: 0; }
+body.contained .layout { grid-template-rows: minmax(0, 1fr); height: calc(100vh - var(--top-bar-height)); min-height: 0; }
 /* A contained sidebar fills its row and scrolls its content flush with its edge, its foot staying at the bottom. */
 body.contained .sidebar { align-self: stretch; height: auto; min-height: 0; padding-right: 0; padding-left: 0; overflow: hidden; }
 body.contained .sidebar > :is(.sidebar-links, .sidebar-content, .sidebar-foot) { padding-right: var(--space-2); padding-left: var(--space-4); }
@@ -424,7 +424,7 @@ body.contained main.with-side-pane { grid-template-rows: minmax(0, 1fr); overflo
 body.contained main.with-side-pane > .main-pane { overflow-y: auto; }
 body.contained .side-pane { position: relative; top: auto; align-self: stretch; height: auto; }
 body.contained .table-wrap.sticky-head thead th, body.contained .table-wrap.sticky-head > .table-tools { top: 0; }
-body.contained.has-status-bar .layout { height: calc(100vh - var(--frame-height) - var(--row-height)); }
+body.contained.has-status-bar .layout { height: calc(100vh - var(--top-bar-height) - var(--row-height)); }
 
 /* The status bar is one frame row along the foot of the window, and the frame above makes room for it. */
 .status-bar {
@@ -443,9 +443,9 @@ body.contained.has-status-bar .layout { height: calc(100vh - var(--frame-height)
   line-height: var(--line-height-ui);
   white-space: nowrap;
 }
-body.has-status-bar .layout { min-height: calc(100vh - var(--frame-height) - var(--row-height)); }
-body.has-status-bar .sidebar { height: calc(100vh - var(--frame-height) - var(--row-height)); }
-body.has-status-bar main { min-height: calc(100vh - var(--frame-height) - var(--row-height)); }
+body.has-status-bar .layout { min-height: calc(100vh - var(--top-bar-height) - var(--row-height)); }
+body.has-status-bar .sidebar { height: calc(100vh - var(--top-bar-height) - var(--row-height)); }
+body.has-status-bar main { min-height: calc(100vh - var(--top-bar-height) - var(--row-height)); }
 
 body.logged-out .topbar > :not(.brand), body.logged-out .sidebar { display: none; }
 body.logged-out .layout { grid-template-columns: minmax(0, 1fr); }
@@ -485,7 +485,7 @@ body.logged-out main { margin-left: var(--space-2); }
 .panel.folded > :not(.panel-head) { display: none; }
 .panel.folds > .panel-head > .panel-tools { margin-left: auto; }
 /* A panel's title stays in view while the rest of the panel scrolls under it. */
-.panel > .panel-head { position: sticky; top: var(--sticky-top, var(--frame-height)); z-index: 2; margin-block: calc(-1 * var(--space-4)); padding-block: var(--space-4); background-color: var(--surface-default); }
+.panel > .panel-head { position: sticky; top: var(--sticky-top, var(--top-bar-height)); z-index: 2; margin-block: calc(-1 * var(--space-4)); padding-block: var(--space-4); background-color: var(--surface-default); }
 /* A panel inside another keeps its title in place so the outer title stays on top. */
 .panel .panel > .panel-head { position: static; }
 /* A compact panel, such as a short list over a board, sits tight around its head and rows, its head scrolling with it. */
@@ -495,7 +495,7 @@ body.logged-out main { margin-left: var(--space-2); }
 .panel:not(.compact, .panel .panel) { --panel-head-height: var(--control-height); }
 .panel:not(.compact, .panel .panel):has(> .panel-head > .panel-tools) { --panel-head-height: calc(var(--control-height) + 2 * var(--space-4)); }
 .panel:has(> .panel-head) .table-wrap.sticky-head thead th,
-.panel:has(> .panel-head) .table-wrap.sticky-head > .table-tools { top: calc(var(--sticky-top, var(--frame-height)) + var(--panel-head-height, 0px)); }
+.panel:has(> .panel-head) .table-wrap.sticky-head > .table-tools { top: calc(var(--sticky-top, var(--top-bar-height)) + var(--panel-head-height, 0px)); }
 /* In a box that scrolls by itself, titles stick flush with that box's top edge instead of under the top bar. */
 body.contained main { --sticky-top: -28px; }
 .side-pane { --sticky-top: calc(-1 * var(--space-6)); }
@@ -1268,7 +1268,7 @@ button.image-picker { height: auto; min-height: 0; padding: 0; font: inherit; }
 /* A settings page lists its sections in an outline beside them that stays in view, or above them in a narrow pane. */
 .settings-page { container-type: inline-size; }
 .settings-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: start; gap: var(--space-8); }
-.settings-outline { position: sticky; top: 0; display: grid; gap: var(--space-5); max-height: calc(100vh - var(--frame-height) - 96px); overflow-y: auto; }
+.settings-outline { position: sticky; top: 0; display: grid; gap: var(--space-5); max-height: calc(100vh - var(--top-bar-height) - 96px); overflow-y: auto; }
 .settings-outline-category { display: grid; }
 .settings-outline-heading { padding: 0 var(--space-4) var(--space-2); color: var(--text-secondary); font-size: var(--text-label); font-weight: 600; letter-spacing: var(--letter-spacing-caps); text-transform: uppercase; }
 .settings-outline-link { padding: var(--space-1) var(--space-4); border-left: 2px solid transparent; border-radius: 0 var(--radius-small) var(--radius-small) 0; color: var(--text-body); font-size: var(--text-control); text-decoration: none; }
@@ -1488,7 +1488,7 @@ select.tree-select selectedcontent .tree-option-path { display: inline; }
 .table-wrap:is(.scroll, .virtual)::-webkit-scrollbar-track:vertical { margin-top: var(--table-header-height); }
 /* A table that scrolls with the page keeps its headings under the top bar. */
 .table-wrap.sticky-head { overflow: visible; }
-.table-wrap.sticky-head thead th { position: sticky; top: var(--frame-height); z-index: 1; }
+.table-wrap.sticky-head thead th { position: sticky; top: var(--top-bar-height); z-index: 1; }
 tbody tr.virtual-spacer:hover > td { background-color: transparent; }
 table { width: 100%; border-collapse: collapse; font-size: var(--text-control); }
 th, td { padding: var(--cell-padding-y) var(--space-5); text-align: left; vertical-align: middle; border-bottom: var(--border-width) solid var(--border-default); }
@@ -1562,7 +1562,7 @@ body.has-status-bar:has(.selection-bar) .toasts { bottom: calc(var(--row-height)
 .pager { display: flex; gap: var(--space-5); align-items: center; justify-content: center; margin-top: var(--space-5); font-size: var(--text-control); }
 /* The Columns and Clear buttons sit over the heading band's right end and stay there while the table scrolls sideways. */
 .table-wrap > .table-tools { position: sticky; top: 0; left: 0; z-index: 2; display: flex; justify-content: flex-end; height: 0; pointer-events: none; }
-.table-wrap.sticky-head > .table-tools { top: var(--frame-height); }
+.table-wrap.sticky-head > .table-tools { top: var(--top-bar-height); }
 .table-tools-inner {
   display: flex;
   flex: none;
@@ -2283,7 +2283,7 @@ body.resizing.vertical { cursor: row-resize; }
   .layout { position: relative; grid-template-columns: minmax(0, 1fr); }
   .sidebar {
     position: fixed;
-    top: var(--frame-height);
+    top: var(--top-bar-height);
     left: 0;
     bottom: 0;
     z-index: var(--layer-menu);
@@ -2294,7 +2294,7 @@ body.resizing.vertical { cursor: row-resize; }
     visibility: hidden;
   }
   body.menu-open .sidebar { transform: none; visibility: visible; box-shadow: var(--shadow-card); }
-  .scrim { top: var(--frame-height); }
+  .scrim { top: var(--top-bar-height); }
   .sidebar > .sidebar-resize, .side-pane > .resize-handle { display: none; }
   body.has-status-bar .sidebar { height: auto; }
   body.contained .sidebar { position: fixed; height: auto; }
@@ -2302,7 +2302,7 @@ body.resizing.vertical { cursor: row-resize; }
   main.with-side-pane { grid-template-columns: minmax(0, 1fr); }
   main.with-side-pane > .main-pane { padding: var(--space-6) var(--space-5) 80px; }
   .side-pane, body.contained .side-pane { position: absolute; inset: 0; z-index: var(--layer-sticky); height: auto; border-left: 0; }
-  .topbar { height: auto; min-height: var(--frame-height); gap: var(--space-4); padding: var(--space-4); flex-wrap: wrap; }
+  .topbar { height: auto; min-height: var(--top-bar-height); gap: var(--space-4); padding: var(--space-4); flex-wrap: wrap; }
   .brand { padding: 0 var(--space-4); }
   #theme { margin-left: auto; }
 }

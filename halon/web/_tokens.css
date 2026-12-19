@@ -27,7 +27,8 @@
     --icon-button-size: 32px;
     --row-height: 28px;
     --cell-padding-y: var(--space-3);
-    --frame-height: 49px;
+    --top-bar-height: 49px;
+    --frame-height: var(--top-bar-height);
     --table-header-height: 34px;
     --icon-size-small: 16px;
     --icon-size-large: 20px;
@@ -69,7 +70,7 @@
     --surface-secondary: @surface-secondary;
     --surface-navigation: var(--surface-secondary);
     --surface-navigation-hover: @surface-navigation-hover;
-    --surface-overlay: rgba(15, 23, 42, 0.4);
+    --surface-overlay: @surface-overlay;
 
     /* Text on surfaces */
     --text-heading: @text-heading;
@@ -131,7 +132,7 @@
         --surface-default: @surface-default;
         --surface-secondary: @surface-secondary;
         --surface-navigation-hover: @surface-navigation-hover;
-        --surface-overlay: rgba(15, 23, 42, 0.4);
+        --surface-overlay: @surface-overlay;
 
         --text-heading: @text-heading;
         --text-body: @text-body;
@@ -177,7 +178,7 @@
     --surface-default: @surface-default;
     --surface-secondary: @surface-secondary;
     --surface-navigation-hover: @surface-navigation-hover;
-    --surface-overlay: rgba(15, 23, 42, 0.4);
+    --surface-overlay: @surface-overlay;
 
     --text-heading: @text-heading;
     --text-body: @text-body;
