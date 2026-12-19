@@ -91,10 +91,10 @@ paths to absolute store paths for you:
 
 ```nix
 {
-  inputs.x-themes.url = "github:x-tech-laboratories/X-Themes";
+  inputs.halon.url = "github:x-tech-laboratories/Halon";
 
   # then, with halon in scope:
-  home.packages = [ x-themes.packages.${pkgs.system}.halon-qt-theme ];
+  home.packages = [ halon.packages.${pkgs.system}.halon-qt-theme ];
 }
 ```
 

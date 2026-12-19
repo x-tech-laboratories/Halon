@@ -1,5 +1,5 @@
 {
-  description = "X-Themes — the X-Tech Laboratories themes: Halon for the desktop and its apps, and White Theme for Joplin";
+  description = "Halon — the X-Tech Laboratories themes: Halon for the desktop and its apps, and White Theme for Joplin";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

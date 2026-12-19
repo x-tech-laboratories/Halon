@@ -639,7 +639,7 @@
       # Halon has no stylesheet for reads the palette instead of transcribing it.
       tokens = nixpkgs.lib.importJSON ./tokens.json;
 
-      # NixOS: `imports = [ x-themes.nixosModules.halon ];  themes.halon.enable = true;`
+      # NixOS: `imports = [ halon.nixosModules.halon ];  themes.halon.enable = true;`
       nixosModules.halon = { config, lib, pkgs, ... }: {
         options.themes.halon.enable = lib.mkEnableOption "the Halon GTK and Cinnamon theme";
         config = lib.mkIf config.themes.halon.enable {
@@ -650,7 +650,7 @@
         };
       };
 
-      # home-manager: `imports = [ x-themes.homeManagerModules.halon ];  themes.halon.enable = true;`
+      # home-manager: `imports = [ halon.homeManagerModules.halon ];  themes.halon.enable = true;`
       # setDefaults additionally selects Halon for GTK, the Cinnamon shell and icons.
       homeManagerModules.halon = { config, lib, pkgs, ... }:
         let cfg = config.themes.halon;

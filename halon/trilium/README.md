@@ -43,7 +43,7 @@ file's raw URL in this repository, pinned to a commit, so the addon and the them
 apart. Bumping the pin is a command in that repository:
 
 ```sh
-node resources/scripts/tamhelper.js bump-halon        # move the pin to X-Themes' current main
+node resources/scripts/tamhelper.js bump-halon        # move the pin to Halon's current main
 node resources/scripts/tamhelper.js bump-halon --check # fail if the pin has fallen behind
 ```
 

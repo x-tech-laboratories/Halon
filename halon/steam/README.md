@@ -63,10 +63,10 @@ directory under `share/halon/steam/`:
 
 ```nix
 {
-  inputs.x-themes.url = "github:x-tech-laboratories/X-Themes";
+  inputs.halon.url = "github:x-tech-laboratories/Halon";
 
   # then, with halon in scope:
-  home.packages = [ x-themes.packages.${pkgs.system}.halon-steam-theme ];
+  home.packages = [ halon.packages.${pkgs.system}.halon-steam-theme ];
 }
 ```
 

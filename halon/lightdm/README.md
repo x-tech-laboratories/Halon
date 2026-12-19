@@ -48,9 +48,9 @@ using a fingerprint reader or a one-time token relabels the field on its own.
 ## Install
 
 ```nix
-# flake.nix inputs: x-themes.url = "github:x-tech-laboratories/X-Themes";
+# flake.nix inputs: halon.url = "github:x-tech-laboratories/Halon";
 services.xserver.displayManager.lightdm.greeters.default.enable = ...;
-environment.systemPackages = [ x-themes.packages.${system}.halon-lightdm-theme ];
+environment.systemPackages = [ halon.packages.${system}.halon-lightdm-theme ];
 ```
 
 The package installs to `share/web-greeter/themes/halon`. web-greeter only scans its own prefix, so

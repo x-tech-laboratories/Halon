@@ -141,7 +141,7 @@ const header = `/* Halon for Trilium — GENERATED FILE, do not edit.
  *
  * Written by scripts/build-trilium.mjs in the Halon repository from
  * gtk/Halon/shared/_tokens-*.css and trilium/_rules.css:
- * https://github.com/x-tech-laboratories/X-Themes
+ * https://github.com/x-tech-laboratories/Halon
  *
  * Paste this into a CSS code note and give the note these labels:
  *
