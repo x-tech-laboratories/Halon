@@ -1041,9 +1041,18 @@ list row {
     padding: 5px 8px;
 }
 
+/* A row of data hovers with the secondary surface, §6.5. */
 list row:hover {
-    background-color: @surface-navigation-hover;
+    background-color: @surface-secondary;
     color: @text-heading;
+}
+
+/* A row you navigate with hovers with the navigation hover. */
+.sidebar list row:hover,
+placessidebar list row:hover,
+stacksidebar list row:hover,
+.navigation-sidebar > row:hover {
+    background-color: @surface-navigation-hover;
 }
 
 /* A row of data is tinted when selected, §6.5. */
@@ -1083,6 +1092,10 @@ treeview.view {
 }
 
 treeview.view:hover {
+    background-color: @surface-secondary;
+}
+
+.sidebar treeview.view:hover {
     background-color: @surface-navigation-hover;
 }
 

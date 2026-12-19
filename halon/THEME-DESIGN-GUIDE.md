@@ -1074,8 +1074,10 @@ the same job — one step off the content surface:
 
 - Item text `--text-body`; hover text `--text-heading`; hover fill `--surface-navigation-hover`,
   the same hover the frame uses.
-- **The colour under the pointer on a menu item or a row is `--surface-navigation-hover` in every
-  port.**
+- **The colour under the pointer is `--surface-navigation-hover` on a menu item or a navigation
+  row, and `--surface-secondary` on a row of data, in every port.** VS Code is the exception: it
+  offers one hover colour for the sidebar and the panels, so its lists take
+  `--surface-navigation-hover`.
 - **A selected item in a navigation sidebar is a raised light card:** `--surface-default` fill,
   `--text-heading` text, `--shadow-item`. Selection there reads as *elevation*,
   because a sidebar item is a place you are, not a row you picked.

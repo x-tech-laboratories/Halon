@@ -406,8 +406,9 @@ QAbstractItemView::item {
     padding: 3px 8px;
 }
 
+/* A row of data hovers with the secondary surface, §6.5. */
 QAbstractItemView::item:hover {
-    background-color: #101b2d;
+    background-color: #060b14;
     color: #f8fafc;
 }
 
@@ -423,6 +424,11 @@ QAbstractItemView::item:selected {
 QSidebar::item,
 KFilePlacesView::item {
     border: 1px solid transparent;
+}
+
+QSidebar::item:hover,
+KFilePlacesView::item:hover {
+    background-color: #101b2d;
 }
 
 QSidebar::item:selected,
