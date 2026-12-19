@@ -26,7 +26,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadTokens as sheetTokens } from "./sheet.mjs";
+import { loadTokens as sheetTokens, loadMetrics, metricDeclarations } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -83,43 +83,18 @@ function scheme(name) {
     return lines.join("\n");
 }
 
-/* §4.1. Metrics do not flip with the scheme, so they are stated once.
+/* §4.1, from the sheet. Metrics do not flip with the scheme, so they are stated once.
  * --icon-button-size is the one token left out: Trilium already uses that name
  * as a per-component local, redefining it a dozen times, so a root declaration
  * would read as a token the port honours and in fact be shadowed everywhere. */
-const METRICS = `    --font-family-interface:
-        "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        Cantarell, "Helvetica Neue", Arial, sans-serif,
-        "Apple Color Emoji", "Segoe UI Emoji";
-
-    --space-1: 2px;
-    --space-2: 4px;
-    --space-3: 6px;
-    --space-4: 8px;
-    --space-5: 12px;
-    --space-6: 16px;
-    --space-7: 24px;
-    --space-8: 32px;
-
-    --control-height: 32px;
-    --control-padding-x: 14px;
-    --row-height: 28px;
-    --border-width: 1px;
-    --focus-ring-width: 3px;
-
-    --radius-small: 4px;
-    --radius-default: 8px;
-
-    --text-label: 11px;
-    --text-caption: 12px;
-    --text-control: 13px;
-    --text-prose: 14px;
-    --text-h3: 15px;
-    --text-h2: 19px;
-    --text-h1: 26px;
-
-    --line-height-body: 1.55;
-    --line-height-ui: 16px;`;
+const METRICS = metricDeclarations(loadMetrics("light", root), [
+    ["font-family-interface"],
+    ["space-1", "space-2", "space-3", "space-4", "space-5", "space-6", "space-7", "space-8"],
+    ["control-height", "control-padding-x", "row-height", "border-width", "focus-ring-width"],
+    ["radius-small", "radius-default"],
+    ["text-label", "text-caption", "text-control", "text-prose", "text-h3", "text-h2", "text-h1"],
+    ["line-height-body", "line-height-ui"],
+]);
 
 const indent = (block) =>
     block
