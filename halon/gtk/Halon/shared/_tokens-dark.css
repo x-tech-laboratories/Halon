@@ -1,4 +1,5 @@
-/* Layer 1 — theme tokens, dark scheme. Same names, different values; nothing else changes. */
+/* GENERATED FILE — do not edit. Layer 1 — theme tokens, dark scheme, built from halon.otheme.json by
+   scripts/build-tokens.mjs. GTK has no var() or light-dark(), so the two schemes are two files. */
 
 /* Surfaces */
 @define-color surface-root             #060b14;
@@ -8,7 +9,7 @@
 @define-color surface-navigation-hover #101b2d;
 @define-color surface-overlay          rgba(0, 0, 0, 0.6);
 
-/* Shell chrome — floats over the wallpaper, so it is navy rather than the frame's near-black */
+/* Shell chrome */
 @define-color surface-shell            #16213a;
 @define-color surface-shell-hover      #1f2c4a;
 @define-color surface-shell-card       #2a3a5e;
@@ -20,7 +21,7 @@
 @define-color text-tertiary            #94a3b8;
 @define-color text-on-navigation       #ffffff;
 
-/* Text on fills — only the inverting one changes, see §3.5 */
+/* Text on fills */
 @define-color text-on-fill             #0b1220;
 @define-color text-on-light            #0f172a;
 
@@ -32,23 +33,21 @@
 /* Interaction */
 @define-color accent                   #60a5fa;
 @define-color focus-ring               rgba(96, 165, 250, 0.28);
-
-/* Defined after @accent: GTK resolves references in source order. */
 @define-color border-focus             @accent;
 
-/* Syntax — code only, per §3.7. Not status: an editor is full of these. */
+/* Syntax */
 @define-color syntax-type              #22d3ee;
 @define-color syntax-string            #4ade80;
 @define-color syntax-number            #fcd34d;
 
-/* Status — on dark ground the warning fill works as its own mark colour */
+/* Status */
 @define-color status-success           #10b981;
 @define-color status-warning           #f59e0b;
 @define-color status-warning-text      #f59e0b;
 @define-color status-danger            #f87171;
 @define-color badge-experimental       #a78bfa;
 
-/* Elevation — same hue, roughly triple the alpha */
+/* Elevation */
 @define-color shadow-base              #0f172a;
 @define-color shadow-item              rgba(15, 23, 42, 0.50);
 @define-color shadow-card              rgba(15, 23, 42, 0.27);

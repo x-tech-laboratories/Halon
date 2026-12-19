@@ -10,8 +10,8 @@ ratios are the same ones the guide specifies — nothing is re-decided here.
 Halon/
   index.theme
   shared/
-    _tokens-light.css     Layer 1 — the only file with literal colours
-    _tokens-dark.css      Layer 1 — same names, different values
+    _tokens-light.css     Layer 1 — generated from halon.otheme.json
+    _tokens-dark.css      Layer 1 — generated, same names
     _components.css       Layer 2 — widget rules, tokens only
     _adwaita-map.css      libadwaita named colours, assigned to tokens
   gtk-3.0/

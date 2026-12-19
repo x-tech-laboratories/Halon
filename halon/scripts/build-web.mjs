@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadTokens as sheetTokens } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -19,15 +20,10 @@ const check = process.argv.includes("--check");
 // ============================================================================
 
 function load_tokens(scheme) {
-  const raw = {};
-  const path = join(root, `gtk/Halon/shared/_tokens-${scheme}.css`);
-  for (const match of readFileSync(path, "utf8").matchAll(/@define-color\s+([\w-]+)\s+([^;]+);/g)) raw[match[1]] = match[2].trim();
-  const resolve = (name, seen = new Set()) => {
-    if (seen.has(name)) throw new Error(`circular token: ${name}`);
-    seen.add(name);
-    const value = raw[name];
-    if (value === undefined) throw new Error(`web/_tokens.css names @${name}, which the ${scheme} GTK tokens do not hold`);
-    return value.startsWith("@") ? resolve(value.slice(1), seen) : value;
+  const { raw, resolve: resolveToken } = sheetTokens(scheme, root);
+  const resolve = (name) => {
+    if (raw[name] === undefined) throw new Error(`web/_tokens.css names @${name}, which the ${scheme} Halon tokens do not hold`);
+    return resolveToken(name);
   };
   return resolve;
 }

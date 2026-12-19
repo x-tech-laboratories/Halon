@@ -13,7 +13,7 @@ web/
 ```
 
 `halon-tokens.css` is written by `scripts/build-web.mjs` from `_tokens.css` and the same
-`gtk/Halon/shared/_tokens-*.css` that drives the other ports. The build also fails if a colour literal appears in
+`halon.otheme.json` token sheet that drives the other ports. The build also fails if a colour literal appears in
 `halon.css` or `site.css`.
 
 ```sh

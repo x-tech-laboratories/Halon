@@ -16,12 +16,9 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadTokens as sheetTokens } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
-const TOKENS = {
-    light: join(root, "gtk/Halon/shared/_tokens-light.css"),
-    dark: join(root, "gtk/Halon/shared/_tokens-dark.css"),
-};
 const DEMO = join(root, "theme-demo.html");
 const GUIDE = join(root, "THEME-DESIGN-GUIDE.md");
 const TILIX = {
@@ -74,19 +71,8 @@ function contrast(fg, bg) {
 
 /* ---------- token loading ---------- */
 
-function loadTokens(path) {
-    const raw = {};
-    for (const m of readFileSync(path, "utf8").matchAll(/@define-color\s+([\w-]+)\s+([^;]+);/g)) {
-        raw[m[1]] = m[2].trim();
-    }
-    const resolve = (name, seen = new Set()) => {
-        if (seen.has(name)) throw new Error(`circular token reference: ${name}`);
-        seen.add(name);
-        const v = raw[name];
-        if (v === undefined) throw new Error(`undefined token: ${name}`);
-        return v.startsWith("@") ? resolve(v.slice(1), seen) : v;
-    };
-    return Object.fromEntries(Object.keys(raw).map((k) => [k, parse(resolve(k))]));
+function loadTokens(scheme) {
+    return Object.fromEntries(Object.entries(sheetTokens(scheme, root).resolved).map(([k, v]) => [k, parse(v)]));
 }
 
 /* ---------- the audited pairs ---------- */
@@ -126,7 +112,7 @@ const PAIRS = [
 /* ---------- run ---------- */
 
 const schemes = Object.fromEntries(
-    Object.entries(TOKENS).map(([name, path]) => [name, loadTokens(path)]),
+    ["light", "dark"].map((name) => [name, loadTokens(name)]),
 );
 
 let failures = 0;

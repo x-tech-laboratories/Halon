@@ -1,6 +1,5 @@
-/* Layer 1 — theme tokens, light scheme. The only place literal colors appear.
-   Mirrors §3.1 of THEME-DESIGN-GUIDE.md exactly; GTK has no var() or light-dark(),
-   so the two schemes are two files rather than one file and a media query. */
+/* GENERATED FILE — do not edit. Layer 1 — theme tokens, light scheme, built from halon.otheme.json by
+   scripts/build-tokens.mjs. GTK has no var() or light-dark(), so the two schemes are two files. */
 
 /* Surfaces */
 @define-color surface-root             #f1f5f9;
@@ -10,7 +9,7 @@
 @define-color surface-navigation-hover #e2e8f0;
 @define-color surface-overlay          rgba(15, 23, 42, 0.45);
 
-/* Shell chrome — the same quiet gray as the frame in this scheme */
+/* Shell chrome */
 @define-color surface-shell            @surface-secondary;
 @define-color surface-shell-hover      #e2e8f0;
 @define-color surface-shell-card       @surface-default;
@@ -22,7 +21,7 @@
 @define-color text-tertiary            #64748b;
 @define-color text-on-navigation       #475569;
 
-/* Text on fills — one token per class of fill, see §3.5 */
+/* Text on fills */
 @define-color text-on-fill             #ffffff;
 @define-color text-on-light            #0f172a;
 
@@ -34,11 +33,9 @@
 /* Interaction */
 @define-color accent                   #2563eb;
 @define-color focus-ring               rgba(37, 99, 235, 0.15);
-
-/* Defined after @accent: GTK resolves references in source order. */
 @define-color border-focus             @accent;
 
-/* Syntax — code only, per §3.7. Not status: an editor is full of these. */
+/* Syntax */
 @define-color syntax-type              #0e7490;
 @define-color syntax-string            #15803d;
 @define-color syntax-number            #a16207;
@@ -50,8 +47,7 @@
 @define-color status-danger            #dc2626;
 @define-color badge-experimental       #7c3aed;
 
-/* Elevation — slate-900 in both schemes, §5; GTK has no opacity multiplier,
-   so the shadows are spelled out rather than derived from @shadow-base */
+/* Elevation */
 @define-color shadow-base              #0f172a;
 @define-color shadow-item              rgba(15, 23, 42, 0.12);
 @define-color shadow-card              rgba(15, 23, 42, 0.08);

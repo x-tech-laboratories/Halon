@@ -1,20 +1,22 @@
 #!/usr/bin/env node
-/* Publishes the GTK token files as JSON, for consumers that are not stylesheets.
+/* Publishes the token sheet as JSON and as the GTK token files, for consumers that are not stylesheets.
  *
- * The tokens are authored as @define-color in gtk/Halon/shared, which only a GTK
+ * The tokens are authored in halon.otheme.json. This script also writes the GTK token
+ * files (gtk/Halon/shared/_tokens-*.css, @define-color) from it, which only a GTK
  * parser reads. A Nix configuration theming a compositor, a bar or a lock screen
  * needs the same colours as data, and the alternative is transcribing hex by hand
  * into a second place that then drifts. Both schemes are resolved and hexified,
  * so every value is #rrggbb or #rrggbbaa with no references left to follow.
  *
  * Usage:
- *   node scripts/build-tokens.mjs             # both schemes -> tokens.json
+ *   node scripts/build-tokens.mjs             # both schemes -> tokens.json, _tokens-*.css
  *   node scripts/build-tokens.mjs --check     # fail if the output is stale
  */
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadTokens, SECTIONS } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -30,42 +32,56 @@ const hexify = (value) => {
     return ("#" + byte(m[1]) + byte(m[2]) + byte(m[3]) + (m[4] === undefined ? "" : byte(m[4] * 255))).toLowerCase();
 };
 
-const loadTokens = (scheme) => {
-    const raw = {};
-    const path = join(root, `gtk/Halon/shared/_tokens-${scheme}.css`);
-    for (const m of readFileSync(path, "utf8").matchAll(/@define-color\s+([\w-]+)\s+([^;]+);/g)) {
-        raw[m[1]] = m[2].trim();
+const loadResolved = (scheme) => {
+    const { names, resolve } = loadTokens(scheme, root);
+    return Object.fromEntries([...names].sort().map((name) => [name, hexify(resolve(name))]));
+};
+
+/* The GTK token files, which GTK reads as @define-color: one per scheme, written from
+ * the sheet in the sheet reader's order (GTK resolves references in source order). */
+const gtkTokenFile = (scheme) => {
+    const { raw } = loadTokens(scheme, root);
+    const lines = [
+        `/* GENERATED FILE — do not edit. Layer 1 — theme tokens, ${scheme} scheme, built from halon.otheme.json by`,
+        `   scripts/build-tokens.mjs. GTK has no var() or light-dark(), so the two schemes are two files. */`,
+    ];
+    for (const [section, rows] of SECTIONS) {
+        lines.push("", `/* ${section} */`);
+        for (const [name] of rows) lines.push(`@define-color ${name.padEnd(24)} ${raw[name]};`);
     }
-    const resolve = (name, seen = new Set()) => {
-        if (seen.has(name)) throw new Error(`circular token: ${name}`);
-        seen.add(name);
-        const v = raw[name];
-        if (v === undefined) throw new Error(`undefined token: @${name}`);
-        return v.startsWith("@") ? resolve(v.slice(1), seen) : v;
-    };
-    return Object.fromEntries(Object.keys(raw).sort().map((name) => [name, hexify(resolve(name))]));
+    return lines.join("\n") + "\n";
 };
 
 const out =
     JSON.stringify(
         {
             _comment: "GENERATED FILE — do not edit. Built from gtk/Halon/shared/_tokens-*.css by scripts/build-tokens.mjs.",
-            light: loadTokens("light"),
-            dark: loadTokens("dark"),
+            light: loadResolved("light"),
+            dark: loadResolved("dark"),
         },
         null,
         4,
     ) + "\n";
 
-const outPath = join(root, "tokens.json");
+const outputs = [
+    [join(root, "tokens.json"), out],
+    [join(root, "gtk/Halon/shared/_tokens-light.css"), gtkTokenFile("light")],
+    [join(root, "gtk/Halon/shared/_tokens-dark.css"), gtkTokenFile("dark")],
+];
 
 if (check) {
-    if (!existsSync(outPath) || readFileSync(outPath, "utf8") !== out) {
-        console.error(`${outPath} is stale — run: node scripts/build-tokens.mjs`);
-        process.exit(1);
+    let stale = false;
+    for (const [path, text] of outputs) {
+        if (!existsSync(path) || readFileSync(path, "utf8") !== text) {
+            console.error(`${path} is stale — run: node scripts/build-tokens.mjs`);
+            stale = true;
+        }
     }
-    console.log("tokens.json is up to date.");
+    if (stale) process.exit(1);
+    console.log("tokens.json and the GTK token files are up to date.");
 } else {
-    writeFileSync(outPath, out);
-    console.log(`Wrote ${outPath}`);
+    for (const [path, text] of outputs) {
+        writeFileSync(path, text);
+        console.log(`Wrote ${path}`);
+    }
 }

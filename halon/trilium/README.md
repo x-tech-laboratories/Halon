@@ -12,7 +12,7 @@ trilium/
 ```
 
 `halon.css` is written by `scripts/build-trilium.mjs` from the same
-`gtk/Halon/shared/_tokens-*.css` that drives the GTK, Cinnamon, VS Code and greeter ports. Edit
+`halon.otheme.json` that drives the GTK, Cinnamon, VS Code and greeter ports. Edit
 `_rules.css` or the tokens, never the generated file.
 
 ```sh

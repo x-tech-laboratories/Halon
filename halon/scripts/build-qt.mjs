@@ -29,6 +29,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GLYPH, svg, boxedSvg, chevronSvg } from "./assets.mjs";
+import { loadTokens as sheetTokens } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -36,18 +37,7 @@ const check = process.argv.includes("--check");
 /* ---------- tokens ---------- */
 
 const loadTokens = (scheme) => {
-    const raw = {};
-    const path = join(root, `gtk/Halon/shared/_tokens-${scheme}.css`);
-    for (const m of readFileSync(path, "utf8").matchAll(/@define-color\s+([\w-]+)\s+([^;]+);/g)) {
-        raw[m[1]] = m[2].trim();
-    }
-    const resolve = (name, seen = new Set()) => {
-        if (seen.has(name)) throw new Error(`circular token: ${name}`);
-        seen.add(name);
-        const v = raw[name];
-        if (v === undefined) throw new Error(`undefined token: @${name}`);
-        return v.startsWith("@") ? resolve(v.slice(1), seen) : v;
-    };
+    const { raw, resolve } = sheetTokens(scheme, root);
     return (name) => resolve(name);
 };
 
