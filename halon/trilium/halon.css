@@ -1011,8 +1011,9 @@ span.fancytree-node:hover {
 }
 
 /* Switches — drawn as the web sheet's segmented switch: two joined buttons
-   reading Off and On at control height, the half that holds the state solid
-   accent with on-fill text and the other a default button. Trilium's
+   reading Off and On at control height. A pressed On is solid accent with
+   on-fill text, a pressed Off is grey (the border-default fill) with heading
+   text, and the unpressed half is a default button. Trilium's
    .switch-button is the control; its two pseudo-elements are the halves, and
    its invisible checkbox is raised over both, so the whole control stays one
    click target that flips the state. Every switch is the same width. */
@@ -1062,13 +1063,20 @@ span.fancytree-node:hover {
 
 /* The half that holds the state is pressed and rises over its neighbour so
    its whole border shows; the other half's border goes to the accent while
-   the control is pointed at. */
-:root .switch-widget .switch-button:not(.on)::before,
+   the control is pointed at. A pressed Off keeps the default border, which is
+   also its fill, so its edge against the unpressed half is that shared line. */
 :root .switch-widget .switch-button.on::after {
     z-index: 1 !important;
     border-color: var(--accent) !important;
     background: var(--accent) !important;
     color: var(--text-on-fill) !important;
+}
+
+:root .switch-widget .switch-button:not(.on)::before {
+    z-index: 1 !important;
+    border-color: var(--border-default) !important;
+    background: var(--border-default) !important;
+    color: var(--text-heading) !important;
 }
 
 :root .switch-widget .switch-button:not(.disabled):hover.on::before,
