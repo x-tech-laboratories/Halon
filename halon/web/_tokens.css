@@ -90,6 +90,9 @@
     --focus-ring: @focus-ring;
     --row-selected: var(--surface-navigation-hover);
 
+    /* The arrow of a closed select: the fold chevron turned down, in the secondary text colour. */
+    --select-arrow: @select-arrow;
+
     /* Data series — the lines of one chart, told apart by lightness as well as hue */
     --series-1: var(--accent);
     --series-2: #7c3aed;
@@ -147,6 +150,9 @@
         /* A picked row rises lighter than the pane, away from the darker hover, so the two never look alike. */
         --row-selected: var(--border-default);
 
+        /* The arrow of a closed select: the fold chevron turned down, in the secondary text colour. */
+        --select-arrow: @select-arrow;
+
         --series-2: #c4b5fd;
         --series-3: #94a3b8;
         --series-4: #5eead4;
@@ -191,6 +197,9 @@
     --accent: @accent;
     --focus-ring: @focus-ring;
     --row-selected: var(--border-default);
+
+    /* The arrow of a closed select: the fold chevron turned down, in the secondary text colour. */
+    --select-arrow: @select-arrow;
 
     --series-2: #c4b5fd;
     --series-3: #94a3b8;
