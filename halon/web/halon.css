@@ -223,14 +223,17 @@ textarea {
 select { padding: 0 var(--space-4); cursor: pointer; }
 select:hover { border-color: var(--border-focus); }
 select:focus { border-color: var(--border-focus); outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 0; }
-/* The browser's own arrow gives way to the fold chevron turned down, at the right edge, with room for it in the padding. */
+/* The browser's own arrow gives way to a chevron turned down, at the right edge, with room for it in the padding. It is
+   drawn with gradients, two soft-edged strokes in the secondary text colour, rather than as an image: a page whose content
+   policy allows no data: images would paint an image arrow as nothing. */
 select:not([multiple], [size], .tree-select) {
+  --select-chevron: transparent calc(50% - var(--border-width)), var(--text-secondary) calc(50% - var(--border-width) / 4), var(--text-secondary) calc(50% + var(--border-width) / 4), transparent calc(50% + var(--border-width));
   appearance: none;
   padding-right: calc(var(--space-4) * 2 + var(--icon-size-small));
-  background-image: var(--select-arrow);
+  background-image: linear-gradient(45deg, var(--select-chevron)), linear-gradient(-45deg, var(--select-chevron));
   background-repeat: no-repeat;
-  background-position: right var(--space-4) center;
-  background-size: var(--icon-size-small);
+  background-position: right calc(var(--space-4) + var(--icon-size-small) / 2) center, right calc(var(--space-4) + var(--icon-size-small) / 4) center;
+  background-size: calc(var(--icon-size-small) / 4) calc(var(--icon-size-small) / 4);
 }
 select option { background-color: var(--surface-default); color: var(--text-body); }
 /* A select whose choice is in effect, such as a grouping that is on, is marked like a pressed toggle. */
@@ -1202,6 +1205,9 @@ button.card-grid-handle {
 .joined.number-unit { display: inline-flex; }
 .joined.number-unit > * { flex: none; }
 .joined.number-unit > .joined-text { justify-content: center; }
+/* A stepper showing its zero word shows no unit, so its + takes the control's right corners. */
+.joined.number-unit.zero-word > .unit { display: none; }
+.joined.number-unit.zero-word > .number-field-inputs > button:last-of-type { border-top-right-radius: var(--radius-small); border-bottom-right-radius: var(--radius-small); }
 .joined > :not(:first-child) { margin-left: calc(-1 * var(--border-width)); }
 .joined > :is(input, select, button, .joined-text), .joined :is(.number-field-inputs, .suggest-wrap) > :is(input, button) { border-radius: 0; }
 .joined > :is(input, select, button, .joined-text):first-child, .joined > :first-child > :is(input, button):first-child { border-top-left-radius: var(--radius-small); border-bottom-left-radius: var(--radius-small); }
@@ -1370,6 +1376,14 @@ label.setting-row { cursor: pointer; }
 .setting-row .number-field-inputs > button { justify-content: center; width: var(--control-height); min-width: var(--control-height); padding: 0; }
 .setting-row .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: none; width: calc(var(--number-chars, 4) * 1ch + 2 * var(--space-4) + 2 * var(--border-width)); min-width: 0; padding-inline: var(--space-4); }
 .setting-row .joined.number-unit > * { flex: none; }
+/* At 0 a stepper with a zero word shows only −, the word and + (X-App marks it .zero-word): its unit box is hidden but
+   keeps its room, and the field reaches over it, so the control is as wide at 0 as at any other number. The first column
+   is the stepper's own width, drawn by ::before in the field's font, since the stepper spans both columns. */
+.setting-row .joined.number-unit.zero-word { display: inline-grid; grid-template-columns: auto auto; }
+.setting-row .joined.number-unit.zero-word::before { content: ""; grid-area: 1 / 1; width: calc(2 * var(--control-height) + var(--number-chars, 4) * 1ch + 2 * var(--space-4)); font-size: var(--text-control); }
+.setting-row .joined.number-unit.zero-word > .number-field-inputs { grid-area: 1 / 1 / 2 / 3; }
+.setting-row .joined.number-unit.zero-word > .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: 1 1 auto; }
+.setting-row .joined.number-unit.zero-word > .unit { display: flex; grid-area: 1 / 2; visibility: hidden; }
 /* A form row puts the control below its label, at the left, and the description under the control. */
 .setting-row.label-above { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
 .setting-row.label-above > .setting-text { display: contents; }
@@ -1380,6 +1394,12 @@ label.setting-row { cursor: pointer; }
 /* A list, such as a table of a food's other units, takes the row's whole width under its name and description. */
 .setting-row.list { grid-template-columns: minmax(0, 1fr); }
 .setting-label, .setting-hint { overflow-wrap: anywhere; }
+/* Only a setting, a .setting-text and one control, is laid out as above. A row with no .setting-text, such as one entry of
+   an app's list editor with its own fields and row actions, or a row with several controls keeps two columns its fields
+   fill, a switch, a button or row actions at the end. */
+.setting-row:where(:not(.list, .label-above)):where(:not(:has(> .setting-text)), :has(> :not(.setting-text) ~ :not(.setting-text))) { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
+.setting-row:where(:not(.list, .label-above)):where(:not(:has(> .setting-text)), :has(> :not(.setting-text) ~ :not(.setting-text))) > * { justify-self: stretch; width: 100%; min-width: 0; max-width: none; }
+.setting-row:where(:not(.list, .label-above)):where(:not(:has(> .setting-text)), :has(> :not(.setting-text) ~ :not(.setting-text))) > :where(input[type="checkbox"], button, .row-actions, .setting-actions) { justify-self: end; width: auto; }
 /* On a phone a setting's control goes under its text, so a long label or a pair of buttons never widens the page. */
 @media (max-width: 700px) {
   .setting-row { grid-template-columns: minmax(0, 1fr); }
