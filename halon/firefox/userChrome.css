@@ -15,6 +15,7 @@
 
 :root {
     /* §4.1 metric tokens, the subset the chrome can use */
+    /* BEGIN generated metrics: scripts/build-firefox.mjs writes this block from halon.otheme.json */
     --halon-control-height: 32px;
     --halon-icon-button-size: 32px;
     --halon-row-height: 28px;
@@ -25,6 +26,7 @@
     --halon-radius-small: 4px;
     --halon-radius-default: 8px;
     --halon-text-control: 13px;
+    /* END generated metrics */
 
     /* §4.2: one control height across the toolbar row */
     --tab-min-height: var(--halon-row-height) !important;

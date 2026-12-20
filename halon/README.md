@@ -34,7 +34,7 @@ nowhere else.
 
 | Target | Where | Notes |
 | --- | --- | --- |
-| GTK 3, GTK 4 / libadwaita | [gtk/](gtk/) | the reference implementation; hand-written |
+| GTK 3, GTK 4 / libadwaita | [gtk/](gtk/) | the reference implementation; hand-written in `gtk/src/`, metrics filled in by the build |
 | Cinnamon shell | [cinnamon/](cinnamon/), [gtk/Halon/cinnamon/](gtk/Halon/cinnamon/) | generated |
 | Qt 5, Qt 6 | [qt/](qt/) | colour scheme plus a Fusion stylesheet; generated |
 | Icons | [icons/](icons/) | a [Colloid](https://github.com/vinceliuice/Colloid-icon-theme) overlay |

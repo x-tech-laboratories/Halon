@@ -1,3 +1,6 @@
+/* GENERATED FILE: do not edit. Built from gtk/src/_gtk4-focus.css by scripts/build-gtk.mjs,
+   which fills each metric @name from halon.otheme.json. */
+
 /* The focus ring's width for GTK 4, §6.2. GTK 4 draws an outline whenever it has a
    width, so the width is held at zero and given only to the widget showing
    keyboard focus. GTK 3 cannot parse :focus-visible, so this file is imported
