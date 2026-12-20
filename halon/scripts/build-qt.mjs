@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Generates the Qt theme from the GTK token files.
+/* Generates the Qt theme from halon.otheme.json.
  *
  * Qt has no variable layer of its own — neither a colour scheme file nor a Qt
  * style sheet can hold a named colour — so the two-layer rule survives the way
@@ -201,7 +201,7 @@ function stylesheet(scheme) {
         selectors.concat(selectors.map((s) => `QWidget ${s}`)).join(",\n");
 
     return `/* GENERATED FILE — do not edit.
- * Halon for Qt, ${scheme} scheme. Built from gtk/Halon/shared/_tokens-${scheme}.css
+ * Halon for Qt, ${scheme} scheme. Built from halon.otheme.json
  * by scripts/build-qt.mjs; edit the mapping there, then rebuild.
  *
  * Geometry is THEME-DESIGN-GUIDE.md §4: one 32px control height, 28px rows, a

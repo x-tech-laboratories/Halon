@@ -57,7 +57,7 @@ const gtkTokenFile = (scheme) => {
 const out =
     JSON.stringify(
         {
-            _comment: "GENERATED FILE — do not edit. Built from gtk/Halon/shared/_tokens-*.css by scripts/build-tokens.mjs.",
+            _comment: "GENERATED FILE — do not edit. Built from halon.otheme.json by scripts/build-tokens.mjs.",
             light: loadResolved("light"),
             dark: loadResolved("dark"),
         },

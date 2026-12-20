@@ -43,7 +43,8 @@ body {
 a { color: var(--accent); text-decoration-color: var(--accent); }
 h1, h2, h3, h4, h5 { color: var(--text-heading); margin: 0; }
 h1 { font-size: var(--text-h1); font-weight: 600; letter-spacing: var(--letter-spacing-display); }
-h2 { font-size: var(--text-h3); font-weight: 600; line-height: var(--line-height-ui); }
+h2 { font-size: var(--text-h2); font-weight: 600; line-height: var(--line-height-ui); }
+h3 { font-size: var(--text-h3); font-weight: 600; line-height: var(--line-height-ui); }
 code, pre { font-family: var(--font-family-monospace); font-size: var(--text-caption); }
 ::selection { background: var(--focus-ring); color: var(--text-heading); }
 :focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 0; }
@@ -222,6 +223,15 @@ textarea {
 select { padding: 0 var(--space-4); cursor: pointer; }
 select:hover { border-color: var(--border-focus); }
 select:focus { border-color: var(--border-focus); outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 0; }
+/* The browser's own arrow gives way to the fold chevron turned down, at the right edge, with room for it in the padding. */
+select:not([multiple], [size], .tree-select) {
+  appearance: none;
+  padding-right: calc(var(--space-4) * 2 + var(--icon-size-small));
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: var(--icon-size-small);
+}
 select option { background-color: var(--surface-default); color: var(--text-body); }
 /* A select whose choice is in effect, such as a grouping that is on, is marked like a pressed toggle. */
 select.active { border-color: var(--accent); color: var(--accent); }

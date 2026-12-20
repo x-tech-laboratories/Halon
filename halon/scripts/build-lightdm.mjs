@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Generates the LightDM web greeter's token layer from the GTK token files.
+/* Generates the LightDM web greeter's token layer from halon.otheme.json.
  *
  * The greeter is the one port that owns its whole stylesheet, so the two-layer
  * rule of THEME-DESIGN-GUIDE.md §2 is enforced by splitting the CSS in two:
@@ -78,15 +78,20 @@ const METRICS = metricDeclarations(loadMetrics("light", root), [
     ["radius-small", "radius-default"],
     ["text-label", "text-caption", "text-control", "text-prose", "text-h3", "text-h2", "text-h1"],
     ["line-height-ui"],
+    ["duration-fast", "duration-slow"],
 ]);
 
+/* The design guide states this value; the sheet has no role for it. */
+const LETTER_SPACING_DISPLAY = "-.01em";
+
 const tokensCss = () => `/* GENERATED FILE — do not edit. Layer 1 for the LightDM greeter, written by
- * scripts/build-lightdm.mjs from gtk/Halon/shared/_tokens-*.css. Every colour
+ * scripts/build-lightdm.mjs from halon.otheme.json. Every colour
  * in this port lives here; lightdm/style.css may only reference these names.
  */
 
 :root {
 ${METRICS}
+    --letter-spacing-display: ${LETTER_SPACING_DISPLAY};
 
 ${scheme("light")}
 }
