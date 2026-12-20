@@ -83,4 +83,4 @@ every package and checks that Halon's generated files still match its tokens.
 
 ## Licence
 
-GPL-3.0. See [LICENSE](LICENSE), and the LICENSE file in each theme's folder.
+GPL-3.0-or-later. See [LICENSE](LICENSE), and the LICENSE file in each theme's folder.
