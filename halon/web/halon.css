@@ -105,6 +105,8 @@ button, .button {
   transition: border-color var(--duration-fast), color var(--duration-fast), opacity var(--duration-fast);
 }
 button:hover:not(:disabled), .button:hover { border-color: var(--accent); }
+/* A disabled control is the whole control at half opacity, so its text, icon, border and fill fade together (§6.1). */
+:is(button, input, select, textarea):disabled, .button[aria-disabled="true"] { opacity: 0.5; }
 button:disabled { cursor: default; }
 .button[aria-disabled="true"] { cursor: default; pointer-events: none; }
 
@@ -196,6 +198,7 @@ input:not([type="checkbox"]):not([type="radio"]):focus, textarea:focus {
 }
 input::placeholder, textarea::placeholder { color: var(--text-tertiary); opacity: 1; }
 input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+:is(input[type="checkbox"], input[type="radio"], select):disabled { cursor: default; }
 input[type="search"]::-webkit-search-cancel-button { appearance: none; }
 input.filter { min-width: 220px; }
 /* A search box is a form with its field and submit button side by side, filling the room it is given. */
@@ -226,6 +229,9 @@ select.active { border-color: var(--accent); color: var(--accent); }
 .field { display: inline-flex; flex-direction: column; gap: var(--space-2); }
 .field-label { color: var(--text-secondary); font-size: var(--text-label); font-weight: 600; line-height: var(--line-height-ui); letter-spacing: var(--letter-spacing-caps); text-transform: uppercase; }
 .check { display: inline-flex; align-items: center; gap: var(--space-3); font-size: var(--text-control); }
+/* A disabled checkbox fades with its words, and only once. */
+.check:has(> input:disabled) { opacity: 0.5; }
+.check > input:disabled { opacity: 1; }
 
 /* A seek or volume slider is a thin track filled with the accent up to a ringed knob. */
 input[type="range"].seek {
@@ -239,7 +245,7 @@ input[type="range"].seek {
 }
 input[type="range"].seek:focus { outline: none; }
 input[type="range"].seek:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--space-1); }
-input[type="range"].seek:disabled { opacity: 0.5; cursor: not-allowed; }
+input[type="range"].seek:disabled { cursor: not-allowed; }
 input[type="range"].seek::-moz-range-track { height: 6px; border-radius: 3px; background-color: var(--border-default); }
 input[type="range"].seek::-moz-range-progress { height: 6px; border-radius: 3px; background-color: var(--accent); }
 input[type="range"].seek::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid var(--accent); border-radius: 50%; background-color: var(--surface-default); box-shadow: var(--shadow-item); }
@@ -255,7 +261,7 @@ input[type="range"].seek::-webkit-slider-thumb { width: 12px; height: 12px; marg
 
 /* A switch is the plain 16px checkbox, so a settings row reads the same whichever control it holds. */
 input[type="checkbox"][role="switch"] { flex: none; cursor: pointer; }
-input[type="checkbox"][role="switch"]:disabled { opacity: 0.5; cursor: not-allowed; }
+input[type="checkbox"][role="switch"]:disabled { cursor: not-allowed; }
 
 /* ── The frame (§6.4): top bar and sidebar are one recessed surface with hairline edges ── */
 
@@ -1894,6 +1900,8 @@ td.tree-cell > :not(.tree-toggle, .tree-spacer) { display: inline-flex; align-it
 button.menu-trigger-text { display: inline-flex; align-items: center; gap: var(--space-2); }
 button.menu-trigger-text > .caret { color: var(--text-secondary); font-size: var(--text-caption); }
 .menu-item[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+/* A disabled item's checkbox fades with the item, not a second time. */
+.menu-item:is(:disabled, [aria-disabled="true"]) :disabled { opacity: 1; }
 .menu-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .menu-hint { flex: none; color: var(--text-tertiary); font-size: var(--text-label); }
 .menu-separator { height: var(--border-width); margin: var(--space-1) var(--space-2); background-color: var(--border-default); }
@@ -1935,6 +1943,7 @@ button.menu-trigger { flex: none; background-color: var(--surface-default); colo
 .following-output { height: 320px; max-height: none; overflow: auto; }
 .follow-toggle { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-secondary); font-size: var(--text-control); cursor: pointer; }
 .follow-toggle:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+.follow-toggle input:disabled { opacity: 1; }
 
 /* ── Diffs, file trees and transcripts ────────────────────────────────────── */
 
