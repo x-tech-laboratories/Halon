@@ -175,6 +175,7 @@ const CHROME_METRICS = [
     ["space-5", "space-5"],
     ["radius-small", "radius-small"],
     ["radius-default", "radius-default"],
+    ["focus-ring-width", "focus-ring-width"],
     ["text-control", "text-control"],
     ["font-family-interface", "font-family-interface"],
 ];
