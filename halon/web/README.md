@@ -77,6 +77,14 @@ inside it. A `.board-card-title` with nothing after it, or only an empty `.board
 `tone-edge-good` as an edge on its left in that tone, and a `.check` switch in a `.toolbar` is as tall as the controls
 beside it.
 
+A settings row (`.setting-row`) puts its control at the row's right edge, as wide as its own content; a field of free
+text keeps 20rem. `label-above` puts the control below its label and the description (`.setting-hint`) under it, as in
+a form. A row's description shows two lines at most, cut with an ellipsis. A stepper in a row has square − and + and a
+number field `--number-chars` characters wide, set by X-App from the number's range; the unit box joined after it is as
+wide as its word. A `button.off-on` with `role="switch"` and two `span` halves is the Off/On switch, 88px. A
+`.form-section-card` draws one line between every two neighbouring sections inside it, whatever kind each is, so a row
+inside one draws no line of its own.
+
 A `.card-grid` holds X-Libs' `CardGrid`: each `.card-grid-item` is a card the reader moves by its `.card-grid-handle` and
 resizes from its corner, with react-grid-layout's placeholder drawn as a dashed accent outline; `.is-phone` lists the
 cards in a column.
