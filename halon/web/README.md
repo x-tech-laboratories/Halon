@@ -81,7 +81,11 @@ A settings row (`.setting-row`) puts its control at the row's right edge, as wid
 text keeps 20rem. `label-above` puts the control below its label and the description (`.setting-hint`) under it, as in
 a form. A row's description shows two lines at most, cut with an ellipsis. A stepper in a row has square − and + and a
 number field `--number-chars` characters wide, set by X-App from the number's range; the unit box joined after it is as
-wide as its word. A `button.off-on` with `role="switch"` and two `span` halves is the Off/On switch, 88px. A
+wide as its word; at 0 a stepper X-App marks `.zero-word` shows its zero word with the unit box hidden, as wide as at any
+other number. Only a row of a `.setting-text` and one control is laid out so: a row with no `.setting-text`, such as an
+entry of an app's list editor, or with several controls keeps two columns its fields fill, a switch, a button or row
+actions at the end. A closed select draws its chevron with gradients, so a page that allows no `data:` images still
+shows it. A `button.off-on` with `role="switch"` and two `span` halves is the Off/On switch, 88px. A
 `.form-section-card` draws one line between every two neighbouring sections inside it, whatever kind each is, so a row
 inside one draws no line of its own.
 
