@@ -7,14 +7,19 @@ ratios are the same ones the guide specifies — nothing is re-decided here.
 ## Layout
 
 ```
+src/                      the sources of the three generated layers below
+  _components.css
+  _gtk3-metrics.css
+  _gtk4-focus.css
 Halon/
   index.theme
   shared/
     _tokens-light.css     Layer 1 — generated from halon.otheme.json
     _tokens-dark.css      Layer 1 — generated, same names
-    _components.css       Layer 2 — widget rules, tokens only
+    _components.css       Layer 2 — widget rules, tokens only; generated from src/
     _adwaita-map.css      libadwaita named colours, assigned to tokens
-    _gtk4-focus.css       the focus ring's width, GTK 4 only
+    _gtk3-metrics.css     GTK 3 style properties and focus ring; generated from src/
+    _gtk4-focus.css       the focus ring's width, GTK 4 only; generated from src/
   gtk-3.0/
     gtk.css               tokens-light + components
     gtk-dark.css          tokens-dark  + components
@@ -25,6 +30,14 @@ Halon/
 
 The guide's two-layer rule survives the port intact: a scheme is one import line, and
 `_components.css` is byte-identical between light and dark.
+
+GTK 3 CSS has no variables for lengths, so sizes cannot be looked up while the theme runs. The
+files in `src/` write each metric as an `@name` from `halon.otheme.json` (`@radius-small`,
+`@border-width`, `@text-control`), and `scripts/build-gtk.mjs` writes them to `Halon/shared/` with
+the values filled in. Edit `src/`, then run `node scripts/build-gtk.mjs`; `--check` fails when the
+installed files are stale. Colour `@names` stay as they are, since GTK resolves them from the token
+files. Sizes that are particular to one widget (scrollbar, progress bar, switch and slider handles,
+shadow offsets, paddings) stay numbers.
 
 ## How this differs from the CSS version
 

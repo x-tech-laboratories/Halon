@@ -168,7 +168,7 @@ stage {
     spacing: 9px;
     border-radius: @radius-small;
     color: @text-body;
-    transition-duration: 100ms;
+    transition-duration: @duration-fast;
 }
 
 .popup-menu-item:hover,

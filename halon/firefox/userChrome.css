@@ -15,6 +15,7 @@
 
 :root {
     /* §4.1 metric tokens, the subset the chrome can use */
+    /* BEGIN generated metrics: scripts/build-firefox.mjs writes this block from halon.otheme.json */
     --halon-control-height: 32px;
     --halon-icon-button-size: 32px;
     --halon-row-height: 28px;
@@ -24,7 +25,10 @@
     --halon-space-5: 12px;
     --halon-radius-small: 4px;
     --halon-radius-default: 8px;
+    --halon-focus-ring-width: 3px;
     --halon-text-control: 13px;
+    --halon-font-family-interface: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Cantarell, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    /* END generated metrics */
 
     /* §4.2: one control height across the toolbar row */
     --tab-min-height: var(--halon-row-height) !important;
@@ -37,11 +41,10 @@
     --panel-border-radius: var(--halon-radius-default) !important;
 
     /* §4.1: a 3px focus ring, the same width everywhere */
-    --focus-outline-width: 3px;
+    --focus-outline-width: var(--halon-focus-ring-width);
 
     /* §4.5: Noto Sans, then the native stack */
-    font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto,
-        Cantarell, "Helvetica Neue", Arial, sans-serif !important;
+    font-family: var(--halon-font-family-interface) !important;
 }
 
 /* §4.3: the tab bar and the navigation toolbar are both frame members at 34px.

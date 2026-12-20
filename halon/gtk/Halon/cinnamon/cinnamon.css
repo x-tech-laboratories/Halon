@@ -1909,7 +1909,7 @@ stage {
     spacing: 9px;
     border-radius: 4px;
     color: #1a1a2e;
-    transition-duration: 100ms;
+    transition-duration: 120ms;
 }
 
 .popup-menu-item:hover,

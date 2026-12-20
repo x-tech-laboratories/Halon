@@ -18,17 +18,20 @@
  *
  * Geometry lives in firefox/userChrome.css, which is a source file rather than a
  * generated one: it names no colours, only §4 metrics and the LWT variables
- * Firefox populates from the manifest below.
+ * Firefox populates from the manifest below. Its metric values are the one part
+ * written here: the block between its BEGIN and END generated metrics comments is
+ * filled from the sheet's metrics, so no size is typed by hand.
  *
  * Usage:
- *   node scripts/build-firefox.mjs             # -> firefox/manifest.json, firefox/icon.svg
+ *   node scripts/build-firefox.mjs             # -> firefox/manifest.json, firefox/icon.svg,
+ *                                              #    the metrics block of firefox/userChrome.css
  *   node scripts/build-firefox.mjs --check     # fail if the output is stale
  */
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadTokens as sheetTokens } from "./sheet.mjs";
+import { loadTokens as sheetTokens, loadMetrics } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -158,11 +161,41 @@ const manifest = () => ({
     dark_theme: variant("dark"),
 });
 
+/* ---------- userChrome.css metrics ---------- */
+
+/* The chrome's --halon-* name for each sheet metric it uses. The frame is the
+   window's title bar in the sheet (metrics.title-bar.height). */
+const CHROME_METRICS = [
+    ["control-height", "control-height"],
+    ["icon-button-size", "icon-button-size"],
+    ["row-height", "row-height"],
+    ["frame-height", "title-bar-height"],
+    ["space-2", "space-2"],
+    ["space-4", "space-4"],
+    ["space-5", "space-5"],
+    ["radius-small", "radius-small"],
+    ["radius-default", "radius-default"],
+    ["focus-ring-width", "focus-ring-width"],
+    ["text-control", "text-control"],
+    ["font-family-interface", "font-family-interface"],
+];
+
+const BLOCK = /(\/\* BEGIN generated metrics[^\n]*\*\/\n)[\s\S]*?(\n[ \t]*\/\* END generated metrics \*\/)/;
+
+function userChrome() {
+    const source = readFileSync(join(root, "firefox/userChrome.css"), "utf8");
+    if (!BLOCK.test(source)) throw new Error("firefox/userChrome.css has no BEGIN/END generated metrics block");
+    const metrics = loadMetrics("light", root);
+    const lines = CHROME_METRICS.map(([name, metric]) => `    --halon-${name}: ${metrics.resolve(metric)};`);
+    return source.replace(BLOCK, (whole, begin, end) => begin + lines.join("\n") + end);
+}
+
 /* ---------- write or check ---------- */
 
 const outputs = [
     ["firefox/manifest.json", JSON.stringify(manifest(), null, 4) + "\n"],
     ["firefox/icon.svg", icon()],
+    ["firefox/userChrome.css", userChrome()],
 ];
 
 let stale = false;

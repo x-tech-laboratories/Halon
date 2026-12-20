@@ -96,8 +96,10 @@ wearing the colors, so the metrics live in `userChrome.css` — 34px frame, 28px
 control height for the address bar, and the radius ladder. It names **no colors at all**; the only
 color references in it are Firefox's own LWT variables, which the manifest above populates.
 
-It is a source file rather than a generated one for that reason: there is no Layer 1 in it to
-substitute.
+It is a source file rather than a generated one for that reason, apart from its metric values:
+`scripts/build-firefox.mjs` writes the `--halon-*` declarations between the `BEGIN generated metrics`
+and `END generated metrics` comments from `halon.otheme.json`, and `--check` fails when they are
+stale. Edit the rest of the file by hand; change a size in the sheet.
 
 ```sh
 # find the profile directory in about:support → Profile Directory

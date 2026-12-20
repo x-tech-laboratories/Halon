@@ -1,3 +1,6 @@
+/* GENERATED FILE: do not edit. Built from gtk/src/_components.css by scripts/build-gtk.mjs,
+   which fills each metric @name from halon.otheme.json. */
+
 /* Layer 2 — component rules. No literal colors below this line, per §2 of the design guide.
    Loaded by both gtk.css and gtk-dark.css; the scheme is decided entirely by which token
    file was imported before this one. */

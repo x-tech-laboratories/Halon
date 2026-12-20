@@ -11,7 +11,15 @@
  *
  * Inputs:  gtk/Halon/shared/base/*.orig.css   (extracted via gresource from
  *          the exact GTK builds in use; re-extract when GTK updates)
+ *          gtk/src/*.css                       (Halon's own layers, with metric @names)
  * Outputs: gtk/Halon/shared/base/<name>.css   (neutralized)
+ *          gtk/Halon/shared/<name>.css         (the layers, metrics filled in)
+ *
+ * GTK 3 CSS has no variables for lengths, so a size cannot be looked up while the
+ * theme runs. Halon's own layers keep each metric as an @name instead (@radius-small,
+ * @border-width, @text-control), and this fills it with the sheet's value, as the
+ * Cinnamon build does. Colour @names are left alone: GTK resolves those itself from
+ * the token files.
  *
  * Usage:
  *   node scripts/build-gtk.mjs           # write the neutral bases
@@ -22,10 +30,12 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { glyphSvg } from "./assets.mjs";
-import { loadTokens as sheetTokens } from "./sheet.mjs";
+import { loadTokens as sheetTokens, loadMetrics } from "./sheet.mjs";
 
 const root = process.env.HALON_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 const baseDir = join(root, "gtk/Halon/shared/base");
+const srcDir = join(root, "gtk/src");
+const sharedDir = join(root, "gtk/Halon/shared");
 const check = process.argv.includes("--check");
 
 /* Properties that are pure paint: dropped wholesale. The lookbehind excludes
@@ -69,7 +79,7 @@ function neutralize(css) {
        missing file is a warning on every launch. */
     css = css.replace(/(?<![-\w.#&])[-a-z]+\s*:\s*[^;}]*url\("?assets\/[^;}]*;?/g, "");
 
-    /* The focus ring's width and offset are Halon's (_gtk3-metrics.css,
+    /* The focus ring's width and offset are Halon's (gtk/src/_gtk3-metrics.css,
        _gtk4-focus.css), so the base's longhands for them go. */
     css = css.replace(/(?<![-\w.#&])outline-(?:width|offset)\s*:\s*[^;}]*;?/g, "");
 
@@ -131,7 +141,37 @@ radio:indeterminate { -gtk-icon-source: url("icons/dash-${scheme}.svg"); }
     console.log("Wrote indicator glyphs for both schemes");
 }
 
+/* Halon's own layers: each metric @name filled with the sheet's value. Metrics
+ * are the same in both schemes, and these files serve both. */
+const METRICS = loadMetrics("light", root);
+
+const LAYER_HEADER = (name) => `/* GENERATED FILE: do not edit. Built from gtk/src/${name} by scripts/build-gtk.mjs,
+   which fills each metric @name from halon.otheme.json. */
+
+`;
+
+function fillMetrics(css) {
+    return css.replace(/@([a-z][\w-]*)/g, (whole, name) =>
+        METRICS.raw[name] === undefined ? whole : METRICS.resolve(name));
+}
+
 let problems = 0;
+for (const name of readdirSync(srcDir).filter((f) => f.endsWith(".css")).sort()) {
+    const outPath = join(sharedDir, name);
+    const out = LAYER_HEADER(name) + fillMetrics(readFileSync(join(srcDir, name), "utf8"));
+    if (check) {
+        if (!existsSync(outPath) || readFileSync(outPath, "utf8") !== out) {
+            console.error(`${name} is stale, run: node scripts/build-gtk.mjs`);
+            problems++;
+        } else {
+            console.log(`${name}: up to date`);
+        }
+    } else {
+        writeFileSync(outPath, out);
+        console.log(`Wrote ${outPath}`);
+    }
+}
+
 for (const orig of readdirSync(baseDir).filter((f) => f.endsWith(".orig.css"))) {
     const outName = orig.replace(".orig.css", ".css");
     const outPath = join(baseDir, outName);

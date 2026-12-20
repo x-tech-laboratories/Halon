@@ -1,3 +1,6 @@
+/* GENERATED FILE: do not edit. Built from gtk/src/_gtk3-metrics.css by scripts/build-gtk.mjs,
+   which fills each metric @name from halon.otheme.json. */
+
 /* GTK 3 style properties — spacing that CSS box properties cannot reach.
    GTK 4 removed the -Gtk* style-property system entirely and warns on every
    one of these, so this file is imported only by the gtk-3.0 entry points. */
