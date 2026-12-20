@@ -80,8 +80,8 @@ way the web sheet draws an X-App.
   fill never changes. Check boxes and radios keep `border-control`, since a toggle's boundary is
   the whole control.
 - **Selects (§6.3)** are drawn as fields. The open option list stays an ordinary readable panel.
-- **Switches** are the web sheet's segmented switch: two joined buttons reading Off and On, the half
-  that holds the state solid accent. Trilium's switch markup is kept; the two halves are its
+- **Switches** are the web sheet's segmented switch: two joined buttons reading Off and On, a pressed
+  On solid accent and a pressed Off grey (`border-default`) with heading text. Trilium's switch markup is kept; the two halves are its
   pseudo-elements and its hidden checkbox still covers the whole control. The words are fixed in
   the style sheet, so they read Off and On whatever language Trilium is set to.
 - **Badges (§6.7)** take the status tokens, with the two informational ones on `text-secondary` and
