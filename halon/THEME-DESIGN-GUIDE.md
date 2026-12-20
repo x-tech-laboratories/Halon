@@ -957,6 +957,24 @@ striping anything.
 the Default button with its hover colour held, which §6.8 already allows for locked-on controls; a
 joined switch shows its pressed member with the solid fill instead.
 
+**Which control for a choice.**
+
+- A **checkbox** is for selection: several choices from a set, rows in a list or a table, a task's done box.
+- An **Off/On switch** turns something on or off in a settings row or a form: two equal halves, "Off" on the left and
+  "On" on the right, one control for the keyboard and assistive technology. A pressed On is the solid accent with
+  `--text-on-fill`; a pressed Off is filled `--border-default` with `--text-heading`; the other half is a Default
+  button. There is no pill switch.
+- A **toggle button** (`aria-pressed`) is a state of the view in a toolbar.
+- A **segmented button** chooses one of a fixed, short set of named alternatives, such as a view switcher or a density;
+  its pressed member takes the solid accent fill. In a settings row or a form, two or three options are a segmented
+  button and four or more are a select.
+- A **navigation element** takes you to a place: sidebar pages, tree rows, document tabs. Hover is
+  `--surface-navigation-hover`; the chosen one is raised, `--surface-default` with `--shadow-item`. It never takes the
+  solid accent fill, so it is never drawn as a segmented button.
+
+**Why the switch's pressed Off is `--border-default`.** `--surface-navigation-hover` was tried first: in the dark scheme
+it is darker than the unpressed half and reads as not pressed.
+
 **Why flat buttons grow a border rather than a background.** Reserving hover for a border keeps §6.1's
 original hazard closed: a background-swap hover on a control with an independently coloured icon can
 paint the background the same colour as the glyph and the icon vanishes. A border cannot do that, and

@@ -269,7 +269,18 @@ input[type="range"].seek::-webkit-slider-thumb { width: 12px; height: 12px; marg
 
 /* A segmented switch takes the joined-button shape it shares with the tab strip, under Headings. */
 
-/* A switch is the plain 16px checkbox, so a settings row reads the same whichever control it holds. */
+/* An on/off value is the Off/On switch: one button with role="switch" holding two equal halves, Off on the left and On
+   on the right, 88px in all. A pressed On is the solid accent; a pressed Off is filled border-default with heading text;
+   the other half is a default button, and takes the accent border while pointed at, since a click presses it. It is not
+   a .segmented strip, so the strip's chosen style stays for choices among named alternatives. */
+button.off-on { flex: none; gap: 0; width: 88px; padding: 0; border: 0; background: none; }
+button.off-on > span { position: relative; display: inline-flex; flex: 1 1 0; align-items: center; justify-content: center; height: 100%; border: var(--border-width) solid var(--border-default); background-color: var(--surface-default); color: var(--text-body); transition: border-color var(--duration-fast), color var(--duration-fast), background-color var(--duration-fast); }
+button.off-on > span:first-child { border-top-left-radius: var(--radius-small); border-bottom-left-radius: var(--radius-small); }
+button.off-on > span:last-child { margin-left: calc(-1 * var(--border-width)); border-top-right-radius: var(--radius-small); border-bottom-right-radius: var(--radius-small); }
+button.off-on[aria-checked="false"] > span:first-child { background-color: var(--border-default); color: var(--text-heading); }
+button.off-on[aria-checked="true"] > span:last-child { z-index: 1; border-color: var(--accent); background-color: var(--accent); color: var(--text-on-fill); }
+button.off-on[aria-checked="false"]:hover:not(:disabled) > span:last-child, button.off-on[aria-checked="true"]:hover:not(:disabled) > span:first-child { z-index: 1; border-color: var(--accent); }
+/* The switch as a checkbox with role="switch", as X-App drew it before the Off/On switch, stays a plain checkbox. */
 input[type="checkbox"][role="switch"] { flex: none; cursor: pointer; }
 input[type="checkbox"][role="switch"]:disabled { cursor: not-allowed; }
 
@@ -1191,7 +1202,6 @@ button.card-grid-handle {
 .joined.number-unit { display: inline-flex; }
 .joined.number-unit > * { flex: none; }
 .joined.number-unit > .joined-text { justify-content: center; }
-.setting-row .joined.number-unit > * { flex: 1 1 0; }
 .joined > :not(:first-child) { margin-left: calc(-1 * var(--border-width)); }
 .joined > :is(input, select, button, .joined-text), .joined :is(.number-field-inputs, .suggest-wrap) > :is(input, button) { border-radius: 0; }
 .joined > :is(input, select, button, .joined-text):first-child, .joined > :first-child > :is(input, button):first-child { border-top-left-radius: var(--radius-small); border-bottom-left-radius: var(--radius-small); }
@@ -1232,6 +1242,12 @@ tbody tr[draggable="true"]:has(> td > .row-grip) > td:first-child::after { conte
 .form-sections { display: grid; gap: var(--space-7); max-width: 48rem; }
 /* In a dialog the sections take its whole width, which already keeps them readable. */
 .dialog-body .form-sections { max-width: none; }
+/* The card draws one line between every two neighbouring sections inside it, whatever each is: a row, a block of
+   examples, a note, a table or a group of rows. A row wrapped in a display: contents fieldset, as X-App wraps a row that
+   another setting turns on, takes the line itself. A section that is not a row gets a row's room on the side of a line. */
+.form-section-card > :not([hidden]) ~ :not([hidden]):not(fieldset), .form-section-card > :not([hidden]) ~ fieldset > :first-child { border-top: var(--border-width) solid var(--border-default); }
+.form-section-card > :not([hidden]) ~ :not([hidden], fieldset, .setting-row) { padding-top: var(--space-4); }
+.form-section-card > :not([hidden], fieldset, .setting-row):has(~ :not([hidden])) { padding-bottom: var(--space-4); }
 /* A section inside another's card, such as a settings group in a settings section, joins that card rather than making its own. */
 .form-section-card .form-section-card { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .setting-row > textarea { width: 100%; }
@@ -1322,40 +1338,54 @@ button.image-picker { height: auto; min-height: 0; padding: 0; font: inherit; }
   letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;
 }
-/* One row of a form or of settings: its name and description at the left, its control in a column at the right that
-   every control fills, rows parted by a line. A switch, a button or row actions keep their size at the column's end. */
+/* One row of settings: its name and description at the left, its control at the right edge of the row, as wide as its
+   own content. A field of free text, which has no content width, keeps 20rem. Outside a card, rows are parted by a line;
+   inside one, the card draws the lines between its sections (see .form-section-card). */
 .setting-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3) var(--space-6);
   padding: var(--space-4) 0;
-  border-bottom: var(--border-width) solid var(--border-default);
 }
-.setting-row:last-child { border-bottom: none; }
+.setting-row:not(:last-child) { border-bottom: var(--border-width) solid var(--border-default); }
+.form-section-card .setting-row { border-bottom: none; }
 label.setting-row { cursor: pointer; }
 .setting-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .setting-label { color: var(--text-heading); font-size: var(--text-control); font-weight: 500; }
 .setting-hint { margin: 0; color: var(--text-tertiary); font-size: var(--text-caption); }
 .setting-text .path { font-family: var(--font-family-monospace); }
-.setting-row > :not(.setting-text) { width: 100%; min-width: 0; max-width: none; }
-.setting-row > :is(input[type="checkbox"], button, .row-actions, .setting-actions) { justify-self: end; width: auto; }
+.setting-row > :where(:not(.setting-text)) { justify-self: end; width: 20rem; min-width: 0; max-width: 100%; }
+.setting-row > :where(input[type="checkbox"], button, select, .segmented, .number-field-inputs, .joined.number-unit, .row-actions, .setting-actions) { width: auto; }
 /* A setting's buttons side by side, such as Export and Import, at full weight unlike a list row's actions. */
 .setting-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2); }
 /* The image picker's tile keeps its size at the column's end too. */
 .setting-row > .image-picker, .setting-row > button.image-picker { justify-self: end; width: 112px; }
 .setting-row > .row-actions { flex-wrap: nowrap; }
-.setting-row > .segmented { display: flex; }
-.setting-row > .segmented > button { flex: 1 1 0; min-width: 0; justify-content: center; }
-.setting-row .number-field-inputs { display: flex; }
-.setting-row .number-field-inputs > input { flex: 1 1 auto; width: 0; min-width: 2.5em; }
+/* A segmented button's members are each as wide as their own label. */
+.setting-row > .segmented > button { justify-content: center; }
+/* A stepper: square − and + at the control's height, the number as wide as the longest number it can hold, which X-App
+   gives as --number-chars, and the unit as wide as its word. */
+.setting-row .number-field-inputs { display: inline-flex; flex: none; }
+.setting-row .number-field-inputs > button { justify-content: center; width: var(--control-height); min-width: var(--control-height); padding: 0; }
+.setting-row .number-field-inputs > input:not([type="checkbox"]):not([type="radio"]) { flex: none; width: calc(var(--number-chars, 4) * 1ch + 2 * var(--space-4) + 2 * var(--border-width)); min-width: 0; padding-inline: var(--space-4); }
+.setting-row .joined.number-unit > * { flex: none; }
+/* A form row puts the control below its label, at the left, and the description under the control. */
+.setting-row.label-above { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+.setting-row.label-above > .setting-text { display: contents; }
+.setting-row.label-above > :not(.setting-text) { order: 1; justify-self: start; }
+.setting-row.label-above .setting-hint { order: 2; }
+/* A row's description shows two lines at most, cut with an ellipsis; X-App puts its whole text in the title. */
+.setting-row > .setting-text > .setting-hint { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 /* A list, such as a table of a food's other units, takes the row's whole width under its name and description. */
 .setting-row.list { grid-template-columns: minmax(0, 1fr); }
 .setting-label, .setting-hint { overflow-wrap: anywhere; }
 /* On a phone a setting's control goes under its text, so a long label or a pair of buttons never widens the page. */
 @media (max-width: 700px) {
   .setting-row { grid-template-columns: minmax(0, 1fr); }
-  .setting-row > :is(input[type="checkbox"], button, .row-actions, .setting-actions) { justify-self: start; }
+  .setting-row > :not(.setting-text) { justify-self: start; }
+  .setting-row > :where(:not(.setting-text)) { width: 100%; }
+  .setting-row > :where(input[type="checkbox"], button, select, .segmented, .number-field-inputs, .joined.number-unit, .row-actions, .setting-actions) { width: auto; }
   .setting-row > :is(.row-actions, .setting-actions) { flex-wrap: wrap; }
   .setting-row > .segmented > button { height: auto; min-height: var(--control-height); padding-block: var(--space-2); line-height: 1.2; white-space: normal; }
 }
