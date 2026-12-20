@@ -26,6 +26,7 @@
     --halon-radius-small: 4px;
     --halon-radius-default: 8px;
     --halon-text-control: 13px;
+    --halon-font-family-interface: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Cantarell, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
     /* END generated metrics */
 
     /* §4.2: one control height across the toolbar row */
@@ -42,8 +43,7 @@
     --focus-outline-width: 3px;
 
     /* §4.5: Noto Sans, then the native stack */
-    font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto,
-        Cantarell, "Helvetica Neue", Arial, sans-serif !important;
+    font-family: var(--halon-font-family-interface) !important;
 }
 
 /* §4.3: the tab bar and the navigation toolbar are both frame members at 34px.

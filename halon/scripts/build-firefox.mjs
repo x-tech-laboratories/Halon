@@ -176,6 +176,7 @@ const CHROME_METRICS = [
     ["radius-small", "radius-small"],
     ["radius-default", "radius-default"],
     ["text-control", "text-control"],
+    ["font-family-interface", "font-family-interface"],
 ];
 
 const BLOCK = /(\/\* BEGIN generated metrics[^\n]*\*\/\n)[\s\S]*?(\n[ \t]*\/\* END generated metrics \*\/)/;
