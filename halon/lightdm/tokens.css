@@ -1,5 +1,5 @@
 /* GENERATED FILE — do not edit. Layer 1 for the LightDM greeter, written by
- * scripts/build-lightdm.mjs from gtk/Halon/shared/_tokens-*.css. Every colour
+ * scripts/build-lightdm.mjs from halon.otheme.json. Every colour
  * in this port lives here; lightdm/style.css may only reference these names.
  */
 
@@ -34,6 +34,10 @@
     --text-h1: 26px;
 
     --line-height-ui: 16px;
+
+    --duration-fast: 120ms;
+    --duration-slow: 300ms;
+    --letter-spacing-display: -.01em;
 
     --surface-root: #f1f5f9;
     --surface-default: #ffffff;
