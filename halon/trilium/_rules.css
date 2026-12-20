@@ -247,17 +247,18 @@
     --launcher-pane-horiz-button-hover-background: var(--surface-navigation-hover) !important;
     --launcher-pane-horiz-button-hover-color: var(--text-heading) !important;
 
-    /* Document tabs take the web sheet's tab: a see-through tab with a
-       hairline that goes to the accent on hover, the chosen one solid accent
-       (the border is set by selector below). */
-    --active-tab-background-color: var(--accent) !important;
-    --active-tab-hover-background-color: var(--accent) !important;
-    --active-tab-text-color: var(--text-on-fill) !important;
-    --active-tab-icon-color: var(--text-on-fill) !important;
-    --active-tab-shadow: none !important;
+    /* Document tabs are navigation, not segmented buttons, so they are drawn
+       as the sidebar draws its rows: no fill at rest, the frame's hover fill
+       under the pointer, and the chosen tab raised (the text colours on hover
+       are set by selector below). */
+    --active-tab-background-color: var(--surface-default) !important;
+    --active-tab-hover-background-color: var(--surface-default) !important;
+    --active-tab-text-color: var(--text-heading) !important;
+    --active-tab-icon-color: var(--text-heading) !important;
+    --active-tab-shadow: var(--shadow-item) !important;
 
     --inactive-tab-background-color: transparent !important;
-    --inactive-tab-hover-background-color: transparent !important;
+    --inactive-tab-hover-background-color: var(--surface-navigation-hover) !important;
     --inactive-tab-text-color: var(--text-body) !important;
 
     --tab-close-button-hover-background: var(--status-danger) !important;
@@ -289,6 +290,9 @@
     --left-pane-item-selected-background: var(--surface-default) !important;
     --left-pane-item-selected-color: var(--text-heading) !important;
     --left-pane-item-selected-shadow: var(--shadow-item) !important;
+    /* The base draws the selected row as a card inset this far from the row's
+       edges; at 0 it is the full row, the same box the hover fill takes. */
+    --left-pane-item-selected-shadow-size: 0px !important;
 
     /* A row's action button keeps its fill and moves its glyph to the accent
        on hover (see the selector below), shadowless. */
@@ -742,6 +746,12 @@ span.fancytree-node:hover {
     font-weight: 500 !important;
 }
 
+/* The selected row's card is the base's ::before; it takes the row's corner,
+   so the selected and the hovered row are one shape. */
+:root #left-pane span.fancytree-node.fancytree-active::before {
+    border-radius: var(--radius-small) !important;
+}
+
 /* The sidebar is ruled off from the note pane by a hairline, and the status
    bar is part of the frame — §6.4. */
 :root #left-pane {
@@ -846,19 +856,22 @@ span.fancytree-node:hover {
     border-color: var(--accent) !important;
 }
 
-/* Document tabs — the web sheet's tab: a hairline, the small radius, the
-   accent border on hover; the chosen tab is solid accent (the colours are the
-   variables above). */
+/* Document tabs — drawn as the sidebar's rows (§6.5): no hairline, the small
+   radius, heading text under the pointer; the chosen tab is the raised card
+   with the heavier weight (the fills and shadow are the variables above). */
 :root .note-tab .note-tab-wrapper {
-    border: var(--border-width) solid var(--border-default) !important;
+    border: none !important;
     border-radius: var(--radius-small) !important;
     font-size: var(--text-control) !important;
-    font-weight: 500 !important;
+    font-weight: 400 !important;
 }
 
-:root .note-tab:hover .note-tab-wrapper,
-:root .note-tab[active] .note-tab-wrapper {
-    border-color: var(--accent) !important;
+:root .note-tab:hover .note-tab-wrapper {
+    color: var(--text-heading) !important;
+}
+
+:root .tab-row-widget .note-tab[active] .note-tab-wrapper {
+    font-weight: 500 !important;
 }
 
 /* Switches — drawn as the web sheet's segmented switch: two joined buttons

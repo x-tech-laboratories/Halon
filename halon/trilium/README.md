@@ -58,10 +58,12 @@ way the web sheet draws an X-App.
   prose size (14px) with Halon's body line height, and its headings are on Halon's text scale.
 - **The navigation frame (§6.4)** is the launcher rail, the tab bar, the application toolbars and
   the status bar: `surface-navigation` — the secondary surface — with `text-on-navigation` at rest
-  in both schemes. The tree is ruled off from the note pane by a hairline. Document tabs take the
-  web sheet's tab: a hairline that goes to the accent on hover, the chosen tab solid accent.
+  in both schemes. The tree is ruled off from the note pane by a hairline. Document tabs are
+  navigation, not segmented buttons, so they are drawn like the tree's rows: no fill at rest,
+  `surface-navigation-hover` under the pointer, and the chosen tab raised like the selected note.
 - **The note tree (§6.5)** is a navigation sidebar, so the selected note is a raised
-  `surface-default` card with `shadow-item` and the heavier weight, not an accent bar. The
+  `surface-default` card with `shadow-item` and the heavier weight, not an accent bar. The card
+  fills the whole 28px row with the small radius, the same box as a hovered row. The
   highlighted entry in a dropdown or in jump-to-note is lit like a hovered row,
   `surface-navigation-hover`; no row takes the accent fill.
 - **Menus and dialogs (§6.6)** are the web sheet's: `surface-default` with the card shadow and the
