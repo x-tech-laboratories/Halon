@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Generates the LMMS theme from the GTK token files.
+/* Generates the LMMS theme from halon.otheme.json.
  *
  * An LMMS theme is a directory holding a style.css and any artwork that
  * overrides the stock set; LMMS puts the chosen directory first on its
@@ -86,7 +86,7 @@ const clip = {
     pattern: t("syntax-type"),
 };
 
-const sheet = `/* Halon for LMMS — GENERATED FILE. Built from gtk/Halon/shared/_tokens-${scheme}.css by scripts/build-lmms.mjs. */
+const sheet = `/* Halon for LMMS — GENERATED FILE. Built from halon.otheme.json by scripts/build-lmms.mjs. */
 
 /* ---------------------------------------------------------------------- palette ---------------------------------------------------------------------- */
 

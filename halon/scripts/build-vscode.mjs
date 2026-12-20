@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Generates the VS Code color themes from the GTK token files.
+/* Generates the VS Code color themes from halon.otheme.json.
  *
  * VS Code themes are JSON, so like Cinnamon there is no variable layer in the
  * shipped artifact — the two-layer rule survives by keeping the mapping here in
@@ -624,7 +624,7 @@ for (const scheme of ["light", "dark"]) {
     const outPath = join(root, `vscode/themes/halon-${scheme}-color-theme.json`);
     const banner =
         `// GENERATED FILE — do not edit.\n` +
-        `// Built from gtk/Halon/shared/_tokens-${scheme}.css by scripts/build-vscode.mjs.\n` +
+        `// Built from halon.otheme.json by scripts/build-vscode.mjs.\n` +
         `// Edit the mapping there, then rebuild.\n`;
     const out = banner + JSON.stringify(theme(scheme), null, 4) + "\n";
 

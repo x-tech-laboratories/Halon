@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Generates the Millennium theme for the Steam client from the GTK token files.
+/* Generates the Millennium theme for the Steam client from halon.otheme.json.
  *
  * Steam's client is a Chromium view, so unlike the Cinnamon and LMMS ports this
  * one keeps the two-layer rule in the shipped artifact: the generated sheets open
@@ -159,7 +159,7 @@ function refreshSelectors() {
 function compile(sources, selectors) {
     const banner = [
         "/* Halon for Steam — GENERATED FILE, do not edit.",
-        " * Built from steam/src/ and gtk/Halon/shared/_tokens-*.css by scripts/build-steam.mjs.",
+        " * Built from steam/src/ and halon.otheme.json by scripts/build-steam.mjs.",
         " */",
         "",
     ].join("\n");
