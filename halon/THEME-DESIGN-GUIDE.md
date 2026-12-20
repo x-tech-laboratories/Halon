@@ -1,7 +1,7 @@
 # Halon — App Theme Design Guide
 
 A complete, framework-agnostic specification for a **slate + single-blue** application theme with a
-recessed navigation frame, ghost-first controls, and hairline structure. It defines a token set, a
+recessed navigation frame, quiet bordered controls, and hairline structure. It defines a token set, a
 palette, component treatments, and a dark mode built by flipping thirty-one values. Every
 foreground/background pair it specifies meets WCAG 2.1 AA, verified in both schemes.
 
@@ -233,11 +233,11 @@ cannot express — `--shadow-code`; §5 covers both shapes and why they differ.
 | `--status-danger`            | `#dc2626`             | `#f87171`              | Destructive actions, errors              |
 | `--badge-experimental`       | `#7c3aed`             | `#a78bfa`              | One off-ramp badge                       |
 | `--shadow-base`              | `#0f172a`             | `#0f172a`              | The hue every shadow is drawn in         |
-| `--shadow-card`              | `rgba(15,23,42,.08)`  | `rgba(15,23,42,.27)`   | Cards, backdrop windows                  |
+| `--shadow-card`              | `rgba(15,23,42,.08)`  | `rgba(15,23,42,.27)`   | Cards, menus, dialogs, toasts, backdrop windows |
 | `--shadow-item`              | `rgba(15,23,42,.12)`  | `rgba(15,23,42,.50)`   | Selected list and sidebar items          |
 | `--shadow-tab`               | `rgba(15,23,42,.15)`  | `rgba(15,23,42,.50)`   | Active tab                               |
-| `--shadow-floating`          | `rgba(15,23,42,.20)`  | `rgba(15,23,42,.60)`   | Popovers, menus, tooltips, windows       |
-| `--shadow-modal`             | `rgba(15,23,42,.25)`  | `rgba(15,23,42,.70)`   | Modals                                   |
+| `--shadow-floating`          | `rgba(15,23,42,.20)`  | `rgba(15,23,42,.60)`   | Tooltips, dragged items, windows         |
+| `--shadow-modal`             | `rgba(15,23,42,.25)`  | `rgba(15,23,42,.70)`   | Not used by the web sheet                |
 
 The ramp is Tailwind's slate and blue scales, with two deliberate departures:
 
@@ -859,12 +859,12 @@ alpha:
 
 | Role                | Light                              | Dark                              | Use                                                 |
 | ------------------- | ---------------------------------- | --------------------------------- | --------------------------------------------------- |
-| `--shadow-card`     | `0 1px 3px /.08` + `0 1px 2px /.06`| `0 1px 3px /.27` + `0 1px 2px /.2`| Cards and panels                                    |
+| `--shadow-card`     | `0 1px 3px /.08` + `0 1px 2px /.06`| `0 1px 3px /.27` + `0 1px 2px /.2`| Cards, panels, menus, popovers, dialogs, toasts     |
 | `--shadow-item`     | `0 1px 2px /.12`                   | `0 1px 2px /.50`                  | Selected list item, selected sidebar item, rail button |
 | `--shadow-code`     | `0 1px 3px /.10`                   | `0 1px 3px /.33`                  | Code blocks                                         |
 | `--shadow-tab`      | `0 1px 3px /.15`                   | `0 1px 3px /.50`                  | Active tab                                          |
-| `--shadow-floating` | `0 2px 8px /.20`                   | `0 2px 8px /.60`                  | Popovers, menus, tooltips, toasts, floating buttons |
-| `--shadow-modal`    | `0 8px 32px /.25`                  | `0 8px 32px /.70`                 | Modals                                              |
+| `--shadow-floating` | `0 2px 8px /.20`                   | `0 2px 8px /.60`                  | Tooltips, dragged items, floating buttons           |
+| `--shadow-modal`    | `0 8px 32px /.25`                  | `0 8px 32px /.70`                 | Not used by the web sheet; dialogs take `--shadow-card` |
 
 A client-side-decorated window takes a wider spread than anything on that ladder —
 `0 3px 14px var(--shadow-floating)` plus a `--border-default` hairline — because it casts on the
@@ -906,17 +906,18 @@ hierarchy; the accent is spent only at the top of it.
 | Weight | Rest | Hover | Use |
 | ------ | ---- | ----- | --- |
 | **Filled** | `--accent` fill, `--text-on-fill` | opacity `.85` | The one primary action on a view |
-| **Default** | transparent, `--border-default` hairline, `--text-body` | border to `--accent` | Ordinary actions, icon buttons, and every button in the frame or a floating bar |
+| **Default** | `--surface-default` fill, `--border-default` hairline, `--text-body` | border to `--accent` | Ordinary actions, icon buttons, and every button in the frame or a floating bar |
 | **Flat** | transparent, no border, `--text-secondary` | hairline appears, text to `--text-heading` | Worded actions repeated down a list or table row |
 
 ```css
 .button {
-  background: transparent;
+  height: var(--control-height);
+  background-color: var(--surface-default);
   border: 1px solid var(--border-default);
   color: var(--text-body);
-  padding: 8px 14px;
-  font: 500 13px/1 var(--font-family-interface);
-  border-radius: var(--radius-default);
+  padding: 7px var(--control-padding-x);
+  font: 500 var(--text-control)/var(--line-height-ui) var(--font-family-interface);
+  border-radius: var(--radius-small);
 }
 .button:hover { border-color: var(--accent); }
 
@@ -926,12 +927,18 @@ hierarchy; the accent is spent only at the top of it.
 .button-filled { background: var(--accent); color: var(--text-on-fill); border-color: var(--accent); }
 .button-filled:hover { opacity: .85; }
 
-.button:disabled { opacity: .5; }
+:is(button, input, select, textarea):disabled { opacity: .5; }
 ```
 
 **A disabled control is the whole control at `opacity: .5` in every port,** so text, icon, border
-and fill fade together. A port that cannot set opacity, such as a Qt style sheet or a VS Code theme
-file, uses each colour at half opacity over the control's background.
+and fill fade together. That covers every button weight, fields, selects, checkboxes, radios,
+switches, sliders and menu items. A checkbox or switch fades together with its label, and a control
+inside something already faded is not faded a second time. A port that cannot set opacity, such as a
+Qt style sheet or a VS Code theme file, uses each colour at half opacity over the control's
+background.
+
+**The default button is filled with `--surface-default`,** so it stands out on the recessed frame as
+well as on a card.
 
 **Why the default button is not accent-bordered.** An earlier version of this theme gave every
 non-primary button an accent border and accent text. In a toolbar with eight buttons that produces
@@ -1001,17 +1008,19 @@ Two details worth not improvising on:
   `:focus` will silently do nothing — there is no border to recolor. Declare the rest-state `border`
   shorthand first, or use the shorthand in every state.
 
-### 6.3 Selects — ghost, like buttons
+### 6.3 Selects — drawn as a field
 
-A closed `<select>` is an action affordance, not a text field: transparent background, accent text,
-opacity-only hover. The *open* option list stays a normal readable surface — `--text-body` on
-`--surface-default`, group headings in `--text-secondary`.
+A closed `<select>` is drawn like a text field (§6.2): `--surface-default` fill, `--border-default`
+hairline, `--text-body` text, the border to `--border-focus` on hover, and the focus ring when focused.
+It does not change its opacity on hover. A select whose choice is in effect, such as a grouping that is
+on, is marked like a pressed toggle: accent border and accent text. The *open* option list stays a
+normal readable surface — `--text-body` on `--surface-default`, group headings in `--text-secondary`.
 
 Two mechanical warnings:
 
-- **Frameworks routinely share input variables between selects and text fields.** If one background
-  variable drives both, setting it to transparent ghosts your text inputs too. Diverging the two
-  requires real selectors, not tokens.
+- **Frameworks routinely share input variables between selects and text fields.** That suits a
+  select drawn as a field, but a framework that draws its select as a button needs real selectors,
+  not tokens, to move it over.
 - **Override `background-color`, not `background`.** Dropdown arrows are usually painted with a
   `background: <color> <arrow-image>` shorthand. A shorthand override erases the arrow; the longhand
   leaves it intact.
@@ -1114,19 +1123,24 @@ never a tick, because a tick reads as done.
 
 ### 6.6 Menus, modals, toasts, tooltips
 
-- **Menus** — `--surface-default` background, `--text-body` items, `--text-secondary` icons and group
-  headers, `--text-tertiary` shortcut hints, `--border-default` dividers, `--surface-secondary`
-  section blocks, `.5` opacity when disabled.
-- **Modals** — `--surface-default` body, `--text-heading` title, `--surface-secondary` footer with
-  `--text-secondary` text, `--surface-overlay` backdrop, `--shadow-modal`. The close
-  button is `--surface-secondary` / `--text-secondary` at rest and inverts to `--accent` /
-  `--text-on-fill` on hover — the one sanctioned color-swap hover, because a filled accent chip
-  carries no icon-vanishing risk.
-- **Toasts and tooltips** use `--surface-navigation` with `--text-heading` in both modes, so
-  transient overlays belong to the frame rather than the page. They are the one case where the
-  frame surface floats above content instead of sitting behind it, so they carry `--shadow-floating`
-  to say so — without it a toast on a light page is just a gray box. Inside a desktop shell they
-  follow §6.4's exception and take `--surface-shell` instead: a tooltip there floats over the
+- **Menus and popovers** — `--surface-default` sheet with a `--border-default` hairline,
+  `--radius-default`, `--space-1` padding and `--shadow-card`; `--text-body` items, `--text-secondary`
+  icons and group headers, `--text-tertiary` shortcut hints, `--border-default` dividers,
+  `--surface-secondary` section blocks, `.5` opacity when disabled. An item is a `--row-height` row
+  with `--space-4` padding at the sides; the item under the pointer or the keys takes
+  `--surface-navigation-hover` with `--text-heading`, never the accent fill.
+- **Modals** — one card: `--surface-default` with a `--border-default` hairline, `--radius-default`
+  and `--shadow-card`, over a `--surface-overlay` backdrop. The title (`--text-h3`, 600,
+  `--text-heading`), body and buttons share the card's `--space-7` padding, with no header or footer
+  band between them. The close button is an icon button (§6.1) whose glyph turns `--status-danger`
+  while pointed at.
+- **Toasts** use `--surface-default` with a `--border-default` hairline, `--radius-default`,
+  `--text-body` and `--shadow-card`, centred at the foot of the window; a toast with a tone carries a
+  3px edge on its left in that status colour.
+- **Tooltips** use `--surface-navigation` with `--text-heading` in both modes, so they belong to the
+  frame rather than the page. They are the one case where the frame surface floats above content
+  instead of sitting behind it, so they carry `--shadow-floating` to say so. Inside a desktop shell
+  they follow §6.4's exception and take `--surface-shell` instead: a tooltip there floats over the
   wallpaper, not over a window, and the frame's near-black would read as a hole in it.
 
 ### 6.7 Status and badges
@@ -1233,10 +1247,11 @@ Hazards worth checking for in any implementation:
    Otherwise consume the tokens directly.
 3. Set the font stack, Noto Sans first, an 8px radius, and one gutter unit — without these the result reads as
    stock-with-new-colors.
-4. Make every non-primary button a bordered ghost with opacity-only hover.
+4. Give every non-primary button the default weight: `--surface-default` fill, hairline, border to
+   accent on hover. Only the filled button hovers by opacity.
 5. Give inputs the resting hairline, moving to accent on hover and focus; never change the fill on
    hover, and never place an input without a label or placeholder.
-6. Ghost the closed select; leave its open option list on a normal surface.
+6. Draw the closed select as a field; leave its open option list on a normal surface.
 7. Paint the navigation frame and the sidebar on `--surface-navigation` in **both** modes — a
    desktop shell takes `--surface-shell` instead — and mark the active item by elevation,
    heading-weight text and the accent, never by fill alone.
