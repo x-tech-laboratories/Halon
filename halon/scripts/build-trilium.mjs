@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Generates the Trilium theme from the GTK token files.
+/* Generates the Trilium theme from the token sheet, halon.otheme.json.
  *
  * A Trilium theme is one CSS note. Trilium exposes its own theming variables,
  * so THEME-DESIGN-GUIDE.md §2's mapping table is the whole port: trilium/_rules.css
@@ -77,9 +77,9 @@ function scheme(name) {
         lines.push(`    ${shadowColourName(token)}: ${t.get(token)};`);
     }
 
-    /* One port-local value, derived rather than chosen: Trilium composes a few of
+    /* Port-local values, derived rather than chosen: Trilium composes a few of
        its own shadows from a bare opacity, which no colour token can carry. */
-    lines.push(`    --shadow-floating-opacity: ${alphaOf(t.get("shadow-floating"))};`);
+    lines.push(`    --shadow-card-opacity: ${alphaOf(t.get("shadow-card"))};`);
     return lines.join("\n");
 }
 
@@ -88,7 +88,7 @@ function scheme(name) {
  * as a per-component local, redefining it a dozen times, so a root declaration
  * would read as a token the port honours and in fact be shadowed everywhere. */
 const METRICS = metricDeclarations(loadMetrics("light", root), [
-    ["font-family-interface"],
+    ["font-family-interface", "font-family-monospace"],
     ["space-1", "space-2", "space-3", "space-4", "space-5", "space-6", "space-7", "space-8"],
     ["control-height", "control-padding-x", "row-height", "border-width", "focus-ring-width"],
     ["radius-small", "radius-default"],
@@ -105,7 +105,7 @@ const indent = (block) =>
 const header = `/* Halon for Trilium — GENERATED FILE, do not edit.
  *
  * Written by scripts/build-trilium.mjs in the Halon repository from
- * gtk/Halon/shared/_tokens-*.css and trilium/_rules.css:
+ * halon.otheme.json and trilium/_rules.css:
  * https://github.com/x-tech-laboratories/Halon
  *
  * Paste this into a CSS code note and give the note these labels:

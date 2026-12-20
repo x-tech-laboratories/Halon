@@ -39,7 +39,25 @@
 
     /* Noto Sans, not Trilium's bundled interface font — §4.5. */
     --main-font-family: var(--font-family-interface) !important;
+    --monospace-font-family: var(--font-family-monospace) !important;
     --center-pane-border-radius: var(--radius-default) !important;
+
+    /* Sizes as the web sheet draws an X-App — §4.1. Trilium sets the root font
+       size from --main-font-size, so the interface, and everything Trilium sizes
+       in rem, follows the control text size; a note's running text takes the
+       prose size (see .ck-content below). */
+    --main-font-size: var(--text-control) !important;
+    --tree-font-size: var(--text-control) !important;
+    --ui-font-size: var(--text-control) !important;
+    --detail-font-size: var(--text-prose) !important;
+    --monospace-font-size: var(--text-caption) !important;
+    --bs-body-line-height: var(--line-height-ui) !important;
+    --tooltip-font-size: var(--text-caption) !important;
+    --tooltip-border-radius: var(--radius-small) !important;
+
+    /* The web sheet's scroll bar: a 10px track holding a 6px thumb — §4.3. */
+    --scrollbar-thickness: 10px !important;
+    --scrollbar-thumb-thickness: 6px !important;
 
     /* ----------------------------------------------------------------------
        Surfaces and text — §3.1
@@ -61,10 +79,19 @@
     --dropdown-item-icon-destructive-color: var(--status-danger) !important;
     --contextual-help-icon-color: var(--accent) !important;
 
+    /* A menu is the web sheet's sheet: the content surface with the card
+       shadow, the default radius and a 2px inset. The base blurs and saturates
+       whatever lies behind every desktop menu, which turns a dark menu royal
+       blue; Halon's menu is opaque, so the filter goes. */
+    --dropdown-backdrop-filter: none !important;
+    --dropdown-border-radius: var(--radius-default) !important;
+    --menu-padding-size: var(--space-1) !important;
+    --ui-menu-shadow: var(--shadow-card) !important;
+
     /* The base builds three popup shadows itself, out of neutral black and a
        bare opacity. The depth is put on §5's ladder even though the hue cannot
        be — no variable carries the colour. */
-    --dropdown-shadow-opacity: var(--shadow-floating-opacity) !important;
+    --dropdown-shadow-opacity: var(--shadow-card-opacity) !important;
 
     --menu-text-color: var(--text-body) !important;
     --menu-background-color: var(--surface-default) !important;
@@ -77,14 +104,14 @@
     --menu-item-group-header-color: var(--text-secondary) !important;
     --menu-section-background-color: var(--surface-secondary) !important;
 
-    /* Hover is the frame's hover everywhere (§6.5); the active entry in a
-       dropdown or autocomplete is a row you picked, so it takes the solid
-       accent fill rather than a softened one. */
+    /* Hover is the frame's hover everywhere (§6.5), and the active entry in a
+       dropdown or autocomplete is lit the same way, as the web sheet lights a
+       suggestion picked with the keys: no row takes the accent fill. */
     --hover-item-text-color: var(--text-heading) !important;
     --hover-item-background-color: var(--surface-navigation-hover) !important;
     --hover-item-border-color: transparent !important;
-    --active-item-text-color: var(--text-on-fill) !important;
-    --active-item-background-color: var(--accent) !important;
+    --active-item-text-color: var(--text-heading) !important;
+    --active-item-background-color: var(--surface-navigation-hover) !important;
     --active-item-border-color: transparent !important;
 
     /* ----------------------------------------------------------------------
@@ -93,10 +120,12 @@
        is separated out by selector further down.
        ---------------------------------------------------------------------- */
 
+    /* The default weight is filled with the content surface, so it stands out
+       on the recessed frame as well as on a card. */
     --button-text-color: var(--text-body) !important;
-    --cmd-button-background-color: transparent !important;
+    --cmd-button-background-color: var(--surface-default) !important;
     --cmd-button-text-color: var(--text-body) !important;
-    --cmd-button-hover-background-color: transparent !important;
+    --cmd-button-hover-background-color: var(--surface-default) !important;
     --cmd-button-hover-text-color: var(--text-body) !important;
     --cmd-button-shadow-color: transparent !important;
 
@@ -112,10 +141,11 @@
     --button-group-active-button-color: var(--text-on-fill) !important;
     --button-group-active-button-shadow-color: var(--shadow-item-color) !important;
 
-    /* Icon buttons are the flat weight: a secondary glyph that goes to heading
-       on hover, over the frame's own hover fill. */
+    /* An icon button is the default weight (§6.1): a secondary glyph in a
+       bordered square that takes no fill on hover; its border goes to the
+       accent and its glyph to heading instead (see the selector below). */
     --icon-button-color: var(--text-secondary) !important;
-    --icon-button-hover-background: var(--surface-navigation-hover) !important;
+    --icon-button-hover-background: transparent !important;
     --icon-button-hover-color: var(--text-heading) !important;
 
     /* ----------------------------------------------------------------------
@@ -144,12 +174,12 @@
     --radio-checkbox-indicator-color: var(--accent) !important;
 
     /* ----------------------------------------------------------------------
-       Selects — §6.3. The closed control is an action affordance; its open
-       option list stays an ordinary readable panel.
+       Selects — §6.3. The closed control is drawn as a field; its open option
+       list stays an ordinary readable panel.
        ---------------------------------------------------------------------- */
 
-    --select-focus-background: transparent !important;
-    --select-focus-text-color: var(--accent) !important;
+    --select-focus-background: var(--surface-default) !important;
+    --select-focus-text-color: var(--text-body) !important;
     --select-dropdown-text-color: var(--text-body) !important;
     --select-group-heading-text-color: var(--text-secondary) !important;
 
@@ -167,29 +197,32 @@
        Modals, toasts and tooltips — §6.6
        ---------------------------------------------------------------------- */
 
+    /* A dialog is one card: its footer is the dialog's own surface, so no band
+       sets it off (the shadow and padding are set by selector below). */
     --modal-backdrop-color: var(--surface-overlay) !important;
-    --modal-shadow-color: var(--shadow-modal-color) !important;
+    --modal-shadow-color: var(--shadow-card-color) !important;
     --modal-border-color: var(--border-default) !important;
     --modal-background-color: var(--surface-default) !important;
     --modal-title-color: var(--text-heading) !important;
-    --modal-footer-background: var(--surface-secondary) !important;
-    --modal-footer-color: var(--text-secondary) !important;
+    --modal-footer-background: var(--surface-default) !important;
+    --modal-footer-color: var(--text-body) !important;
 
-    /* The one sanctioned colour-swap hover: a filled accent chip carries no
-       icon-vanishing risk. */
-    --modal-control-button-background: var(--surface-secondary) !important;
+    /* The close button is an icon button: a secondary glyph that turns the
+       danger colour while pointed at, with no fill. */
+    --modal-control-button-background: transparent !important;
     --modal-control-button-color: var(--text-secondary) !important;
-    --modal-control-button-hover-background: var(--accent) !important;
-    --modal-control-button-hover-color: var(--text-on-fill) !important;
+    --modal-control-button-hover-background: transparent !important;
+    --modal-control-button-hover-color: var(--status-danger) !important;
 
     --tool-dialog-background-color: var(--surface-default) !important;
-    --tool-dialog-shadow-color: var(--shadow-floating-color) !important;
+    --tool-dialog-shadow-color: var(--shadow-card-color) !important;
 
-    /* Transient overlays belong to the frame rather than to the page, and float
-       above it, so they carry the floating shadow to say so. */
-    --toast-background: var(--surface-navigation) !important;
-    --toast-text-color: var(--text-heading) !important;
-    --toast-close-button-background: var(--surface-navigation-hover) !important;
+    /* A toast is a card on the content surface, as in the web sheet. A tooltip
+       belongs to the frame and floats above the page, so it carries the
+       floating shadow to say so. */
+    --toast-background: var(--surface-default) !important;
+    --toast-text-color: var(--text-body) !important;
+    --toast-close-button-background: transparent !important;
     --tooltip-background-color: var(--surface-navigation) !important;
     --tooltip-foreground-color: var(--text-heading) !important;
     --tooltip-shadow-color: var(--shadow-floating-color) !important;
@@ -214,21 +247,23 @@
     --launcher-pane-horiz-button-hover-background: var(--surface-navigation-hover) !important;
     --launcher-pane-horiz-button-hover-color: var(--text-heading) !important;
 
-    /* The active tab is a raised card and has to be read as one: its fill is
-       barely a step off the frame, so the lift, the heading text and the accent
-       icon carry the selection together. Drop two of the three and it vanishes. */
-    --active-tab-background-color: var(--surface-default) !important;
-    --active-tab-hover-background-color: var(--surface-default) !important;
-    --active-tab-text-color: var(--text-heading) !important;
-    --active-tab-icon-color: var(--accent) !important;
-    --active-tab-shadow: var(--shadow-tab) !important;
+    /* Document tabs take the web sheet's tab: a see-through tab with a
+       hairline that goes to the accent on hover, the chosen one solid accent
+       (the border is set by selector below). */
+    --active-tab-background-color: var(--accent) !important;
+    --active-tab-hover-background-color: var(--accent) !important;
+    --active-tab-text-color: var(--text-on-fill) !important;
+    --active-tab-icon-color: var(--text-on-fill) !important;
+    --active-tab-shadow: none !important;
 
     --inactive-tab-background-color: transparent !important;
-    --inactive-tab-hover-background-color: var(--surface-navigation-hover) !important;
-    --inactive-tab-text-color: var(--text-on-navigation) !important;
+    --inactive-tab-hover-background-color: transparent !important;
+    --inactive-tab-text-color: var(--text-body) !important;
 
     --tab-close-button-hover-background: var(--status-danger) !important;
     --tab-close-button-hover-color: var(--text-on-fill) !important;
+
+    --tab-height: var(--control-height) !important;
 
     --new-tab-button-background: transparent !important;
     --new-tab-button-color: var(--text-on-navigation) !important;
@@ -332,16 +367,31 @@
     /* Structure comes from the hairline, not from a shadow: neither a code
        block nor a promoted-attribute card floats. */
     --code-block-box-shadow: none !important;
+
+    /* Inline code, a text note's table header and a search match as the web
+       sheet draws code, a column heading and a matched word. */
+    --inline-code-background-color: var(--surface-secondary) !important;
+    --inline-code-border-color: var(--border-default) !important;
+    --inline-code-hover-background-color: var(--surface-secondary) !important;
+    --text-note-table-header-background: var(--surface-secondary) !important;
+    --quick-search-result-fuzzy-highlight-color: var(--accent) !important;
+    --form-error-text-color: var(--status-danger) !important;
+
+    /* A note's preview floats like a popover: the content surface on the card
+       shadow. */
+    --note-tooltip-background-color: var(--surface-default) !important;
+    --note-tooltip-box-shadow: var(--shadow-card) !important;
+
+    /* Buttons over a note are the default weight: the content surface, a
+       secondary glyph, no blur. */
+    --opaque-icon-button-background: var(--surface-default) !important;
+    --opaque-icon-button-backdrop-filter: none !important;
+    --opaque-icon-button-color: var(--text-secondary) !important;
     --promoted-attribute-card-background-color: var(--surface-secondary) !important;
     --promoted-attribute-card-shadow: none !important;
     --note-list-view-content-background: var(--surface-secondary) !important;
 
     --floating-button-background-color: var(--surface-default) !important;
-    --floating-button-color: var(--text-secondary) !important;
-    --floating-button-hover-background: var(--surface-navigation-hover) !important;
-    --floating-button-hover-color: var(--text-heading) !important;
-    --floating-button-hide-button-background: var(--surface-secondary) !important;
-    --floating-button-hide-button-color: var(--text-secondary) !important;
     --floating-button-shadow-color: var(--shadow-floating-color) !important;
 
     --calendar-color: var(--text-body) !important;
@@ -392,11 +442,14 @@ button.btn.btn-secondary,
 button.btn.btn-sm:not(.select-button),
 button.btn.btn-success {
     min-width: unset !important;
-    padding: var(--space-4) var(--control-padding-x) !important;
+    height: var(--control-height) !important;
+    padding: 7px var(--control-padding-x) !important;
     border-radius: var(--radius-small) !important;
     border: var(--border-width) solid var(--border-default) !important;
+    background-color: var(--surface-default) !important;
     font-size: var(--text-control) !important;
     font-weight: 500 !important;
+    line-height: var(--line-height-ui) !important;
 }
 
 button.btn.btn-secondary:hover,
@@ -421,6 +474,26 @@ button.btn.btn-success:hover {
     background: var(--accent) !important;
     color: var(--text-on-fill) !important;
     opacity: 0.85 !important;
+}
+
+/* Joined buttons, such as the note title's Large and Compact, share their
+   borders and are rounded only at the ends; the pressed one is solid accent,
+   as the web sheet draws a segmented switch. */
+:root .btn-group > button.btn:not(:first-child) {
+    border-start-start-radius: 0 !important;
+    border-end-start-radius: 0 !important;
+}
+
+:root .btn-group > button.btn:not(:last-child) {
+    border-start-end-radius: 0 !important;
+    border-end-end-radius: 0 !important;
+}
+
+:root .btn-group > button.btn:is(.active, [aria-pressed="true"]) {
+    z-index: 1 !important;
+    border-color: var(--accent) !important;
+    background-color: var(--accent) !important;
+    color: var(--text-on-fill) !important;
 }
 
 /* The base restores --cmd-button-background-color on :active with !important,
@@ -516,34 +589,59 @@ select.form-control:focus,
     outline: none !important;
 }
 
-/* Selects — §6.3. forms.css drives both selects and text inputs from
-   --input-background-color and --input-text-color, so ghosting the closed
-   control through variables would ghost every text field with it. The longhand
+/* Fields and selects are as tall as a button, with the web sheet's padding
+   and the control text size — §4.3. */
+input:not([type], .note-title),
+input[type="text"]:not(.note-title),
+input[type="number"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+select,
+select.form-select,
+select.form-control,
+.select-button.dropdown-toggle.btn {
+    min-height: var(--control-height) !important;
+    font-size: var(--text-control) !important;
+    line-height: var(--line-height-ui) !important;
+}
+
+input:not([type]).form-control,
+input[type="text"].form-control,
+input[type="number"].form-control,
+input[type="password"].form-control {
+    height: var(--control-height) !important;
+    padding-block: 7px !important;
+}
+
+/* Selects — §6.3. A closed select is drawn as a field: the content surface,
+   body text, and the field's border on hover and focus (above). The longhand
    background-color is deliberate: the base paints the dropdown arrow with a
    `background:` shorthand, which a shorthand override would erase. */
 select,
 select.form-select,
 select.form-control,
-.select-button.dropdown-toggle.btn {
-    background-color: transparent !important;
-    color: var(--accent) !important;
-}
-
+.select-button.dropdown-toggle.btn,
 select:hover,
 select.form-select:hover,
 select.form-control:hover,
-.select-button.dropdown-toggle.btn:hover {
-    background-color: transparent !important;
-    color: var(--accent) !important;
-    opacity: 0.85 !important;
-}
-
+.select-button.dropdown-toggle.btn:hover,
 select:focus,
 select.form-select:focus,
 select.form-control:focus,
 .select-button.dropdown-toggle.btn:focus {
-    background-color: transparent !important;
-    color: var(--accent) !important;
+    background-color: var(--surface-default) !important;
+    color: var(--text-body) !important;
+    opacity: 1 !important;
+}
+
+select,
+select.form-select,
+select.form-control {
+    height: var(--control-height) !important;
+    padding-block: 0 !important;
+    padding-inline-start: var(--space-4) !important;
 }
 
 /* Badges — §6.7. Badge.tsx's own stylesheet types `color: white` rather than
@@ -591,21 +689,288 @@ span.fancytree-node:hover {
     border-radius: 0 !important;
 }
 
-/* The experimental layout draws the note pane and the right pane as detached
-   cards, which the base leaves square and flush. */
-body.desktop.experimental-feature-new-layout .split-note-container-widget > .note-split {
-    border-radius: var(--center-pane-border-radius) !important;
+/* ==========================================================================
+   The web sheet's sizes and shapes. Trilium's own rules size these in rem or
+   em, often with !important, so each is outranked with a :root prefix.
+   ========================================================================== */
+
+/* A note's running text at the prose size and Halon's body line height, its
+   headings on Halon's text scale. A text note's first heading is an h2. */
+:root .ck-content {
+    --ck-content-font-size: var(--text-prose) !important;
+    --ck-content-line-height: var(--line-height-body) !important;
 }
 
-body.desktop.experimental-feature-new-layout .tab-row-container {
-    margin: var(--space-1) !important;
+:root .ck-content h2 {
+    font-size: var(--text-h2) !important;
+    font-weight: 600 !important;
 }
 
-body.experimental-feature-new-layout #right-pane .card {
-    background-color: var(--surface-default) !important;
+:root .ck-content h3 {
+    font-size: var(--text-h3) !important;
+    font-weight: 600 !important;
+}
+
+:root .ck-content :is(h4, h5, h6) {
+    font-size: var(--text-prose) !important;
+    font-weight: 600 !important;
+}
+
+/* Code in the monospace token at the caption size. */
+:root .ck-content code,
+:root .ck-content pre {
+    font-family: var(--font-family-monospace) !important;
+    font-size: var(--text-caption) !important;
+}
+
+:root .ck-content code {
+    border-radius: var(--radius-small) !important;
+}
+
+/* The tree — §6.5. Rows as tall as the web sheet's, with its padding and the
+   small radius; the selected row also takes the heavier weight. */
+:root #left-pane span.fancytree-node {
+    height: var(--row-height) !important;
+    padding-block: 0 !important;
+    padding-inline: var(--space-2) !important;
+    border-radius: var(--radius-small) !important;
+    font-size: var(--text-control) !important;
+    line-height: var(--line-height-ui) !important;
+}
+
+:root #left-pane span.fancytree-node.fancytree-active .fancytree-title {
+    font-weight: 500 !important;
+}
+
+/* The sidebar is ruled off from the note pane by a hairline, and the status
+   bar is part of the frame — §6.4. */
+:root #left-pane {
+    border-inline-end: var(--border-width) solid var(--border-default) !important;
+}
+
+:root .status-bar {
+    background-color: var(--surface-navigation) !important;
+}
+
+/* Menus — §6.6. The text and rows of the web sheet's menu: control text, a
+   row-high item with the small radius. */
+:root body .dropdown-menu:not(.static) {
+    font-size: var(--text-control) !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+:root .dropdown-item {
+    --menu-item-start-padding: var(--space-4);
+    /* The row's own transparent hairline takes a pixel above and below. */
+    --menu-item-vertical-padding: calc(var(--space-3) - var(--border-width));
+    min-height: var(--row-height);
+    border-radius: var(--radius-small) !important;
+    line-height: var(--line-height-ui) !important;
+}
+
+/* A disabled item fades by its opacity alone, not by a grey of its own. */
+:root body .dropdown-item.disabled,
+:root body .dropdown-item:disabled {
+    color: var(--menu-text-color) !important;
+}
+
+:root body .dropdown-item.disabled kbd {
+    color: var(--menu-item-keyboard-shortcut-color) !important;
+}
+
+/* Dialogs — §6.6. One card: the card shadow, the title at the h3 size, and
+   the title, body and buttons sharing one padding with no bands between. */
+:root .modal .modal-content {
+    border-radius: var(--radius-default) !important;
+    box-shadow: var(--shadow-card) !important;
+    font-size: var(--text-control) !important;
+}
+
+:root .modal .modal-header {
+    padding: var(--space-7) var(--space-7) 0 !important;
+    border-bottom: none !important;
+}
+
+:root .modal .modal-header .modal-title {
+    font-size: var(--text-h3) !important;
+    font-weight: 600 !important;
+    line-height: var(--line-height-ui) !important;
+}
+
+:root .modal .modal-body {
+    padding: var(--space-5) var(--space-7) 0 !important;
+}
+
+:root .modal .modal-footer {
+    gap: var(--space-4) !important;
+    padding: var(--space-6) var(--space-7) var(--space-7) !important;
+    border-top: none !important;
+}
+
+:root .modal .modal-footer > * {
+    margin: 0 !important;
+}
+
+/* Icon buttons — §6.1. A square as tall as a control with the default
+   weight's hairline: the border goes to the accent on hover and the glyph to
+   heading, with no fill. */
+:root .icon-action:not(.dropdown-item, .launcher-button, .global-menu-button, .tab-strip-tab, .breadcrumb *, .card-header > *) {
+    width: var(--control-height) !important;
+    height: var(--control-height) !important;
     border: var(--border-width) solid var(--border-default) !important;
-    border-radius: var(--center-pane-border-radius) !important;
-    padding: var(--space-1) !important;
-    margin: var(--space-1) !important;
-    margin-right: calc(5px + var(--space-1)) !important;
+    border-radius: var(--radius-small) !important;
+    color: var(--icon-button-color) !important;
+}
+
+:root .icon-action:not(.dropdown-item, .launcher-button, .global-menu-button, .tab-strip-tab, .breadcrumb *, .card-header > *):hover {
+    border-color: var(--accent) !important;
+    background: transparent !important;
+    color: var(--icon-button-hover-color) !important;
+}
+
+/* The dialog's close button is an icon button too. */
+:root .modal .modal-header .btn-close,
+:root .modal .modal-header .custom-title-bar-button {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: var(--control-height) !important;
+    height: var(--control-height) !important;
+    border: var(--border-width) solid var(--border-default) !important;
+    border-radius: var(--radius-small) !important;
+}
+
+:root .modal .modal-header .btn-close:hover,
+:root .modal .modal-header .custom-title-bar-button:hover {
+    border-color: var(--accent) !important;
+}
+
+/* Document tabs — the web sheet's tab: a hairline, the small radius, the
+   accent border on hover; the chosen tab is solid accent (the colours are the
+   variables above). */
+:root .note-tab .note-tab-wrapper {
+    border: var(--border-width) solid var(--border-default) !important;
+    border-radius: var(--radius-small) !important;
+    font-size: var(--text-control) !important;
+    font-weight: 500 !important;
+}
+
+:root .note-tab:hover .note-tab-wrapper,
+:root .note-tab[active] .note-tab-wrapper {
+    border-color: var(--accent) !important;
+}
+
+/* Switches — drawn as the web sheet's segmented switch: two joined buttons
+   reading Off and On at control height, the half that holds the state solid
+   accent with on-fill text and the other a default button. Trilium's
+   .switch-button is the control; its two pseudo-elements are the halves, and
+   its invisible checkbox is raised over both, so the whole control stays one
+   click target that flips the state. Every switch is the same width. */
+:root .switch-widget .switch-button {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: none !important;
+    width: calc(2 * (var(--control-height) + var(--space-5))) !important;
+    height: var(--control-height) !important;
+    border: none !important;
+    border-radius: var(--radius-small) !important;
+    background: none !important;
+    transition: none !important;
+}
+
+:root .switch-widget .switch-button::before,
+:root .switch-widget .switch-button::after {
+    position: relative !important;
+    inset: auto !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 1 1 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    height: 100% !important;
+    border: var(--border-width) solid var(--border-default) !important;
+    background: var(--surface-default) !important;
+    color: var(--text-body) !important;
+    font-size: var(--text-control) !important;
+    font-weight: 500 !important;
+    line-height: var(--line-height-ui) !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+:root .switch-widget .switch-button::before {
+    content: "Off" !important;
+    border-radius: var(--radius-small) 0 0 var(--radius-small) !important;
+}
+
+:root .switch-widget .switch-button::after {
+    content: "On" !important;
+    margin-inline-start: calc(-1 * var(--border-width)) !important;
+    border-radius: 0 var(--radius-small) var(--radius-small) 0 !important;
+}
+
+/* The half that holds the state is pressed and rises over its neighbour so
+   its whole border shows; the other half's border goes to the accent while
+   the control is pointed at. */
+:root .switch-widget .switch-button:not(.on)::before,
+:root .switch-widget .switch-button.on::after {
+    z-index: 1 !important;
+    border-color: var(--accent) !important;
+    background: var(--accent) !important;
+    color: var(--text-on-fill) !important;
+}
+
+:root .switch-widget .switch-button:not(.disabled):hover.on::before,
+:root .switch-widget .switch-button:not(.disabled):hover:not(.on)::after {
+    z-index: 1 !important;
+    border-color: var(--accent) !important;
+}
+
+:root .switch-widget .switch-button input[type="checkbox"] {
+    z-index: 2 !important;
+}
+
+:root .switch-widget .switch-button:has(input[type="checkbox"]:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--focus-ring) !important;
+    outline-offset: 0 !important;
+}
+
+:root .switch-widget .switch-button.disabled {
+    opacity: 0.5 !important;
+}
+
+/* Tooltips take the interface font. */
+:root .tooltip {
+    font-family: var(--font-family-interface) !important;
+}
+
+/* Badges take the small radius and the caption size — §6.7. */
+:root .ext-badge {
+    border-radius: var(--radius-small) !important;
+    font-size: var(--text-caption) !important;
+}
+
+/* An options section label is the web sheet's section label: small caps in
+   the secondary text colour. */
+:root .options-section h4,
+:root .options-section h5 {
+    color: var(--text-secondary) !important;
+    font-size: var(--text-label) !important;
+    font-weight: 600 !important;
+}
+
+/* The 3px focus ring on buttons and tree rows as on fields — §6.2. */
+:root button.btn:focus-visible,
+:root .icon-action:focus-visible,
+:root #left-pane span.fancytree-node:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring) !important;
+    outline-offset: 0 !important;
+}
+
+/* A link is the accent at the text's own weight. */
+body a.tn-link,
+.use-tn-links a {
+    font-weight: inherit !important;
 }
