@@ -49,25 +49,39 @@ node resources/scripts/tamhelper.js bump-halon --check # fail if the pin has fal
 
 ## How the guide maps onto Trilium
 
+The web sheet (`web/halon.css`) is the reference for how Halon looks, so the port draws Trilium the
+way the web sheet draws an X-App.
+
+- **Sizes (§4.1).** Trilium sets its root font size from `--main-font-size`, so the interface, the
+  tree and the menus take the control text size (13px) and everything Trilium sizes in rem follows.
+  Rows are 28px and controls 32px with the web sheet's padding. A note's running text is at the
+  prose size (14px) with Halon's body line height, and its headings are on Halon's text scale.
 - **The navigation frame (§6.4)** is the launcher rail, the tab bar, the application toolbars and
   the status bar: `surface-navigation` — the secondary surface — with `text-on-navigation` at rest
-  in both schemes. The active tab is a raised card on it, carried by the lift, `text-heading` and
-  an accent icon rather than by its fill.
+  in both schemes. The tree is ruled off from the note pane by a hairline. Document tabs take the
+  web sheet's tab: a hairline that goes to the accent on hover, the chosen tab solid accent.
 - **The note tree (§6.5)** is a navigation sidebar, so the selected note is a raised
-  `surface-default` card with `shadow-item`, not an accent bar. The solid accent fill is kept for
-  rows you *pick* — the highlighted entry in a dropdown or in jump-to-note — which is what
-  `--active-item-*` drives.
+  `surface-default` card with `shadow-item` and the heavier weight, not an accent bar. The
+  highlighted entry in a dropdown or in jump-to-note is lit like a hovered row,
+  `surface-navigation-hover`; no row takes the accent fill.
+- **Menus and dialogs (§6.6)** are the web sheet's: `surface-default` with the card shadow and the
+  default radius, row-high menu items, and a dialog as one card with no header or footer band. The
+  base's backdrop blur behind menus is turned off, since it tinted dark menus blue.
 - **Buttons (§6.1)** get all three weights. Trilium drives `.btn-primary`, `.btn-secondary`,
   `.btn-sm` and `.btn-success` from one set of `--cmd-button-*` variables, so those carry the
-  default weight (transparent, hairline border, body text, border to accent on hover) and the
-  filled weight is separated out by selector. `.btn-success` takes the accent rather than a second
+  default weight (`surface-default` fill, hairline border, body text, border to accent on hover) and
+  the filled weight is separated out by selector. Icon buttons are 32px bordered squares; joined
+  buttons share their borders and the pressed one is solid accent. `.btn-success` takes the accent rather than a second
   filled colour: a confirming button is *the* action on its dialog, and two filled colours mean
   neither reads as primary.
 - **Inputs (§6.2)** carry the resting hairline, moving to the accent on hover and focus, and the
   fill never changes. Check boxes and radios keep `border-control`, since a toggle's boundary is
   the whole control.
-- **Selects (§6.3)** are ghosts: transparent, accent text, opacity-only hover. The open option list
-  stays an ordinary readable panel.
+- **Selects (§6.3)** are drawn as fields. The open option list stays an ordinary readable panel.
+- **Switches** are the web sheet's segmented switch: two joined buttons reading Off and On, the half
+  that holds the state solid accent. Trilium's switch markup is kept; the two halves are its
+  pseudo-elements and its hidden checkbox still covers the whole control. The words are fixed in
+  the style sheet, so they read Off and On whatever language Trilium is set to.
 - **Badges (§6.7)** take the status tokens, with the two informational ones on `text-secondary` and
   "execute" on the single off-ramp violet. Alert bars are a 15% `color-mix` tint of the warning
   token rather than a solid fill.
@@ -85,10 +99,9 @@ because they were found here first.
 - **`border: unset` is a literal, not a variable.** Text inputs, selects and buttons all get it from
   `forms.css`, so a `border-color` override on `:hover` has nothing to recolour. The resting
   `border` shorthand has to be declared first (§8, dead `border-color` overrides).
-- **Selects and text inputs share `--input-background-color`.** Ghosting the closed select through
-  variables would ghost every text field with it, so §6.3's treatment needs real selectors. The
-  `background-color` longhand is deliberate: the base paints the dropdown arrow with a `background:`
-  shorthand that a shorthand override would erase.
+- **The select's arrow is a background image.** The `background-color` longhand is deliberate: the
+  base paints the dropdown arrow with a `background:` shorthand that a shorthand override would
+  erase.
 - **A badge's text colour is typed into the component.** `Badge.css` sets `color: white` rather than
   reading a variable — §3.5's single-on-colour failure, which costs nothing in light mode and fails
   on every fill in dark, where they all lighten. `_rules.css` puts `text-on-fill` back.
@@ -102,5 +115,5 @@ because they were found here first.
 
 One thing stays off the token set: the three popup shadows the base composes itself, out of neutral
 black and a bare `--dropdown-shadow-opacity`. The depth is put on §5's ladder by feeding that
-variable the floating role's alpha, but no variable carries the colour, so those three keep the
+variable the card role's alpha, but no variable carries the colour, so those three keep the
 base's black instead of §5's slate-900.
