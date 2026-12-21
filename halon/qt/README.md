@@ -2,7 +2,7 @@
 
 The Halon theme for Qt 5 and Qt 6. Everything here is generated from the shared token files — the
 same Layer 1 that drives the GTK, Cinnamon, Tilix, VS Code and Firefox implementations — by
-`scripts/build-qt.mjs`. Edit the mapping in that script or the tokens in `gtk/Halon/shared/`, never
+`scripts/build-qt.mjs`. Edit the mapping in that script or the tokens in `halon.otheme.json`, never
 these files.
 
 ```sh

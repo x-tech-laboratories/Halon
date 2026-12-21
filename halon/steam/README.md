@@ -2,7 +2,7 @@
 
 The Halon theme for the Steam client, as a [Millennium](https://steambrew.app) theme. The shipped
 sheets are generated from the same token files that drive the GTK, Cinnamon, Qt, Tilix, VS Code and
-Firefox ports — edit `steam/src/` or the tokens in `gtk/Halon/shared/`, never the generated CSS.
+Firefox ports — edit `steam/src/` or the tokens in `halon.otheme.json`, never the generated CSS.
 
 ```sh
 node scripts/build-steam.mjs             # regenerate skin.json and the sheets
