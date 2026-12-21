@@ -1408,7 +1408,10 @@ label.setting-row { cursor: pointer; }
   .setting-row > :where(:not(.setting-text)) { width: 100%; }
   .setting-row > :where(input[type="checkbox"], button, select, .segmented, .number-field-inputs, .joined.number-unit, .row-actions, .setting-actions) { width: auto; }
   .setting-row > :is(.row-actions, .setting-actions) { flex-wrap: wrap; }
-  .setting-row > .segmented > button { height: auto; min-height: var(--control-height); padding-block: var(--space-2); line-height: 1.2; white-space: normal; }
+  /* A segmented button wider than the row shrinks its members to the row's width, each wrapping its label, centred, and
+     all as tall as the tallest; one that fits keeps each member as wide as its label. */
+  .setting-row > .segmented { align-items: stretch; }
+  .setting-row > .segmented > button { flex: 0 1 auto; min-width: 0; height: auto; min-height: var(--control-height); padding-block: var(--space-2); line-height: 1.2; text-align: center; white-space: normal; }
 }
 
 /* A date, its optional time and its clear button make one joined control, shaped like a segmented switch. */
