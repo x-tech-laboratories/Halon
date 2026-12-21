@@ -3,7 +3,7 @@
 The Halon theme as a VS Code extension: `Halon Light` and `Halon Dark`. Both scheme files under
 `themes/` are generated from the shared token files — the same Layer 1 that drives the GTK,
 Cinnamon and web implementations — by `scripts/build-vscode.mjs`. Edit the mapping in that script
-or the tokens in `gtk/Halon/shared/`, never the JSON.
+or the tokens in `halon.otheme.json`, never the JSON.
 
 ```sh
 node scripts/build-vscode.mjs           # regenerate both schemes

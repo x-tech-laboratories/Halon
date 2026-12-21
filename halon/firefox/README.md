@@ -3,7 +3,7 @@
 The Halon theme as a Firefox static theme. `manifest.json` and `icon.svg` are generated from the
 shared token files — the same Layer 1 that drives the GTK, Cinnamon, Tilix and VS Code
 implementations — by `scripts/build-firefox.mjs`. Edit the mapping in that script or the tokens in
-`gtk/Halon/shared/`, never the JSON.
+`halon.otheme.json`, never the JSON.
 
 ```sh
 node scripts/build-firefox.mjs           # regenerate manifest.json and icon.svg

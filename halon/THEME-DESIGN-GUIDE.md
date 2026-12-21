@@ -687,8 +687,8 @@ anywhere else, use the scale.
 
 ### 4.3 Component metrics
 
-`theme-demo.html` is the reference implementation, and `scripts/audit.mjs` parses this table back
-and compares every cell against it, so the two cannot disagree for long. **Heights are normative:** a
+The web sheet, `web/halon.css`, is the reference for how Halon looks. `scripts/audit.mjs` parses this
+table back and compares every cell against `theme-demo.html`, so the two cannot disagree for long. **Heights are normative:** a
 port sets the height from the token and derives the padding, never the other way round — padding that
 is left to add up on its own is exactly how a reference drifts four pixels from its own
 specification. Enough to port without guessing:

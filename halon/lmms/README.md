@@ -2,7 +2,7 @@
 
 The Halon theme for LMMS. `Halon/style.css` and `Halon-Light/style.css` are generated from the shared token files — the same
 Layer 1 that drives the GTK, Cinnamon, Tilix, VS Code, Firefox and Qt implementations — by
-`scripts/build-lmms.mjs`. Edit the mapping in that script or the tokens in `gtk/Halon/shared/`,
+`scripts/build-lmms.mjs`. Edit the mapping in that script or the tokens in `halon.otheme.json`,
 never the style sheet.
 
 ```sh

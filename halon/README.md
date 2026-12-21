@@ -12,6 +12,11 @@ re-declaring thirty-one values. Every port in this repository implements that on
 every generated stylesheet is built from the same token files, so a colour is decided once and
 nowhere else.
 
+Halon's token sheet, [halon.otheme.json](halon.otheme.json), follows the
+[Open Theming Schema](https://github.com/Open-Theming-Schema/schema). The schema's
+[generator](https://github.com/Open-Theming-Schema/generator) has targets that were made from Halon's
+ports, but Halon still builds its own ports with the scripts in [scripts/](scripts/).
+
 | | |
 | --- | --- |
 | ![light](screenshots/gtk3-light.png) | ![dark](screenshots/gtk3-dark.png) |
@@ -34,7 +39,7 @@ nowhere else.
 
 | Target | Where | Notes |
 | --- | --- | --- |
-| GTK 3, GTK 4 / libadwaita | [gtk/](gtk/) | the reference implementation; hand-written in `gtk/src/`, metrics filled in by the build |
+| GTK 3, GTK 4 / libadwaita | [gtk/](gtk/) | hand-written in `gtk/src/`, metrics filled in by the build |
 | Cinnamon shell | [cinnamon/](cinnamon/), [gtk/Halon/cinnamon/](gtk/Halon/cinnamon/) | generated |
 | Qt 5, Qt 6 | [qt/](qt/) | colour scheme plus a Fusion stylesheet; generated |
 | Icons | [icons/](icons/) | a [Colloid](https://github.com/vinceliuice/Colloid-icon-theme) overlay |
@@ -50,9 +55,10 @@ nowhere else.
 | Plymouth | [plymouth/](plymouth/) | a boot splash on the dark scheme |
 
 Each port's own README says what is generated and how to regenerate it. The short version: edit the
-tokens in `gtk/Halon/shared/` or the mapping in the port's build script under
+tokens in [halon.otheme.json](halon.otheme.json) or the mapping in the port's build script under
 [scripts/](scripts/) — never the generated file.
 
+The web sheet, [web/halon.css](web/halon.css), is the reference for how Halon looks.
 [theme-demo.html](theme-demo.html) is a self-contained page showing every component the guide
 specifies, in both schemes. Open it in a browser; it is also what the audit measures heights
 against.
@@ -140,3 +146,10 @@ sign a build whose manifest no longer matches its tokens.
 
 GPL-3.0-or-later. See [LICENSE](LICENSE). The Noto Sans files in [web/fonts/](web/fonts/) are under the SIL Open Font
 License 1.1, in [web/fonts/OFL.txt](web/fonts/OFL.txt).
+
+Some parts are built on other projects' text and keep those projects' licences. The GTK base sheets in
+[gtk/Halon/shared/base/](gtk/Halon/shared/base/) are GTK's own Adwaita (GTK 3) and Default (GTK 4) theme sheets, as
+extracted and with their colours taken out, under LGPL-2.1-or-later, and the built `cinnamon.css` files start with
+Cinnamon 6.8.6's stock sheet, its colours taken out, under GPL-2.0-or-later. The LMMS package recolours LMMS's default
+images, under GPL-2.0-or-later, when it is built, and the icon themes inherit the
+[Colloid](https://github.com/vinceliuice/Colloid-icon-theme) icon theme, under the GPL version 3, without copying it.
