@@ -1393,6 +1393,7 @@ label.setting-row { cursor: pointer; }
 .setting-row > .setting-text > .setting-hint { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 /* A list, such as a table of a food's other units, takes the row's whole width under its name and description. */
 .setting-row.list { grid-template-columns: minmax(0, 1fr); }
+.setting-row:where(.list) > :where(:not(.setting-text)) { justify-self: stretch; width: 100%; max-width: none; }
 .setting-label, .setting-hint { overflow-wrap: anywhere; }
 /* Only a setting, a .setting-text and one control, is laid out as above. A row with no .setting-text, such as one entry of
    an app's list editor with its own fields and row actions, or a row with several controls keeps two columns its fields
