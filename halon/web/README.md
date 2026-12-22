@@ -25,6 +25,10 @@ The colours only the web uses, the chart series, the info status and the solid f
 The web app's own layout values (top bar height, sidebar width, table header and cell padding, layers) are in the
 sheet's `vendor.x-app` group; the measure and the letter spacings are literal in `_tokens.css`.
 
+On a phone (700px and narrower) the sidebar is a menu that slides in under the top bar. It takes the screen's height
+however few rows it holds, its rows scroll and its foot stays at the bottom, and while it is open a swipe scrolls the
+menu, never the page behind it.
+
 ## Noto Sans
 
 `fonts/` holds Noto Sans from [`@fontsource-variable/noto-sans`](https://fontsource.org/fonts/noto-sans), copied
