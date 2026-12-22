@@ -2362,11 +2362,17 @@ body.resizing.vertical { cursor: row-resize; }
     z-index: var(--layer-menu);
     width: min(85vw, 320px);
     height: auto;
+    /* Stretched between its top and bottom, not the wide screen's start, so it takes the screen's height whatever it
+     * holds: its rows scroll and its foot stays at the bottom. */
+    align-self: stretch;
     transform: translateX(-100%);
     transition: transform var(--duration-fast);
     visibility: hidden;
   }
   body.menu-open .sidebar { transform: none; visibility: visible; box-shadow: var(--shadow-card); }
+  /* While the menu is open a swipe scrolls the menu and never the page behind it, even at the menu's end. */
+  .sidebar :is(.sidebar-content, .sidebar-links) { overscroll-behavior: contain; }
+  html:has(> body.menu-open) { overflow: hidden; }
   .scrim { top: var(--top-bar-height); }
   .sidebar > .sidebar-resize, .side-pane > .resize-handle { display: none; }
   body.has-status-bar .sidebar { height: auto; }
