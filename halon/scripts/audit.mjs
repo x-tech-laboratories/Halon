@@ -669,10 +669,12 @@ if (existsSync(DEMO) && existsSync(GUIDE)) {
     ]);
     const PUNCTUATION = /[‐-‧ ­]/;
 
-    const markup = readFileSync(DEMO, "utf8")
-        .split("</head>")[1]
-        .replace(/<script[\s\S]*?<\/script>/g, "")
-        .replace(/<svg[\s\S]*?<\/svg>/g, "");
+    /* Script and svg blocks come out, in any case, again until none is left. */
+    let markup = readFileSync(DEMO, "utf8").split("</head>")[1];
+    for (let before = ""; markup !== before; ) {
+        before = markup;
+        markup = markup.replace(/<script\b[\s\S]*?<\/script[^>]*>/gi, "").replace(/<svg\b[\s\S]*?<\/svg[^>]*>/gi, "");
+    }
     const typedMarks = new Map();
     for (const ch of markup) {
         if (ch.codePointAt(0) < 0x2000 && ch.codePointAt(0) !== 0xb6) continue;

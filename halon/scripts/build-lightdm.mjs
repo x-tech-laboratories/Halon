@@ -47,7 +47,7 @@ const SHADOWS = {
    generated per scheme like the GTK indicator glyphs. */
 const selectArrow = (colour) =>
     `url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke=${
-        "'" + colour.replace("#", "%23") + "'"
+        "'" + colour.replaceAll("#", "%23") + "'"
     } stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")`;
 
 /* Tokens the greeter has no surface for: syntax is code only, per §3.7. */
