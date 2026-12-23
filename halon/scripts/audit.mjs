@@ -673,7 +673,7 @@ if (existsSync(DEMO) && existsSync(GUIDE)) {
     let markup = readFileSync(DEMO, "utf8").split("</head>")[1];
     for (let before = ""; markup !== before; ) {
         before = markup;
-        markup = markup.replace(/<script\b[\s\S]*?<\/script[^>]*>/gi, "").replace(/<svg\b[\s\S]*?<\/svg[^>]*>/gi, "");
+        markup = markup.replace(/<script\b[\s\S]*?<\/script[^>]*>|<svg\b[\s\S]*?<\/svg[^>]*>/gi, "");
     }
     const typedMarks = new Map();
     for (const ch of markup) {
