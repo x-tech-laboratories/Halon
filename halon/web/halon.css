@@ -573,6 +573,8 @@ body.contained main { --sticky-top: -28px; }
   display: inline-flex;
   align-items: center;
   max-width: 100%;
+  /* overflow makes the strip a scroll container whose minimum height is 0, so a full grid body squeezed it */
+  min-height: max-content;
   overflow-x: auto;
   scrollbar-width: none;
 }
