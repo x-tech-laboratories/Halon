@@ -1756,6 +1756,8 @@ tbody tr[aria-selected="true"] > td { background-color: var(--row-selected); col
   line-height: 1;
 }
 .rating .star.on { color: var(--accent); }
+/* A half star lights its left half, for a rating that steps by halves. */
+.rating .star.half { background: linear-gradient(to right, var(--accent) 50%, var(--border-control) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .rating:hover button.star:not(:disabled) { color: var(--accent); }
 .rating button.star:not(:disabled):hover ~ button.star { color: var(--border-control); }
 .rating.read-only .star { cursor: default; }
