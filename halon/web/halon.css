@@ -573,8 +573,6 @@ body.contained main { --sticky-top: -28px; }
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  /* overflow makes the strip a scroll container whose minimum height is 0, so a full grid body squeezed it */
-  min-height: max-content;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -1854,8 +1852,8 @@ td.tree-cell > :not(.tree-toggle, .tree-spacer) { display: inline-flex; align-it
 /* A tab strip at the top of a full dialog's body runs edge to edge and stays put while the body scrolls. */
 .dialog.full .dialog-body:has(> .tabs:first-child) { padding-top: 0; }
 .dialog.full .dialog-body > .tabs:first-child { position: sticky; top: 0; z-index: var(--layer-sticky); display: flex; margin: 0 calc(-1 * var(--space-7)) var(--space-5); padding: var(--space-5) var(--space-7) var(--space-4); background-color: var(--surface-default); }
-/* A page view is a full dialog read as a page: its sections stack with the page gap. */
-.dialog.page-view > .dialog-body, .dialog.page-view > .dialog-form > .dialog-body { display: grid; gap: var(--space-6); align-content: start; }
+/* A page view is a full dialog read as a page: its sections stack with the page gap, each as tall as its content, so a long body never squeezes the tab strip. */
+.dialog.page-view > .dialog-body, .dialog.page-view > .dialog-form > .dialog-body { display: grid; gap: var(--space-6); align-content: start; grid-auto-rows: max-content; }
 /* The form around a dialog's body and buttons lays them out as if it were not there. */
 /* A search dialog: its field across the top, then the pages found, each page's matching sections indented under it,
    the one the arrow keys reached raised like a picked row. */
