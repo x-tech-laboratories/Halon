@@ -445,6 +445,8 @@ body.contained :is(main, .main-pane, .fills):has(> .fills) > * { flex: none; }
 /* The heading keeps its usual gap to the block under it, so the tools sit where they do on a page without fills. */
 body.contained :is(main, .main-pane, .fills):has(> .fills) > .page-head + * { margin-top: calc(var(--space-6) - var(--space-5)); }
 /* On a phone there is no room to keep blocks still, so the page scrolls as a whole and the child takes the height it needs. */
+/* A rich text there still reaches the screen's foot, so a page that is one text is a page to write on, not a short box. */
+body.contained :is(main, .main-pane, .fills):has(> .rich-text.fills) > .rich-text.fills { flex: 1 0 auto; }
 @media (min-width: 641px) {
   body.contained main:not(.with-side-pane):has(> .fills), body.contained main.with-side-pane > .main-pane:has(> .fills), body.contained .fills:has(> .fills) { overflow: hidden; }
   body.contained main:not(.with-side-pane):has(> .fills), body.contained main.with-side-pane > .main-pane:has(> .fills) { padding-bottom: var(--space-5); }
