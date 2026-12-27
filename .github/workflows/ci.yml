@@ -1,17 +1,23 @@
 name: CI
 
+# The merge queue checks each change once, on the commit that lands. On a pull request the jobs are skipped, which the
+# ruleset takes as passed, so it can enter the queue; a push to main starts nothing.
 on:
   merge_group:
   pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# A push to a pull request cancels the run it replaces; a merge queue run is never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
