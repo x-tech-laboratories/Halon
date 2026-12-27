@@ -2120,6 +2120,8 @@ button.menu-trigger { flex: none; background-color: var(--surface-default); colo
 .markdown :is(p, ul, ol, pre, blockquote, table) { margin: 0 0 var(--space-4); }
 .markdown :is(ul, ol) { padding-left: var(--space-7); }
 .markdown li + li { margin-top: var(--space-1); }
+/* A task's checkbox is centred on its words' capitals; by itself it stands on their baseline and looks raised. */
+.markdown li input[type="checkbox"] { vertical-align: calc((1cap - 16px) / 2); }
 .markdown code { padding: 1px var(--space-2); border-radius: var(--radius-small); background-color: var(--surface-secondary); }
 .markdown pre { padding: var(--space-5); overflow: auto; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-default); background-color: var(--surface-secondary); }
 .markdown pre code { padding: 0; background-color: transparent; }
