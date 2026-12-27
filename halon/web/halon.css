@@ -1904,7 +1904,7 @@ td.tree-cell > :not(.tree-toggle, .tree-spacer) { display: inline-flex; align-it
 
 /* Transient overlays belong to the frame and float above the page. */
 /* Toasts sit at the foot of the window, centred, until they are acted on or time out. */
-.toasts { position: fixed; bottom: var(--space-5); left: 50%; z-index: var(--layer-toast); display: grid; justify-items: center; gap: var(--space-4); max-width: calc(100vw - 2 * var(--space-6)); transform: translateX(-50%); }
+.toasts { position: fixed; bottom: var(--space-5); left: 50%; z-index: var(--layer-toast); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-4); width: max-content; max-width: calc(100vw - 2 * var(--space-6)); transform: translateX(-50%); }
 .toast {
   display: flex;
   gap: var(--space-4);
@@ -1918,11 +1918,13 @@ td.tree-cell > :not(.tree-toggle, .tree-spacer) { display: inline-flex; align-it
   box-shadow: var(--shadow-card);
   font-size: var(--text-control);
 }
-.toast span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A message wider than the window wraps, and its buttons keep their size beside it. */
+.toast span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.toast button { flex: none; }
 .toast.tone-good { border-left: 3px solid var(--status-success); }
 .toast.tone-warn { border-left: 3px solid var(--status-warning); }
 .toast.tone-bad { border-left: 3px solid var(--status-danger); }
-.toast button.toast-action { flex: none; color: var(--accent); }
+.toast button.toast-action { color: var(--accent); }
 
 /* ── Menus and popovers ───────────────────────────────────────────────────── */
 
