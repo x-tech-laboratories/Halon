@@ -452,6 +452,10 @@ body.contained :is(main, .main-pane, .fills):has(> .rich-text.fills) > .rich-tex
   body.contained main:not(.with-side-pane):has(> .fills), body.contained main.with-side-pane > .main-pane:has(> .fills) { padding-bottom: var(--space-5); }
   body.contained :is(main, .main-pane, .fills):has(> .fills) > .fills { flex: 1 1 auto; min-height: 0; }
 }
+/* A widget has a window of its own with a set height, so at any width it stays still and the child that fills it scrolls. */
+body.contained :is(main.widget, main.widget .fills):has(> .fills) { overflow: hidden; }
+/* The class is repeated to outweigh the rich text's rule above. */
+body.contained :is(main.widget, main.widget .fills):has(> .fills) > .fills.fills.fills { flex: 1 1 auto; min-height: 0; }
 body.contained main.with-side-pane { grid-template-rows: minmax(0, 1fr); overflow: hidden; }
 body.contained main.with-side-pane > .main-pane { overflow-y: auto; }
 body.contained .side-pane { position: relative; top: auto; align-self: stretch; height: auto; }
