@@ -371,8 +371,10 @@ input[type="checkbox"][role="switch"]:disabled { cursor: not-allowed; }
 .sidebar-content { display: flex; flex: 1; flex-direction: column; gap: var(--space-5); min-height: 0; overflow: auto; }
 /* A tree in the sidebar holds its sections at the top level, each set off from the one above by a rule. */
 .sidebar ul.tree > .tree-item + .tree-item { margin-top: var(--space-5); padding-top: var(--space-5); border-top: var(--border-width) solid var(--border-default); }
-/* Links above the sidebar's tree, such as its views, are tree rows ruled off from it; the open one is raised like a section link. */
-.sidebar-nav { display: flex; flex: none; flex-direction: column; gap: var(--space-1); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border-default); }
+/* Links above the sidebar's tree, such as its views, are tree rows; the open one is raised like a section link. */
+.sidebar-nav { display: flex; flex: none; flex-direction: column; gap: var(--space-1); }
+/* A line parts them from what the app puts below them, and is left out where nothing follows or it is empty, such as a tree with no rows. */
+.sidebar-nav:has(~ :not(:empty)) { padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border-default); }
 /* The pages' rows stay in place while the app's own sidebar content, such as a long tree, scrolls under them. */
 .sidebar-content > .sidebar-nav { position: sticky; top: 0; z-index: 1; background-color: var(--surface-navigation); }
 /* The sidebar's foot stays at the bottom however few or many rows sit above it, ruled off from them: the app's own rows,
