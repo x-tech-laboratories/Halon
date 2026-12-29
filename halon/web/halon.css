@@ -314,7 +314,7 @@ input[type="checkbox"][role="switch"]:disabled { cursor: not-allowed; }
   text-decoration: none;
 }
 /* On a wide window the brand fills the bar above the sidebar, bordered off, so the tools start in line with the pane. */
-@media (min-width: 701px) {
+@media (width > 700px) {
   .topbar > .brand { flex: none; align-self: stretch; width: var(--sidebar-width); margin: calc(-1 * var(--space-4)) 0 calc(-1 * var(--space-4)) calc(-1 * var(--space-6)); border-right: var(--border-width) solid var(--border-default); }
 }
 
@@ -433,7 +433,7 @@ body.contained .layout { grid-template-rows: minmax(0, 1fr); height: calc(100vh 
 body.contained .sidebar { align-self: stretch; height: auto; min-height: 0; padding-right: 0; padding-left: 0; overflow: hidden; }
 body.contained .sidebar > :is(.sidebar-links, .sidebar-content, .sidebar-foot) { padding-right: var(--space-2); padding-left: var(--space-4); }
 body.contained .sidebar > :is(a, .sidebar-brand) { margin-right: var(--space-2); margin-left: var(--space-4); }
-@media (min-width: 701px) {
+@media (width > 700px) {
   body.contained .sidebar { position: relative; top: auto; }
 }
 body.contained main { min-height: 0; overflow-y: auto; }
@@ -449,7 +449,7 @@ body.contained :is(main, .main-pane, .fills):has(> .fills) > .page-head + * { ma
 @media (max-width: 640px) {
   body.contained :is(main, .main-pane, .fills):has(> .rich-text.fills) > .rich-text.fills { flex: 1 0 auto; }
 }
-@media (min-width: 641px) {
+@media (width > 640px) {
   body.contained main:not(.with-side-pane):has(> .fills), body.contained main.with-side-pane > .main-pane:has(> .fills), body.contained .fills:has(> .fills) { overflow: hidden; }
   body.contained main:not(.with-side-pane):has(> .fills), body.contained main.with-side-pane > .main-pane:has(> .fills) { padding-bottom: var(--space-5); }
   body.contained :is(main, .main-pane, .fills):has(> .fills) > .fills { flex: 1 1 auto; min-height: 0; }
@@ -1239,7 +1239,7 @@ button.card-grid-handle {
 /* A row moved by its grip: the grip sits in the room before the first cell's content and is the only place a drag starts,
    so the row's fields keep their own text selection; focused, the arrow keys move the row. */
 tbody td:has(> .row-grip) { position: relative; }
-@media (min-width: 641px) {
+@media (width > 640px) {
   tbody td:has(> .row-grip):not(.tree-cell) { padding-inline-start: var(--space-6); }
 }
 td.tree-cell:has(> .row-grip) { padding-inline-start: calc(var(--space-6) + var(--space-5) + var(--tree-depth, 0) * (var(--space-7) + var(--space-2))); }
